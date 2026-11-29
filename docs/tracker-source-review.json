@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-28T19:21:03.656975+00:00",
-  "scope": "Partial Saturday afternoon review after Bangkok slots. Main/live catalog matched. Netflix numberedEP4 with54min/synopsis and direct iQIYI Under Her RulesEP4 metadata order4/episodeType0/VIP confirmed. Availability corrections only; preserve dated rows.",
+  "checkedAt": "2026-11-29T13:23:49.757396+00:00",
+  "scope": "Partial Sunday morning review before recorded22:30ICT Love Bound slot. Main85fc710/liveJSON byte-match; priorSaturdayEP4corrections remain published, overnightPages/freshnessSUCCESS. Love Bound official directHTML retainsEP3/noEP4; web snapshot2/8 conflicts. Love on Hire fullEP7VIP/EP8teaser unchanged.",
   "open": [
-    "Under Her RulesEP4VIP confirmed by direct officialHTML; embedded26NovpublishTime not accepted as release timestamp. Country playback/subtitles untested.",
-    "Oxytoxin Netflix numberedEP4 confirmed; header counts not used. ExactEP4timestamp/country playback/subtitles unverified.",
-    "Other airing/near-premiere/archive gaps outside focused partial pass. Global verified_at2026-10-22 retained."
+    "Love Bound: direct official album linksEP3, noEP4; web extraction2/8 is inconsistent, priorconfirmedEP3 retained. Recorded22:30ICT slot ahead; noEP4inference. ExactEP3timestamp/country playback/tier/subtitles remain unknown.",
+    "Love on Hire fullEP7VIP/EP8teaser unchanged; exactEP7timestamp unverified.",
+    "Other airing/near-premiere/archive outside partialscope. Globalverified_at2026-10-22 retained; staticprogresspill gap remains separate."
   ]
 }
