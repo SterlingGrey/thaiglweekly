@@ -3008,6 +3008,11 @@
           "label": "iQIYI English series listing and dedicated episode 3 page show episodes 1–3 of 8; exact episode 3 release time and country playback not verified.",
           "url": "https://www.iq.com/play/love-bound-episode-3-1nt04ypp7ns?lang=en_us",
           "checked": "2026-11-22"
+        },
+        {
+          "label": "Direct official album and dedicated EP4 embedded metadata confirm order4/episodeType0/VIP.",
+          "url": "https://www.iq.com/play/love-bound-episode-4-2f1sx7644uk?lang=en_us",
+          "checked": "2026-11-29"
         }
       ],
       "conflicts": [],
@@ -3032,11 +3037,11 @@
           "name": "iQIYI",
           "url": "https://www.iq.com/album/love-bound-2026-24t2h7s82i5?lang=en_us",
           "preferred": true,
-          "note": "iQIYI English lists episodes 1–3 of 8 and a dedicated episode 3 page. Episode 3 exact release date, country playback, access tier and subtitle rendering remain unverified."
+          "note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and a dedicated episode 4 page. Exact episode 3 and 4 release timestamps, country playback and subtitle rendering remain unverified."
         }
       ],
       "confidence": "confirmed",
-      "wrap_note": "Kongthup announced the 8 November premiere and Sundays at 22:30 ICT. iQIYI English now lists episode 3 of 8. Episode 3 exact release date and later episode dates are pending.",
+      "wrap_note": "Kongthup announced the 8 November premiere and Sundays at 22:30 ICT. iQIYI lists full episode 4 of 8, marked VIP. Later dated episode rows remain pending.",
       "image": {
         "url": "assets/series/love-bound-official-poster.jpg",
         "kind": "poster",
@@ -3063,8 +3068,14 @@
           "checked": "2026-11-22",
           "note": "iQIYI English lists episodes 1–3 of 8 and a dedicated episode 3 page. Episode 3 exact release date, country playback, access tier and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/play/love-bound-episode-3-1nt04ypp7ns?lang=en_us"
+        },
+        {
+          "checked": "2026-11-29",
+          "note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and a dedicated episode 4 page. Exact episode 3 and 4 release timestamps, country playback and subtitle rendering remain unverified.",
+          "source": "https://www.iq.com/play/love-bound-episode-4-2f1sx7644uk?lang=en_us"
         }
-      ]
+      ],
+      "availability_note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and a dedicated episode 4 page. Exact episode 3 and 4 release timestamps, country playback and subtitle rendering remain unverified."
     },
     {
       "title_th": "ฮักนะ My Boss",
