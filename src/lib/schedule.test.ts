@@ -227,18 +227,19 @@ test("Under Her Rules reflects MGI Beyond's 7 Nov delay and 20:00 slot", () => {
   assert.match(rules.wrap_note || "", /moved the premiere/i);
 });
 
-test("Buy My Boss reflects FRT's 2 Dec delay without inventing an airtime", () => {
+test("Buy My Boss uses FRT's confirmed premiere time with provisional later dates", () => {
   const show = data.series.find((s) => s.id === "buy-my-boss");
   assert.ok(show);
   assert.equal(show.episodes.length, 8);
-  assert.equal(show.episodes[0]?.airs_at, "2026-12-02T20:30:00+07:00");
-  assert.equal(show.episodes[7]?.airs_at, "2027-01-20T20:30:00+07:00");
-  assert.equal(show.episodes.every((episode) => episode.time_unverified), true);
+  assert.equal(show.episodes[0]?.airs_at, "2026-12-02T19:00:00+07:00");
+  assert.equal(show.episodes[7]?.airs_at, "2027-01-20T19:00:00+07:00");
+  assert.equal(Boolean(show.episodes[0]?.time_unverified), false);
+  assert.equal(show.episodes.slice(1).every((episode) => episode.time_unverified), true);
   assert.equal(
     show.sources.some((source) => source.url === "https://www.naewna.com/n/entertainment/95626/"),
     true,
   );
-  assert.match(show.wrap_note || "", /20:30 ICT values are date anchors only/i);
+  assert.match(show.wrap_note || "", /Future episode dates.*remain provisional/i);
 });
 
 test("Bake Love Feeling keeps only its official pilot and no placeholder date", () => {
