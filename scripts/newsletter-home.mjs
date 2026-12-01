@@ -29,6 +29,7 @@ if(location.hash && location.hash !== '#newsletter') location.replace('tracker.h
   <p class="book-two-kicker">The Ledger and the Rose · Book Two</p>
   <h2 id="book-two-preorder-title">Terms of Surrender</h2>
   <p>Book Two of The Ledger and the Rose. Available to preorder now on Kindle and Apple Books. Releases 9 December 2026.</p>
+  <p><a href="terms-of-surrender.html">Explore Book Two and read the opening free →</a></p>
   <div class="book-two-links">
     <a href="https://www.amazon.com/dp/B0HSSKMZW4" rel="noopener">Preorder on Kindle</a>
     <a href="https://books.apple.com/us/book/terms-of-surrender/id6838766002" rel="noopener">Preorder on Apple Books</a>

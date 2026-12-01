@@ -28,6 +28,7 @@ for (const script of [
   "promote-tracker.mjs",
   "subscriber-gate.mjs",
   "build-next-watch.mjs",
+  "build-book-pages.mjs",
 ]) {
   const result = spawnSync(process.execPath, ["--experimental-strip-types", join(root, "scripts", script)], {
     cwd: root,
