@@ -53,11 +53,36 @@ const legacyHeaders = {
   originals: /<header>\s*<div class="shell">[\s\S]*?<\/header>/i,
   guide: /<header class="guide-nav"[^>]*>[\s\S]*?<\/header>/i,
 };
-const css = '<link rel="stylesheet" href="/css/editorial-pages.css?v=20261201">';
+const css = '<link rel="stylesheet" href="/css/editorial-pages.css?v=20261201b">';
+const home = readFileSync(join(out, 'index.html'), 'utf8');
+const translationConfig = home.match(/<script type="application\/json" id="translation-names">[^<]*<\/script>/)?.[0];
+if (!translationConfig) throw new Error('Missing shared translation configuration');
+const translationAssets = '<link rel="stylesheet" href="/css/translation.css?v=20261105">';
+const translationScript = translationConfig + `<script src="/js/translation.js?v=20261105b"></script>
+<script>
+document.getElementById('editorial-original').addEventListener('click', event => {
+  const url = new URL(location.href);
+  url.searchParams.set('original', '1');
+  event.currentTarget.href = url.href;
+});
+</script>`;
+const languageMenu = `<details class="editorial-language notranslate" translate="no">
+  <summary>Read in your language</summary>
+  <aside class="translation-test" aria-label="Reading language">
+    <span>Automatic translation. Forms and newsletter emails stay in English.</span>
+    <button type="button" id="enable-translation">Translate this page</button>
+    <div id="translation-selector"></div>
+    <a id="editorial-original" href="?original=1">Return to original English</a>
+    <p id="translation-status" role="status">Translation uses a language-preference cookie.</p>
+    <a href="/privacy.html#translation">Translation privacy</a>
+  </aside>
+</details>`;
+
 for (const [path, kind] of paths) {
   const name = join(out, path);
   let html = readFileSync(name, 'utf8');
-  html = html.replaceAll(css + '\n', '');
+  html = html.replace(/<link rel="stylesheet" href="\/css\/editorial-pages\.css\?v=[^"]+">\n?/g, '');
+  html = html.replace(/<!-- (?:EDITORIAL TRANSLATION|TRANSLATION (?:HEAD|BAR|SCRIPT)) START -->[\s\S]*?<!-- (?:EDITORIAL TRANSLATION|TRANSLATION (?:HEAD|BAR|SCRIPT)) END -->\n?/g, '');
   html = html.replace(/\n?<!-- EDITORIAL MASTHEAD START -->[\s\S]*?<!-- EDITORIAL MASTHEAD END -->\n?/g, '');
   html = html.replace(/<body\b[^>]*>/i, tag => {
     let clean = tag.replace(/\sdata-editorial="[^"]*"/, '');
@@ -70,14 +95,12 @@ for (const [path, kind] of paths) {
     html = html.replace(/<nav class="header-nav">[\s\S]*?<\/nav>/, '');
     html = html.replace(/<h1>(<span class="tgw-wordmark">[\s\S]*?<\/span>)<\/h1>/, '<div>$1</div>');
   }
-  html = html.replace('</head>', css + '\n</head>');
-  const shell = '<!-- EDITORIAL MASTHEAD START -->\n' + masthead(kind) + '\n<!-- EDITORIAL MASTHEAD END -->\n';
-  if (kind === 'guide' && html.includes('<!-- TRANSLATION BAR END -->')) {
-    html = html.replace(/<!-- TRANSLATION BAR START -->([\s\S]*?)<!-- TRANSLATION BAR END -->/, (_, bar) =>
-      '<!-- TRANSLATION BAR START --><details class="editorial-language"><summary>Read in your language</summary>' +
-      bar.replace(/^<details class="editorial-language"><summary>Read in your language<\/summary>([\s\S]*)<\/details>$/, '$1')
-        .replace('<strong>Read in your language</strong>', '') + '</details><!-- TRANSLATION BAR END -->\n' + shell);
-  } else if (kind === 'next-watch') {
+  html = html.replace('</head>', '<!-- EDITORIAL TRANSLATION START -->' + translationAssets +
+    '<!-- EDITORIAL TRANSLATION END -->\n' + css + '\n</head>');
+  html = html.replace('</body>', '<!-- EDITORIAL TRANSLATION START -->' + translationScript +
+    '<!-- EDITORIAL TRANSLATION END -->\n</body>');
+  const shell = '<!-- EDITORIAL MASTHEAD START -->\n' + languageMenu + '\n' + masthead(kind) + '\n<!-- EDITORIAL MASTHEAD END -->\n';
+  if (kind === 'next-watch') {
     html = html.replace(/(<a class="skip"[^>]*>[^<]*<\/a>)/, skip => skip + '\n' + shell);
   } else {
     html = html.replace(/<body\b[^>]*>/i, body => body + '\n' + shell);
