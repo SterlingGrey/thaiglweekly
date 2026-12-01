@@ -29,6 +29,14 @@ for (const file of ["index.html", "tracker.html", "subscribe.html", "welcome.htm
 const corrections = read("corrections.html");
 assert.match(corrections, /juliet-2026-10-19/, "Public correction must survive a rebuild");
 assert.match(read("index.html"), /newsletter\/issue-012\//, "Homepage must offer the complete 23 November sample issue");
+const home = read("index.html");
+assert.equal((home.match(/id="this-week"/g) || []).length, 1, "Homepage must have one current-issue section");
+assert.match(home, /id="paperback-release">Paperback available December 9<\/p>/);
+assert.doesNotMatch(home, /B0HSSDR36W|signupForm|Preview only/, "Production homepage must avoid unverified paperback links and demo controls");
+assert.match(home, /id="language-menu"[^>]*aria-expanded="false"/);
+assert.match(home, /id="mobile-subscribe" hidden/);
+const airings = JSON.parse(home.match(/id="homepage-airings">([^<]*)<\/script>/)[1]);
+assert.ok(airings.every(episode => episode.airsAt && episode.source.startsWith("https://")));
 const openIssue = read("newsletter/issue-013/index.html");
 assert.match(openIssue, /No signup, login or payment required/, "Full issue must be openly readable");
 assert.match(openIssue, /We never sell your email address or add you to unrelated mailing lists/, "Full issue must retain email reassurance");

@@ -12,7 +12,7 @@ for(const file of ['index.html','tracker.html',...Object.keys(JSON.parse(readFil
  const path=join(out,file);let html=readFileSync(path,'utf8');
  html=html.replace(/<!-- TRANSLATION (?:HEAD|BAR|SCRIPT) START -->[\s\S]*?<!-- TRANSLATION (?:HEAD|BAR|SCRIPT) END -->/g,'');
  html=html.replace('</head>','<!-- TRANSLATION HEAD START --><link rel="stylesheet" href="'+prefix+'css/translation.css?v=20261105"><!-- TRANSLATION HEAD END -->\n</head>');
- html=html.replace(/(<body[^>]*>)/,'$1<!-- TRANSLATION BAR START -->'+bar.replace('href="privacy.html#translation"','href="'+prefix+'privacy.html#translation"')+'<!-- TRANSLATION BAR END -->');
+ if(file!=='index.html' || !html.includes('id="language-menu"')) html=html.replace(/(<body[^>]*>)/,'$1<!-- TRANSLATION BAR START -->'+bar.replace('href="privacy.html#translation"','href="'+prefix+'privacy.html#translation"')+'<!-- TRANSLATION BAR END -->');
  const config=JSON.stringify(names).replaceAll('<','\\u003c');
  html=html.replace('</body>','<!-- TRANSLATION SCRIPT START --><script type="application/json" id="translation-names">'+config+'</script><script src="'+prefix+'js/translation.js?v=20261105b"></script><!-- TRANSLATION SCRIPT END --></body>');
  // Version the changed search code so cached English-only code is replaced.
