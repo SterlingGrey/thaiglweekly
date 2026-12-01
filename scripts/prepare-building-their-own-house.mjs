@@ -23,6 +23,7 @@ if(!released&&process.env.ESSAY2_PREVIEW!=='1'){
  if(released){
   for(const s of ['', 'what-a-studio-owes-its-artists','how-to-love-thai-gl-without-overspending','selling-the-ship',slug]){
    const f=join(out,'essays',s,'index.html');let h=readFileSync(f,'utf8');h=h.replace(/<li>Building Their Own House<br>/g,'<li><a href="/essays/'+slug+'/">Building Their Own House</a><br>');
+   if(s==='') h=h.replace('<li><span>Building Their Own House</span><span class="upcoming">Coming 2 November 2026</span></li>','<li><a href="/essays/'+slug+'/">Building Their Own House</a><time datetime="2026-11-02">2 November 2026</time></li>');
    if(s===''&&!h.includes('class="essay-card" href="/essays/'+slug+'/"'))h=h.replace('<div class="essay-list">','<div class="essay-list"><a class="essay-card" href="/essays/'+slug+'/"><h2>Building Their Own House</h2><p>Freen Sarocha and Becky Armstrong each run a company of her own now. The pairing goes on.</p><span class="date">2 November 2026 · Opinion by Sterling Grey</span></a>');writeFileSync(f,h);
   }
   const homeFile=join(out,'index.html');let home=readFileSync(homeFile,'utf8');home=home.replace('Thursday 29 October</p><h2>Selling the Ship</h2>','Monday 2 November</p><h2>Building Their Own House</h2>').replace('In Thai GL the pair is the product. That is a business decision, and two people carry it.','Freen Sarocha and Becky Armstrong each run a company of her own now. The pairing goes on.').replace('href="essays/selling-the-ship/">Read the essay →','href="essays/'+slug+'/">Read the essay →');writeFileSync(homeFile,home);
