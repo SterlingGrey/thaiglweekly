@@ -2819,49 +2819,48 @@
       "novel": "FoxyFox",
       "director": "",
       "day_of_week": "Wed",
-      "air_time_ict": null,
-      "trailer_youtube_id": "BsfJX88YUoU",
-      "trailer_kind": "teaser",
+      "air_time_ict": "19:00",
+      "trailer_youtube_id": "lLQ5ADjXJbk",
+      "trailer_kind": "trailer",
       "pilot_youtube_id": null,
       "episodes": [
         {
           "number": 1,
-          "airs_at": "2026-12-02T20:30:00+07:00",
-          "time_unverified": true
+          "airs_at": "2026-12-02T19:00:00+07:00"
         },
         {
           "number": 2,
-          "airs_at": "2026-12-09T20:30:00+07:00",
+          "airs_at": "2026-12-09T19:00:00+07:00",
           "time_unverified": true
         },
         {
           "number": 3,
-          "airs_at": "2026-12-16T20:30:00+07:00",
+          "airs_at": "2026-12-16T19:00:00+07:00",
           "time_unverified": true
         },
         {
           "number": 4,
-          "airs_at": "2026-12-23T20:30:00+07:00",
+          "airs_at": "2026-12-23T19:00:00+07:00",
           "time_unverified": true
         },
         {
           "number": 5,
-          "airs_at": "2026-12-30T20:30:00+07:00",
+          "airs_at": "2026-12-30T19:00:00+07:00",
           "time_unverified": true
         },
         {
           "number": 6,
-          "airs_at": "2027-01-06T20:30:00+07:00",
+          "airs_at": "2027-01-06T19:00:00+07:00",
           "time_unverified": true
         },
         {
           "number": 7,
-          "airs_at": "2027-01-13T20:30:00+07:00",
+          "airs_at": "2027-01-13T19:00:00+07:00",
           "time_unverified": true
         },
         {
           "number": 8,
-          "airs_at": "2027-01-20T20:30:00+07:00",
+          "airs_at": "2027-01-20T19:00:00+07:00",
           "time_unverified": true
         }
       ],
@@ -2890,6 +2889,11 @@
           "label": "Official artwork replacement: FRT Entertainment video thumbnail, uploader and image checked",
           "url": "https://www.youtube.com/watch?v=BsfJX88YUoU",
           "checked": "2026-10-29"
+        },
+        {
+          "label": "Current official FRT trailer description: 2 December premiere, uncut Wednesdays19:00 on iQIYI/IQ.com only; description directly retrieved1December.",
+          "url": "https://www.youtube.com/watch?v=lLQ5ADjXJbk",
+          "checked": "2026-12-01"
         }
       ],
       "conflicts": [],
@@ -2908,11 +2912,20 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/",
+          "preferred": true,
+          "uncut": true,
+          "note": "FRT’s current official trailer description announces the premiere on 2 December and the uncut edition every Wednesday at 19:00 ICT on iQIYI and IQ.com only. Title-specific viewing route, access tier, country playback and subtitles remain unverified."
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=lLQ5ADjXJbk",
+          "note": "Official trailer. Its earlier description advertised worldwide YouTube distribution; the current description specifies iQIYI for the uncut edition. Full YouTube episode availability remains unverified."
         }
       ],
       "confidence": "confirmed",
-      "wrap_note": "The official series account announced filming wrapped on 20 October 2026. The premiere was previously postponed to 2 December. The stored 20:30 ICT values are date anchors only; an official airtime has not been announced.",
+      "wrap_note": "FRT’s current official trailer description confirms 2 December 2026 and Wednesdays at 19:00 ICT for the iQIYI uncut edition. Future episode dates and the stored eight-episode count remain provisional; country playback and access tier are untested.",
       "image": {
         "url": "assets/series/buy-my-boss-official-poster.jpg",
         "kind": "poster",
@@ -2924,8 +2937,14 @@
           "checked": "2026-10-29",
           "note": "The official series account announced filming wrapped on 20 October. The premiere airtime has not been independently confirmed.",
           "source": "https://x.com/BuyMyBoss/status/2112442389260534241"
+        },
+        {
+          "checked": "2026-12-01",
+          "note": "FRT’s current official trailer description confirms 2 December 2026 and Wednesdays at 19:00 ICT for the iQIYI uncut edition. Future episode dates and the stored eight-episode count remain provisional; country playback and access tier are untested.",
+          "source": "https://www.youtube.com/watch?v=lLQ5ADjXJbk"
         }
-      ]
+      ],
+      "availability_note": "FRT’s current official trailer description confirms 2 December 2026 and Wednesdays at 19:00 ICT for the iQIYI uncut edition. Future episode dates and the stored eight-episode count remain provisional; country playback and access tier are untested."
     },
     {
       "title_th": "รักนี้ตีตรา",
