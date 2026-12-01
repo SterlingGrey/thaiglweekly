@@ -6,7 +6,7 @@ const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({
 })[char]);
 
 export function newsletterHome(beacon = "", catalog) {
-  const { issue, verifiedAirings } = homepage;
+  const { featuredStory, issue, verifiedAirings } = homepage;
   const airings = verifiedAirings.flatMap(({ seriesId, number, airsAt, source, edition }) => {
     const series = catalog.series.find(entry => entry.id === seriesId);
     const episode = series?.episodes?.find(entry => entry.number === number);
@@ -471,9 +471,9 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     </div>
     <figure class="hero-figure">
       <div class="frame">
-        <a href="${issue.hero.href}"><img src="${issue.hero.src}" alt="${escapeHtml(issue.hero.alt)}" width="${issue.hero.width}" height="${issue.hero.height}" fetchpriority="high"></a>
+        <a href="${featuredStory.href}"><img src="${featuredStory.src}" alt="${escapeHtml(featuredStory.alt)}" width="${featuredStory.width}" height="${featuredStory.height}" fetchpriority="high"></a>
       </div>
-      <figcaption>${escapeHtml(issue.hero.caption)}</figcaption>
+      <figcaption>${escapeHtml(featuredStory.caption)}</figcaption>
     </figure>
   </div>
 </section>

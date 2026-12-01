@@ -1,16 +1,16 @@
 {
+  "featuredStory": {
+    "src": "assets/homepage/runaway-bangkok-cover.webp",
+    "href": "downloads/runaway-bangkok-2026-11-29.pdf",
+    "width": 960,
+    "height": 1200,
+    "alt": "Thai GL Weekly’s Runaway tour coverage cover with Becky Armstrong on stage in Bangkok",
+    "caption": "Runaway special issue · Becky Armstrong in Bangkok"
+  },
   "issue": {
     "number": "013",
     "dateLabel": "Monday 30 November",
     "href": "newsletter/issue-013/",
-    "hero": {
-      "src": "assets/homepage/runaway-bangkok-cover.webp",
-      "href": "downloads/runaway-bangkok-2026-11-29.pdf",
-      "width": 960,
-      "height": 1200,
-      "alt": "Thai GL Weekly’s Runaway tour coverage cover with Becky Armstrong on stage in Bangkok",
-      "caption": "Runaway special issue · Becky Armstrong in Bangkok"
-    },
     "stories": [
       {
         "label": "From the editor",
