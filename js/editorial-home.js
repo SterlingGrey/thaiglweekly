@@ -56,9 +56,12 @@
   mobileBar.querySelector('button').addEventListener('click', () => {
     barDismissed = true;
     try { sessionStorage.setItem('tgw-home-subscribe-dismissed', 'true'); } catch {}
-    const next = document.querySelector('#this-week a');
-    next?.focus({ preventScroll: true });
     syncSubscribeBar();
+    const visibleLink = [...document.querySelectorAll('main a, footer a')].find(link => {
+      const rect = link.getBoundingClientRect();
+      return rect.top >= 0 && rect.bottom <= innerHeight && rect.height > 0;
+    });
+    visibleLink?.focus({ preventScroll: true });
   });
   mobileBar.querySelector('a').addEventListener('click', () => {
     requestAnimationFrame(() => embed.querySelector('input[type="email"]')?.focus({ preventScroll: true }));

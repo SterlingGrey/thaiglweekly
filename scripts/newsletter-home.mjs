@@ -496,7 +496,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
         <p class="kicker">This week</p>
         <h2 class="serif" id="issue-title">Issue ${issue.number} · ${escapeHtml(issue.dateLabel)}</h2>
       </div>
-      <span class="issue-archive"><a class="more" href="newsletter/">Browse all issues →</a><br><a href="newsletter/issue-012/">Read the 23 November edition</a></span>
+      <a class="more" href="newsletter/">Browse all issues →</a>
     </div>
     <div class="story-grid">
       ${issue.stories.map((story, index) => `<article class="story${index === 0 ? ' lead' : ''}">
@@ -617,7 +617,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
       <div class="host">
         <h3 class="serif">Stephanie Grey</h3>
         <p class="role">Host &amp; Contributing Editor</p>
-        <p>Stephanie introduces herself as host and contributing editor in the current issue.</p>
+        <p>Stephanie Grey is a host and contributing editor of Thai GL Weekly.</p>
       </div>
       <div class="host">
         <h3 class="serif">Dao</h3>
@@ -646,6 +646,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
         <h3 class="serif">Read</h3>
         <ul>
           <li><a href="#this-week">This week's issue</a></li>
+          <li><a href="newsletter/issue-012/">23 November edition</a></li>
           <li><a href="#tracker">The Tracker</a></li>
           <li><a href="#runaway">Runaway special issue</a></li>
           <li><a href="#books">Books &amp; free chapters</a></li>
