@@ -4184,10 +4184,10 @@
       ],
       "confidence": "announced",
       "image": {
-        "url": "https://img.youtube.com/vi/TDY-ZwAtCPI/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "TDY-ZwAtCPI",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/lunar-secret-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://mydramalist.com/805744-lunar-secret",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with North Star Entertainment."
       }
     },
     {
