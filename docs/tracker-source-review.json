@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-01T13:16:35.112486+00:00",
-  "scope": "Partial Tuesday near-premiere review. Main/liveJSON matched. Current official FRT trailer description now specifies Buy My Boss2Dec premiere and uncut Wednesdays19:00ICT/iQIYI, superseding previously retrieved YouTube-only wording for uncut. Love on HireEP8Express distinction unchanged.",
+  "checkedAt": "2026-12-01T19:26:48.754381+00:00",
+  "scope": "Partial Tuesday afternoon review. Main156031e/liveJSON byte-match; morning Buy My Boss premiere correction retained and current mainVerify/PagesSUCCESS. Official WeTV Built in Love remainsfullEP6VIP/EP7teaser before Wednesday slot. No new confirmed episode.",
   "open": [
-    "Buy My Boss title-specific iQIYI route/access tier/country playback/subtitles unverified; official homepage has no invented album slug. Future episode dates/count provisional; earlier YouTube release window not assumed cancelled.",
-    "Love on Hire remainsEP8Express/regularVIPthroughEP7/EP9teaser.",
-    "Otherairing/archiveoutsidepartialscope; globalverified_at2026-10-22 retained."
+    "Built in LoveEP7 remains teaser, not released; Wednesdaybroadcast20:30/uncut21:30ICT research lead only.",
+    "Buy My Boss2Dec19:00ICT/iQIYIuncut remains source-confirmed; title-specific route/tier/countryplayback and totalcount remain unverified. No airedstatus inferred.",
+    "Other airing/near-premiere/archive outside partialpass; exactEP3/4timestamps and staticprogresspill gap retained. Globalverified_at2026-10-22 unchanged."
   ]
 }
