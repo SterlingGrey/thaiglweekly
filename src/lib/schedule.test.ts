@@ -239,7 +239,7 @@ test("Buy My Boss uses FRT's confirmed premiere time with provisional later date
     show.sources.some((source) => source.url === "https://www.naewna.com/n/entertainment/95626/"),
     true,
   );
-  assert.match(show.wrap_note || "", /Future episode dates.*remain provisional/i);
+  assert.match(show.wrap_note || "", /Later episode dates remain provisional/i);
 });
 
 test("Bake Love Feeling keeps only its official pilot and no placeholder date", () => {
