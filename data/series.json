@@ -2894,6 +2894,11 @@
           "label": "Current official FRT trailer description: 2 December premiere, uncut Wednesdays19:00 on iQIYI/IQ.com only; description directly retrieved1December.",
           "url": "https://www.youtube.com/watch?v=lLQ5ADjXJbk",
           "checked": "2026-12-01"
+        },
+        {
+          "label": "Official iQIYI album updated1/8 and dedicated fullEP1 metadata order1/episodeType0 verified directly.",
+          "url": "https://www.iq.com/play/buy-my-boss-episode-1-x1oxg6tyx4?lang=en_us",
+          "checked": "2026-12-02"
         }
       ],
       "conflicts": [],
@@ -2913,10 +2918,10 @@
       "platforms": [
         {
           "name": "iQIYI",
-          "url": "https://www.iq.com/",
+          "url": "https://www.iq.com/album/buy-my-boss-2026-1s6g9pza0it?lang=en_us",
           "preferred": true,
           "uncut": true,
-          "note": "FRT’s current official trailer description announces the premiere on 2 December and the uncut edition every Wednesday at 19:00 ICT on iQIYI and IQ.com only. Title-specific viewing route, access tier, country playback and subtitles remain unverified."
+          "note": "iQIYI lists full episode 1 of 8. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Country playback, access tier and subtitle rendering have not been tested."
         },
         {
           "name": "YouTube",
@@ -2925,7 +2930,7 @@
         }
       ],
       "confidence": "confirmed",
-      "wrap_note": "FRT’s current official trailer description confirms 2 December 2026 and Wednesdays at 19:00 ICT for the iQIYI uncut edition. Future episode dates and the stored eight-episode count remain provisional; country playback and access tier are untested.",
+      "wrap_note": "FRT confirms the 2 December premiere and Wednesdays at 19:00 ICT for the iQIYI uncut edition. iQIYI now lists full episode 1 and eight total episodes. Later episode dates remain provisional.",
       "image": {
         "url": "assets/series/buy-my-boss-official-poster.jpg",
         "kind": "poster",
@@ -2942,9 +2947,14 @@
           "checked": "2026-12-01",
           "note": "FRT’s current official trailer description confirms 2 December 2026 and Wednesdays at 19:00 ICT for the iQIYI uncut edition. Future episode dates and the stored eight-episode count remain provisional; country playback and access tier are untested.",
           "source": "https://www.youtube.com/watch?v=lLQ5ADjXJbk"
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "iQIYI lists full episode 1 of 8. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Country playback, access tier and subtitle rendering have not been tested.",
+          "source": "https://www.iq.com/play/buy-my-boss-episode-1-x1oxg6tyx4?lang=en_us"
         }
       ],
-      "availability_note": "FRT’s current official trailer description confirms 2 December 2026 and Wednesdays at 19:00 ICT for the iQIYI uncut edition. Future episode dates and the stored eight-episode count remain provisional; country playback and access tier are untested."
+      "availability_note": "iQIYI lists full episode 1 of 8. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Country playback, access tier and subtitle rendering have not been tested."
     },
     {
       "title_th": "รักนี้ตีตรา",
