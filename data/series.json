@@ -451,10 +451,10 @@
       "confidence": "confirmed",
       "availability_note": "Netflix availability follows Netflix regional catalogues. Not a worldwide guarantee.",
       "image": {
-        "url": "https://img.youtube.com/vi/-m-afYbLgTA/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "-m-afYbLgTA",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/in-love-forever-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://x.com/LingOrmCH3",
+        "permission": "Official promotional artwork for editorial identification on the tracker card. Rights remain with Channel 3."
       },
       "wrap_note": "Aired 2026-06-19 to 2026-09-04"
     },
@@ -590,10 +590,10 @@
       ],
       "confidence": "confirmed",
       "image": {
-        "url": "https://img.youtube.com/vi/tq-GGjCLdHU/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "tq-GGjCLdHU",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/my-ladys-bodyguard-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://x.com/KongthupsPdc/status/2065056669965631964",
+        "permission": "Official promotional artwork for editorial identification on the tracker card. Rights remain with Kongthup's Production."
       },
       "wrap_note": "Aired 2026-06-25 to 2026-09-03. EP 11 is a 15-minute special; the story ended at EP 10 on 27 Aug."
     },
@@ -6820,10 +6820,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/UvIsfte-G-4/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "UvIsfte-G-4",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/the-secret-of-us-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://x.com/SOU_Ch3Official",
+        "permission": "Official promotional artwork for editorial identification on the tracker card. Rights remain with Channel 3."
       },
       "availability_note": "Official 3Plus YouTube uploads carry English subtitles. Netflix availability is regional and was not available in the United States when checked on 24 Sep 2026."
     },
