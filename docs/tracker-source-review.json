@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-12-02T13:23:23.040800+00:00",
-  "scope": "Focused Wednesday premiere review. Main/liveJSON matched; official iQIYI search revealed actual Buy My Boss album. Direct album1/8 and dedicated fullEP1metadata confirmed; title route/count/availability correction. Built in Love remainsEP6VIP/EP7teaser ahead21:30ICTuncut slot.",
+  "checkedAt": "2026-12-02T19:23:05.123433+00:00",
+  "scope": "Focused Wednesday afternoon review after Bangkok evening slots. Main/liveJSON matched. Official WeTV Built in Love playlist now fullEP7VIP/fullEP8Express; separate teasers do not replace full entries. Preserve regular-run vs Express distinction.",
   "open": [
-    "Buy My BossEP1full confirmed, embeddedpayMarkblank is not proof of worldwidefreeaccess. Countryplayback/tier/subtitles untested; laterdates provisional.",
-    "Built in LoveEP7not yetconfirmed; recordeduncut21:30ICT slot remainsahead.",
-    "Otherairing/near premieres/archiveoutsidefocusedpass; staticprogressgap/fullverified_at2026-10-22 retained."
+    "Built in Love fullEP7VIP/fullEP8Express confirmed; no regularVIPEP8release inferred. Existing dated rows unchanged; playback/subtitles/countryaccess untested.",
+    "Otherairing/near premieres/archiveoutsidefocusedpass. MorningBuyMyBossEP1correction retained; globalverified_at2026-10-22 unchanged."
   ]
 }

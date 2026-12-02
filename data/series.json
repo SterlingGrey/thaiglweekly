@@ -2754,6 +2754,11 @@
           "label": "Official WeTV uncut playlist lists full EP6 VIP and EP7 teaser after the 25 November slot.",
           "url": "https://wetv.vip/en/play/z506bchzh793iok",
           "checked": "2026-11-25"
+        },
+        {
+          "label": "Official WeTV playlist: full07VIP/full08Express, teasers separate, reviewed after Wednesday slot.",
+          "url": "https://wetv.vip/en/play/z506bchzh793iok",
+          "checked": "2026-12-02"
         }
       ],
       "conflicts": [],
@@ -2775,7 +2780,7 @@
           "name": "WeTV",
           "uncut": true,
           "url": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)",
-          "note": "WeTV lists full episodes 1–6 in the uncut edition, with episodes 2–6 marked VIP. Episode 7 is a teaser. Country playback and subtitle rendering have not been tested.",
+          "note": "WeTV lists full episodes 1–7 in the uncut edition, with episodes 2–7 marked VIP. Full episode 8 is listed separately as Express access; this does not confirm its regular VIP release. Episode 8 also has a separate teaser. Country playback and subtitle rendering have not been tested.",
           "preferred": true
         }
       ],
@@ -2788,7 +2793,7 @@
         "checked": "2026-10-13",
         "permission": "Official promotional poster published by Studio Wabi Sabi; used for editorial identification on the Tracker. Rights remain with the respective rights holders; no separate reuse license is asserted."
       },
-      "availability_note": "WeTV lists full episodes 1–6 in the uncut edition, with episodes 2–6 marked VIP. Episode 7 is a teaser. Country playback and subtitle rendering have not been tested.",
+      "availability_note": "WeTV lists full episodes 1–7 in the uncut edition, with episodes 2–7 marked VIP. Full episode 8 is listed separately as Express access; this does not confirm its regular VIP release. Episode 8 also has a separate teaser. Country playback and subtitle rendering have not been tested.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -2808,6 +2813,11 @@
         {
           "checked": "2026-11-25",
           "note": "WeTV lists full episodes 1–6 in the uncut edition, with episodes 2–6 marked VIP. Episode 7 is a teaser. Country playback and subtitle rendering have not been tested.",
+          "source": "https://wetv.vip/en/play/z506bchzh793iok"
+        },
+        {
+          "checked": "2026-12-02",
+          "note": "WeTV lists full episodes 1–7 in the uncut edition, with episodes 2–7 marked VIP. Full episode 8 is listed separately as Express access; this does not confirm its regular VIP release. Episode 8 also has a separate teaser. Country playback and subtitle rendering have not been tested.",
           "source": "https://wetv.vip/en/play/z506bchzh793iok"
         }
       ]
