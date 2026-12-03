@@ -451,10 +451,10 @@
       "confidence": "confirmed",
       "availability_note": "Netflix availability follows Netflix regional catalogues. Not a worldwide guarantee.",
       "image": {
-        "url": "https://img.youtube.com/vi/-m-afYbLgTA/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "-m-afYbLgTA",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/in-love-forever-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://x.com/Thaiglplsmass/status/2031341701298855939",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Channel 3 Thailand."
       },
       "wrap_note": "Aired 2026-06-19 to 2026-09-04"
     },
@@ -590,10 +590,10 @@
       ],
       "confidence": "confirmed",
       "image": {
-        "url": "https://img.youtube.com/vi/tq-GGjCLdHU/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "tq-GGjCLdHU",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/my-ladys-bodyguard-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://mydramalist.com/809782-my-lady-s-bodyguard",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Kongthup's Production."
       },
       "wrap_note": "Aired 2026-06-25 to 2026-09-03. EP 11 is a 15-minute special; the story ended at EP 10 on 27 Aug."
     },
@@ -679,10 +679,10 @@
       ],
       "confidence": "confirmed",
       "image": {
-        "url": "https://img.youtube.com/vi/U2ozG4r_HZw/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "U2ozG4r_HZw",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/4-elements-the-fire-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://x.com/Thaiglplsmass/status/2066386733344924063",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with NorthStar Entertainment."
       },
       "wrap_note": "Aired 2026-07-11 to 2026-08-29"
     },
