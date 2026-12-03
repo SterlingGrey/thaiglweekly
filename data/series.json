@@ -3148,6 +3148,11 @@
           "label": "Official artwork replacement: S CLASS OFFICIAL video thumbnail, uploader and image checked",
           "url": "https://www.youtube.com/watch?v=uXpZBnvfVj8",
           "checked": "2026-10-29"
+        },
+        {
+          "label": "Official WeTV full episode 1 page and playlist; ten episodes total. Listing review, not country playback verification.",
+          "url": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7",
+          "checked": "2026-12-03"
         }
       ],
       "conflicts": [],
@@ -3161,23 +3166,36 @@
       "title": "My Boss, I Love You",
       "studio": "S Class Entertainment",
       "pairing": "DianaYoshi",
-      "total_episodes": null,
+      "total_episodes": 10,
       "status": "upcoming",
       "year": 2026,
       "platforms": [
         {
           "name": "Channel 3"
+        },
+        {
+          "name": "WeTV",
+          "url": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7",
+          "preferred": true,
+          "note": "WeTV lists full episode 1 and a ten-episode series. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Country playback, access tier and subtitle rendering have not been tested."
         }
       ],
       "confidence": "confirmed",
-      "availability_note": "The official teaser confirms Thai broadcast on Channel 3HD from 28 Nov 2026. Episode count and an international legal viewing route have not yet been announced.",
+      "availability_note": "WeTV lists full episode 1 and a ten-episode series. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Country playback, access tier and subtitle rendering have not been tested.",
       "wrap_note": "Filming is complete. The official teaser confirms Saturdays at 22:30 ICT on Channel 3HD from 28 Nov 2026.",
       "image": {
         "url": "assets/series/my-boss-i-love-you-official-poster.jpg",
         "kind": "poster",
         "source": "https://mydramalist.com/806028-hak-na-my-boss",
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with S CLASS ENTERTAINMENT."
-      }
+      },
+      "verified_updates": [
+        {
+          "checked": "2026-12-03",
+          "note": "WeTV lists full episode 1 and a ten-episode series. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Country playback, access tier and subtitle rendering have not been tested.",
+          "source": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7"
+        }
+      ]
     },
     {
       "title_th": "",
