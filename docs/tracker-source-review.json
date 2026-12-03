@@ -1,11 +1,8 @@
 {
-  "checkedAt": "2026-12-03T13:19:38.683950+00:00",
-  "scope": "Thursday morning partial review: main and live catalog matched before edits. Reviewed official listings for Built in Love, Buy My Boss, Love on Hire, Love Bound, Oxytoxin, Under Her Rules, Love Me to Hurt Me, and recent premiere My Boss I Love You. Confirmed My Boss I Love You full EP1 on WeTV and ten episodes total; added official viewing link. Existing dated rows retained.",
+  "checkedAt": "2026-12-03T19:16:27.348956+00:00",
+  "scope": "Thursday afternoon focused review after Bangkok Thursday evening slot. Current main/live catalog matched. Official Love on Hire album, dedicated EP8 page and direct generic-page HTML now mark full EP8 VIP; generic web extraction still showed stale Express. Publish access-tier correction; no inferred release timestamp or EP9 full episode.",
   "open": [
-    "Love on Hire: full EP1–7, EP8 Express, EP9 teaser before today’s Bangkok evening slot; review again after slot. Built in Love EP7 VIP/EP8 Express and Buy My Boss EP1/8 unchanged.",
-    "Love Bound remains EP4/8. Under Her Rules album extraction regressed to EP3, but direct full EP4 metadata confirms VIP; retained EP4. Love Me to Hurt Me direct EP4 metadata confirms VIP.",
-    "Oxytoxin header says six episodes but only EP1–4 have individual durations/synopses; no full EP5 or EP6 inferred.",
-    "My Boss I Love You GagaOOLala EP1 URL resolved only to cookie screen; do not claim country availability. WeTV EP1 full listing and ten-episode total verified; playback, access tier and subtitles not tested. Future dates not generated from cadence.",
-    "Other near premieres, undated titles and archive outside this partial review; catalog-wide verified_at remains 2026-10-22."
+    "Love on Hire full EP1–8 confirmed, EP2–8 VIP; EP9 teaser only. Direct official HTML and dedicated EP8 page resolve generic extraction conflict; country playback/subtitles untested. Existing dated rows retained.",
+    "Morning eight-title partial review and My Boss I Love You EP1 correction retained. Other titles and full catalog outside this focused pass; catalog-wide verified_at remains 2026-10-22."
   ]
 }
