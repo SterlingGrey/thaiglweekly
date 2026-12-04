@@ -5761,10 +5761,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/F4FdHMqyKD0/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "F4FdHMqyKD0",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/clairebell-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.one31.net/shows/detail/589",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Mine Media Production / ONE31."
       }
     },
     {
@@ -6656,10 +6656,10 @@
       "availability_note": "All 12 episodes are available with English subtitles on IDOLFACTORY OFFICIAL's YouTube channel.",
       "wrap_note": "Official English-subtitled YouTube uploads ran from 19 Nov 2022 through 18 Feb 2023.",
       "image": {
-        "url": "https://img.youtube.com/vi/f7Kso0QOaiE/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "f7Kso0QOaiE",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/gap-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://th.wikipedia.org/wiki/%E0%B9%84%E0%B8%9F%E0%B8%A5%E0%B9%8C:GAP_Poster.jpg",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with IDOLFACTORY."
       }
     },
     {
@@ -6963,10 +6963,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/DH8gDbK5PHA/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "DH8gDbK5PHA",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/affair-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://zh.wikipedia.org/wiki/File:Affair_the_series.jpg",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with CHANGE 2561."
       },
       "availability_note": "Netflix US listing with English subtitles verified on 24 Sep 2026. Official CHANGE2561 YouTube uploads include an uncensored version."
     },
