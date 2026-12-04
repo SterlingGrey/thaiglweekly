@@ -26,7 +26,7 @@ test("shop has eight direct product links and the approved prices", () => {
     "phattara-lin-tee", "anin-rattanakosin-back-print-tee", "phattara-lin-back-print-tee", "tide-shadow-cover-tee", "tide-shadow-mug"].map(slug => base + slug));
   // Prices as set on the Fourthwall products, 22 Nov 2026: tees 28, mugs 18 and 20. Back-print tees $28, Sterling 24 Nov.
   const prices = [...markup.matchAll(/<p class="price">([^<]*)<\/p>/g)].map(match => match[1]);
-  assert.deepEqual(prices, ["$28", "11 oz $18 · 15 oz $20", "$28", "$28", "$28", "$28", "$28", "11 oz $18 · 15 oz $20"]);
+  assert.deepEqual(prices, ["From $28", "11 oz $18 · 15 oz $20", "From $28", "From $28", "From $28", "From $28", "From $28", "11 oz $18 · 15 oz $20"]);
   assert.equal((markup.match(/[$€£฿]\s?\d/g) || []).length, 10, "no price outside the eight cards");
   for (const [, address] of markup.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)) {
     // The one allowed outside script is the site-wide Cloudflare Web Analytics beacon (cookieless; see privacy.html).
