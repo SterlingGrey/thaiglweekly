@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-11-22T13:19:48.523164+00:00",
-  "scope": "Partial Sunday morning review. Public JSON matched current main. North Star official channel feed now confirms all four EP10 uncut parts; first and final part metadata public, uploaded21November. Love Bound English listing remains2/8 ahead of tonight slot.",
+  "checkedAt": "2026-12-03T19:16:27.348956+00:00",
+  "scope": "Thursday afternoon focused review after Bangkok Thursday evening slot. Current main/live catalog matched. Official Love on Hire album, dedicated EP8 page and direct generic-page HTML now mark full EP8 VIP; generic web extraction still showed stale Express. Publish access-tier correction; no inferred release timestamp or EP9 full episode.",
   "open": [
-    "Third Person: full EP10 four-part upload confirmed via official channel feed; country playback/subtitles untested.",
-    "Love Bound: English iQIYI EP2 page still2/8; recorded Sunday22:30ICT slot remains ahead at20:18ICT check-in.",
-    "Other airing titles and near-premiere/archive gaps outside partial review."
+    "Love on Hire full EP1–8 confirmed, EP2–8 VIP; EP9 teaser only. Direct official HTML and dedicated EP8 page resolve generic extraction conflict; country playback/subtitles untested. Existing dated rows retained.",
+    "Morning eight-title partial review and My Boss I Love You EP1 correction retained. Other titles and full catalog outside this focused pass; catalog-wide verified_at remains 2026-10-22."
   ]
 }

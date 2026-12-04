@@ -288,3 +288,19 @@ Scout (Codex) publishes the16Novapproved Terms/Privacy/Refunds under the existin
 
 ### 2026-11-21 · Scout (Codex) · Issue012 approved welcome
 Published approved14s Steph/Dao kitchen welcome, poster and transcript page for Monday23Nov newsletter. Earlier failed LTX test excluded. No tracker/checkout changes.
+
+
+### 2026-11-22 · Scout (Codex) · Freshness alert and Love Bound metadata
+Freshness watch45085253783 stopped at fetch ECONNRESET before evaluating catalog freshness. Daily rebuild45077561700/Pages45077592767 succeeded; five public assets byte-matched dae837b and unchanged local check passed. iQIYI English now lists Love BoundEP3/8 and its dedicated page; card note corrected without inventing EP3 release timestamp or later episode rows. Partial source review only; full-catalog verified_at remains22Oct. No workflow schedule/security/account/paid surface changes.
+
+## 28 November 2026 · Scout (Codex) · Issue 013 acquisition preparation
+Prepared signup copy correction: removed the false claim that email confirmation unlocks the full Tracker. Tracker remains free without sign-in. No subscriber workflow or account changes. Newsletter/campaign design remains review-only in HQ/Monday newsletter - 30 Nov 2026; no issue send, campaign schedule or rollout inferred.
+
+Same preparation: complete already-sent Issue 012 web archive added with dated archive banner, email-only footer removed, and original essay retained. Homepage highlights/sample and signup sample now point to 23 November rather than 2 November/19 October. Review branch only; no deployment claimed.
+
+## 28 November 2026 · Scout (Codex) · Free full Issue 013
+Sterling directly authorized making Monday’s complete issue free without signup, privacy reassurance and Sat/Sun/Mon promotion of the issue itself. Prepared early-edition web archive at newsletter/issue-013/ dated30Nov/prepared28Nov, optional subscription, print/save control, actual Stephanie photo/approved intro, small official TGW logo and restrained Thai weekday/colour accents. No personal biography/BookThree/premium launch. Native email remains separate from web publication and needs its actual schedule/send receipt; billing invoice pending owner action. Updated persistent homepage/signup/privacy sources and social metadata.
+
+
+### 28 Nov 2026: hosted 1 December book release scheduled, Scout (Codex)
+Sterling directly approved all three BookTwo pages to go live Tuesday1Dec and organic Jarvis/Rocky promotion handoff. Inert date-gated workflow and frozen hashmanifest only are staged on main; actual approved pages/downloads/art remain in an authenticated draft-release asset, verified anonymous404, never a public source branch before release. Earliest release14:00UTC09EST1Dec2026; checks09:07/22/37/52ET and12:37ETfallback, expires midnightET. Preflight uses real hosted token/provider download and ephemeral build, never commits/deploys. Scheduled release stages frozenfiles, validates current-main insertion contexts, runs tests/build, commits once, explicitly requests Pages, verifies every public artifact hash. Existing weekly/free/premium gates unaffected. No new credentials, account grants, ads, subscriber sends or premium activation.

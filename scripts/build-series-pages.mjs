@@ -80,7 +80,7 @@ for (const id of Object.keys(pilots)) {
 }
 writeFileSync(trackerPath, tracker);
 
-const routes = ['/', '/originals.html', '/tide-and-shadow-echoes.html', '/next-watch.html', '/tracker.html', '/subscribe.html', '/privacy.html', '/corrections.html', '/terms.html', '/refund.html', '/audience.html', ...Object.keys(pilots).map(id => `/shows/${id}/`)];
+const routes = ['/', '/originals.html', '/tide-and-shadow.html', '/the-ledger-and-the-rose.html', '/originals/tide-and-shadow-ch1.html', '/originals/the-ledger-and-the-rose-cold-open.html', '/terms-of-surrender.html', '/terms-of-surrender-opening.html', '/one-in-a-hundred.html', '/tide-and-shadow-echoes.html', '/next-watch.html', '/tracker.html', '/subscribe.html', '/privacy.html', '/corrections.html', '/terms.html', '/refund.html', '/audience.html', ...Object.keys(pilots).map(id => `/shows/${id}/`)];
 function archiveRoutes(dir, prefix) {
   if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

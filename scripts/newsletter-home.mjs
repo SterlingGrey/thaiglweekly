@@ -1,34 +1,682 @@
-// Newsletter-first front door. Tracker remains free at its permanent URL.
-export function newsletterHome(beacon = "") { return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thai GL Weekly — Your Thai GL week, brought together</title><meta name="description" content="Sterling’s Top Six, thoughtful essays, Dao’s films and the Thai GL week ahead. A free Monday newsletter, plus a free series Tracker."><link rel="canonical" href="https://thaiglweekly.com/"><link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="css/site.css"><style>
-body{background:#101321;color:#f6f2e8}.home-wrap{max-width:1120px;margin:auto;padding:0 28px}.home-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border-bottom:1px solid #ffffff24}.home-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f3cf79;font-size:1.05rem;letter-spacing:.08em}.home-brand img{width:64px;height:64px;object-fit:contain}.home-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem}.home-links a{color:#eee6d6}.home-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:52px;align-items:center;padding:56px 0}.eyebrow{color:#f3cf79;text-transform:uppercase;font-size:.75rem;letter-spacing:.14em;margin-bottom:16px}.home-hero h1{font-size:clamp(2.25rem,5vw,4rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 22px}.home-lead{color:#d3d2dd;font-size:1.1rem;line-height:1.7;max-width:540px}.home-signup{padding:28px;background:#1a1e31;border:1px solid #eed18755;border-radius:18px}.home-signup h2{font-size:1.35rem;margin:0 0 10px}.home-signup p{color:#d3d2dd;line-height:1.6}.home-confirm{font-size:.9rem;margin-top:16px}.home-confirm strong{color:#f6f2e8}.home-fine{font-size:.8rem}.home-section{padding:34px 0;border-top:1px solid #ffffff24}.home-section h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 12px}.home-section-intro{color:#c8c7d3;line-height:1.65;margin-bottom:24px}.home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.home-card{background:#191d2d;border:1px solid #ffffff20;border-radius:14px;overflow:hidden}.home-card-copy{padding:22px}.home-card h3{font-size:1.25rem;line-height:1.3;margin:0 0 14px}.home-card p{color:#cfced9;font-size:.95rem;line-height:1.7}.home-card a{color:#f3cf79}.home-film{display:block}.home-film img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.home-tracker{display:flex;justify-content:space-between;align-items:center;gap:26px;background:#1a2230;border:1px solid #ffffff24;border-radius:16px;padding:28px;margin:28px 0 12px}.home-tracker p{color:#cfced9;line-height:1.6;margin:8px 0 0}.home-button{display:inline-block;padding:13px 20px;border-radius:8px;background:#f3cf79;color:#151625!important;font-weight:700;text-decoration:none;white-space:nowrap}.home-footer{padding:34px 0;font-size:.85rem;color:#bfbdca;line-height:1.8}.home-footer a{color:#d7c392;margin-right:16px}.home-trust{font-size:.9rem;color:#bfbdca;margin-top:20px;line-height:1.7}@media(max-width:720px){.home-wrap{padding:0 20px}.home-nav{gap:15px;align-items:flex-start;flex-direction:column;padding:16px 0}.home-brand img{width:44px;height:44px}.home-links{gap:20px}.home-hero{grid-template-columns:1fr;gap:24px;padding:30px 0}.home-hero h1{font-size:2.3rem;margin-bottom:16px}.home-lead{font-size:1rem}.home-signup{padding:20px}.home-cards{grid-template-columns:1fr}.home-tracker{align-items:flex-start;flex-direction:column;padding:22px}.home-button{white-space:normal}.home-section{padding:28px 0}}
-</style><script>
+import { readFileSync } from "node:fs";
+
+const homepage = JSON.parse(readFileSync(new URL("../data/homepage.json", import.meta.url), "utf8"));
+const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+
+export function newsletterHome(beacon = "", catalog) {
+  const { featuredStory, issue, verifiedAirings } = homepage;
+  const airings = verifiedAirings.flatMap(({ seriesId, number, airsAt, source, edition }) => {
+    const series = catalog.series.find(entry => entry.id === seriesId);
+    const episode = series?.episodes?.find(entry => entry.number === number);
+    if (episode?.airs_at !== airsAt || episode.time_unverified ||
+        !series.verified_updates?.some(update => update.source === source)) return [];
+    return [{ title: series.title, number, airsAt, source, edition }];
+  });
+  const airingsJson = JSON.stringify(airings).replaceAll("<", "\\u003c");
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="assets/favicon.png">
+<title>Thai GL Weekly · Your Thai GL week, brought together</title>
+<meta name="description" content="Thai GL series, essays and original fiction. Find your next watch and get the free Monday newsletter.">
+<link rel="canonical" href="https://thaiglweekly.com/">
+<link rel="stylesheet" href="css/newsletter-confirmation.css">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FAF4E8;
+    --surface:#FFFDF7;
+    --surface-2:#F3EAD8;
+    --ink:#2B1B1B;
+    --ink-soft:#5D4A42;
+    --maroon:#5E1F24;
+    --maroon-deep:#43151A;
+    --maroon-ink:#F7EBD9;
+    --gold:#795818;
+    --gold-bright:#C9A227;
+    --line:#E3D5BC;
+    --line-strong:#C9B489;
+    --shadow:0 18px 40px rgba(67,21,26,.14);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161010;
+      --surface:#211719;
+      --surface-2:#2A1D1F;
+      --ink:#F2E7D3;
+      --ink-soft:#C9B6A4;
+      --maroon:#7E2B32;
+      --maroon-deep:#33161A;
+      --maroon-ink:#F7EBD9;
+      --gold:#D3A94F;
+      --gold-bright:#E3BC5E;
+      --line:#3A2A2C;
+      --line-strong:#57403F;
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--maroon)}
+  @media (prefers-color-scheme: dark){ a{color:var(--gold-bright)} }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+  /* ---------- Slim utility bar: date + translate ---------- */
+  .utility{
+    background:var(--maroon-deep);
+    color:var(--maroon-ink);
+    font-size:13.5px;
+  }
+  .utility .wrap{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    min-height:40px;padding-top:2px;padding-bottom:2px;
+  }
+  .utility .date{letter-spacing:.02em;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .translate{position:relative;flex:none}
+  .translate-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    min-height:36px;padding:6px 14px;
+    background:transparent;color:var(--maroon-ink);
+    border:1px solid rgba(247,235,217,.45);border-radius:999px;
+    font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  }
+  .translate-btn:hover,.translate-btn:focus-visible{border-color:var(--gold-bright);color:#fff;outline:none}
+  .translate-btn svg{flex:none}
+  .translate-btn .lbl-short{display:none}
+  .translate-panel{
+    position:absolute;right:0;top:calc(100% + 10px);z-index:60;
+    width:min(320px,86vw);
+    background:var(--surface);color:var(--ink);
+    border:1px solid var(--line-strong);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;
+  }
+  .translate-panel[hidden]{display:none}
+  .translate-panel h3{margin:0 0 4px;font-size:19px;font-weight:600}
+  .translate-panel p{margin:0 0 12px;font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .lang-grid button{
+    min-height:44px;padding:8px 10px;text-align:left;
+    background:var(--surface-2);color:var(--ink);
+    border:1px solid var(--line);border-radius:9px;
+    font:inherit;font-size:15px;cursor:pointer;
+  }
+  .lang-grid button:hover,.lang-grid button:focus-visible{border-color:var(--gold);outline:none}
+  .lang-grid button[aria-pressed="true"]{border-color:var(--maroon);font-weight:700}
+  .translate-note{margin-top:12px;font-size:13px;color:var(--ink-soft)}
+  .translate-note strong{color:var(--ink)}
+
+  /* ---------- Masthead ---------- */
+  .masthead{border-bottom:1px solid var(--line-strong);background:var(--bg)}
+  .masthead > .wrap{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+    padding-top:26px;padding-bottom:18px;flex-wrap:wrap;
+  }
+  .wordmark{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;
+    font-size:clamp(38px,4.6vw,54px);line-height:1;letter-spacing:.01em;color:var(--ink);text-decoration:none}
+  .wordmark .gl{color:var(--maroon)}
+  @media (prefers-color-scheme: dark){ .wordmark .gl{color:var(--gold-bright)} }
+  .tagline{margin:6px 0 0;font-size:14px;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase}
+  .mast-actions{display:flex;align-items:center;gap:12px;padding-bottom:6px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 24px;border-radius:999px;
+    font:inherit;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-maroon{background:var(--maroon);color:#FBF3E2}
+  .btn-maroon:hover{background:var(--maroon-deep)}
+  .btn-gold{background:var(--gold-bright);color:#2B1B1B}
+  .btn-gold:hover{background:var(--gold);color:#fff}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--gold)}
+  nav.primary{border-top:1px solid var(--line)}
+  nav.primary .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:0;padding-bottom:0}
+  nav.primary a{
+    display:inline-flex;align-items:center;min-height:48px;padding:10px 14px;
+    color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:600;
+    border-bottom:3px solid transparent;
+  }
+  nav.primary a:hover,nav.primary a:focus-visible{color:var(--maroon);border-bottom-color:var(--gold-bright);outline:none}
+  @media (prefers-color-scheme: dark){ nav.primary a:hover{color:var(--gold-bright)} }
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--maroon-deep);color:var(--maroon-ink)}
+  .hero .wrap{
+    display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,4.5vw,64px);
+    align-items:center;padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(36px,5vw,64px);
+  }
+  .hero .kicker{font-size:13.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 16px}
+  .hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+    font-size:clamp(42px,4.8vw,64px);line-height:1.04;margin:0 0 18px;color:#FBF3E2}
+  .hero h1 em{font-style:italic;color:var(--gold-bright)}
+  .hero .lede{font-size:19px;line-height:1.55;color:#EAD9BE;margin:0 0 28px;max-width:34em}
+  .signup{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+  .signup label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .signup input{
+    flex:1 1 260px;min-height:54px;padding:14px 18px;
+    font:inherit;font-size:16px;color:#2B1B1B;
+    background:#FFFDF7;border:1px solid #FFFDF7;border-radius:999px;
+  }
+  .signup input:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+  .signup .btn{min-height:54px}
+  .signup-note{margin:14px 0 0;font-size:14px;color:#D8C6A4;max-width:36em}
+  .signup-msg{margin:14px 0 0;font-size:15px;font-weight:600;color:var(--gold-bright)}
+  .hero-points{display:flex;gap:22px;flex-wrap:wrap;margin:26px 0 0;padding:20px 0 0;border-top:1px solid rgba(247,235,217,.22);list-style:none}
+  .hero-points li{font-size:14.5px;color:#EAD9BE}
+  .hero-points strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:#FBF3E2;line-height:1.1}
+  .hero-figure{margin:0}
+  .hero-figure .frame{
+    border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);
+    border:1px solid rgba(247,235,217,.25);
+    aspect-ratio:4/5;background:#101418;
+  }
+  /* The cover is a true 4:5 image in a true 4:5 frame — shown whole, never stretched. */
+  .hero-figure .frame a{display:block;width:100%;height:100%;outline-offset:-5px}
+  .hero-figure img{width:100%;height:100%;object-fit:cover}
+  .hero-figure figcaption{margin-top:12px;font-size:13px;color:#C9B48C;text-align:right}
+
+  /* ---------- Sections ---------- */
+  section.band{padding:clamp(44px,6vw,76px) 0}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+  .section-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(32px,3.4vw,44px);line-height:1.1;margin:0}
+  .section-head .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+  .section-head a.more{font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}
+  .section-head a.more:hover{text-decoration:underline}
+
+  .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .story{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;gap:10px;
+  }
+  .story .meta{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .story h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:27px;line-height:1.15;margin:0}
+  .story p{margin:0;color:var(--ink-soft);font-size:16px}
+  .story a.read{margin-top:auto;padding-top:8px;font-weight:700;font-size:15.5px;text-decoration:none}
+  .story a.read:hover{text-decoration:underline}
+  .story.lead{grid-column:span 2;background:var(--maroon);color:var(--maroon-ink);border-color:var(--maroon)}
+  .story.lead .meta{color:var(--gold-bright)}
+  .story.lead h3{font-size:clamp(30px,3vw,40px)}
+  .story.lead p{color:#EAD9BE}
+  .story.lead a.read{color:var(--gold-bright)}
+
+  /* ---------- Runaway feature ---------- */
+  .feature{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .feature .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,4.5vw,60px);align-items:center;
+    padding-top:clamp(44px,6vw,76px);padding-bottom:clamp(44px,6vw,76px)}
+  .feature figure{margin:0}
+  .feature .frame{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;background:#101418}
+  .feature .frame img{width:100%;height:100%;object-fit:cover}
+  .feature figcaption{margin-top:12px;font-size:13px;color:var(--ink-soft)}
+  .feature h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,3.8vw,50px);line-height:1.08;margin:0 0 16px}
+  .feature .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+  .feature p{color:var(--ink-soft);font-size:17.5px;margin:0 0 16px;max-width:36em}
+  .feature .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+  /* ---------- Books ---------- */
+  .book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .book{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .book .cover{background:#191013;display:flex;justify-content:center;padding:28px 28px 0}
+  .book .cover img{width:min(210px,72%);height:auto;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+  .book .body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .book .status{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .book h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:29px;line-height:1.12;margin:0}
+  .book p{margin:0;color:var(--ink-soft);font-size:15.5px}
+  .book .price{font-weight:700;color:var(--ink)}
+  .book .links{margin-top:auto;padding-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .book .links a{
+    display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;
+    border:1px solid var(--line-strong);border-radius:999px;
+    font-size:14.5px;font-weight:700;text-decoration:none;color:var(--ink);
+  }
+  .book .links a:hover{border-color:var(--gold);color:var(--maroon)}
+  @media (prefers-color-scheme: dark){ .book .links a:hover{color:var(--gold-bright)} }
+
+  /* ---------- Tracker band ---------- */
+  .tracker{background:var(--maroon-deep);color:var(--maroon-ink)}
+  .tracker .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:center;
+    padding-top:clamp(40px,5vw,60px);padding-bottom:clamp(40px,5vw,60px)}
+  .tracker h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(32px,3.6vw,46px);line-height:1.1;margin:0 0 12px;color:#FBF3E2}
+  .tracker p{margin:0;color:#EAD9BE;font-size:17.5px;max-width:38em}
+  .tracker .cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .tracker .fine{font-size:13.5px;color:#C9B48C}
+
+  /* ---------- Hosts ---------- */
+  .host-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .host{border-top:3px solid var(--gold-bright);padding-top:18px}
+  .host h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:28px;margin:0 0 6px}
+  .host .role{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .host p{margin:0 0 12px;color:var(--ink-soft);font-size:16px}
+  .host a{font-weight:700;font-size:15.5px;text-decoration:none}
+  .host a:hover{text-decoration:underline}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--maroon-deep);color:var(--maroon-ink);margin-top:0}
+  footer .wrap{padding-top:44px;padding-bottom:36px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+  footer h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;margin:0 0 10px;color:#FBF3E2}
+  footer p,footer a{font-size:15px;color:#EAD9BE}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  footer ul a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none}
+  footer ul a:hover{text-decoration:underline;color:#fff}
+  .foot-base{border-top:1px solid rgba(247,235,217,.22);margin-top:32px;padding-top:18px;font-size:13.5px;color:#C9B48C;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ---------- Design notes (part of the mockup deliverable) ---------- */
+  .notes{background:var(--surface-2);border-top:1px solid var(--line)}
+  .notes .wrap{padding-top:36px;padding-bottom:40px}
+  .notes h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;margin:0 0 6px}
+  .notes .sub{color:var(--ink-soft);margin:0 0 20px;font-size:15.5px}
+  .notes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 34px;margin:0;padding:0;list-style:none}
+  .notes-grid li{font-size:15.5px;color:var(--ink-soft);padding-left:22px;position:relative}
+  .notes-grid li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--gold-bright)}
+  .notes-grid strong{color:var(--ink)}
+
+  /* ---------- Responsive: stack, never squeeze ---------- */
+  @media (max-width:960px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-figure{max-width:520px}
+    .story-grid{grid-template-columns:1fr 1fr}
+    .story.lead{grid-column:span 2}
+    .feature .wrap{grid-template-columns:1fr}
+    .feature figure{max-width:520px}
+    .book-grid{grid-template-columns:1fr 1fr}
+    .tracker .wrap{grid-template-columns:1fr}
+    .host-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    body{font-size:16.5px}
+    .story-grid,.book-grid,.foot-grid{grid-template-columns:1fr}
+    .story.lead{grid-column:span 1}
+    /* Compact phone header: slim bar, one-line masthead, one-row nav —
+       so the promise and email field reach the first screen. */
+    .utility .date{font-size:12.5px}
+    .utility .date .loc{display:none}
+    .translate-btn{padding:5px 11px;font-size:13px}
+    .translate-btn .lbl-full{display:none}
+    .translate-btn .lbl-short{display:inline}
+    .masthead > .wrap{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:12px;padding-top:14px;padding-bottom:12px}
+    .wordmark{font-size:31px}
+    .tagline{display:none}
+    .mast-actions{padding-bottom:0}
+    .mast-actions .btn-ghost{display:none}
+    .mast-actions .btn{min-height:42px;padding:9px 15px;font-size:14.5px}
+    nav.primary .wrap{flex-wrap:wrap;gap:0 2px}
+    nav.primary a{min-height:42px;padding:8px 6px;font-size:13.5px}
+    .hero .wrap{padding-top:24px;padding-bottom:34px}
+    .hero .kicker{letter-spacing:.15em;margin-bottom:12px}
+    .hero h1{font-size:39px;margin-bottom:14px}
+    .hero .lede{font-size:17px;margin-bottom:22px}
+    .signup{flex-direction:column}
+    .signup input{flex:none;width:100%}
+    .signup .btn{width:100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+
+  .skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:12px;background:#fffdf7;color:#43151a;transform:translateY(-150%)}
+  .skip-link:focus{transform:none}
+  .translate-btn, nav.primary a, .mast-actions .btn{min-height:44px;min-width:44px}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #fffdf7!important;outline-offset:2px;box-shadow:0 0 0 5px #482126}
+  .btn-gold:hover{background:#E3BC5E;color:#2B1B1B}
+  .book .links a{display:inline-flex;align-items:center;min-height:44px}
+  .sample-links{display:flex;flex-wrap:wrap;gap:0 14px;margin:8px 0 0;font-size:14px}
+  .sample-links a{display:inline-flex;align-items:center;min-height:44px}
+  @media(prefers-color-scheme:dark){
+    nav.primary a:focus-visible,.book .links a:focus-visible {color:var(--gold-bright)}
+  }
+
+  .translation-controls{display:flex;position:relative;justify-content:flex-end;margin:0;padding:0}
+  .translate-panel #translation-selector{min-height:0}
+  .translate-panel #translation-selector:empty{display:none}
+  .translate-panel a{display:inline-block;padding:6px 0}
+  .translate-panel h2{font-size:21px;margin:0 0 8px}
+  .translate-panel .translate-action{width:100%;margin:0 0 8px}
+  .hero .home-confirm{font-size:14px;color:#ead9be;margin:8px 0 0}
+  .hero .home-confirm a,.hero .signup-note a{color:#f3ce79}
+  .hero .signup-note{margin-top:10px}
+  .home-signup .ml-embedded{width:min(100%,560px)}
+  .home-signup .ml-embedded .ml-form-embedContainer{margin:0!important;width:100%!important}
+  .home-signup .ml-embedded .ml-form-embedWrapper{max-width:none!important;background:transparent!important}
+  .home-signup .ml-embedded .ml-form-embedBody,.home-signup .ml-embedded .ml-form-successBody{padding:0!important}
+  .home-signup .ml-embedded .ml-form-embedContent:not(.ml-form-successContent){display:none!important}
+  #newsletter .ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button{min-height:54px;background:#c9a227!important;color:#2b1b1b!important;border-radius:999px!important;font-size:16px!important}
+  #newsletter .ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody input[type=email]{min-height:54px;border-radius:999px!important;font-size:16px!important}
+  .home-signup .ml-embedded .ml-error .label-description{color:#fff1df!important}
+  .home-signup .ml-embedded .ml-form-embedSubmit{margin-bottom:0!important}
+  .home-signup .ml-embedded .ml-form-successBody{margin-block:12px}
+  .home-signup [hidden]{display:none!important}
+  .tonight{padding:clamp(30px,4vw,50px) 0;border-bottom:1px solid var(--line)}
+  .tonight .section-head{margin-bottom:12px}
+  .tonight h2{margin:0}
+  .tonight-cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:16px 0 0;padding:0}
+  .tonight-cards:empty{display:none}
+  .tonight-cards li{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface)}
+  .tonight-cards li p{margin:4px 0;font-size:15px}
+  .tonight-cards li a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+  .mobile-subscribe{display:none}
+  .hero-figure img{animation:cover-in .75s ease-out both}
+  @keyframes cover-in{from{opacity:.35}to{opacity:1}}
+  @media(prefers-reduced-motion:reduce){.hero-figure img{animation:none}}
+  @media(min-width:961px){.hero .wrap > div{margin-bottom:54px}}
+  @media(min-width:621px){
+    .home-signup .ml-embedded form.ml-block-form:has(.ml-form-formContent):not(:has(.ml-form-recaptcha)){
+      display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start
+    }
+    #newsletter .ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button{padding-inline:22px!important}
+  }
+  @media(max-width:620px){
+    body{font-size:18px}
+    .hero .lede{font-size:18px}
+    .mobile-subscribe:not([hidden]){display:flex;gap:8px;align-items:center;justify-content:center;
+      position:fixed;inset:auto 0 0;z-index:25;background:var(--maroon-deep);
+      padding:5px 16px max(5px,env(safe-area-inset-bottom));box-shadow:0 -3px 14px #0003}
+    .mobile-subscribe button{color:#f7ebd9;border:1px solid #e2c898;background:transparent;
+      min-width:44px;min-height:44px;border-radius:999px;font:inherit;cursor:pointer}
+    html.has-mobile-subscribe{scroll-padding-bottom:85px}
+    html.has-mobile-subscribe body{padding-bottom:65px}
+  }
+</style>
+<script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2598833');
-// Preserve old links to Tracker cards and shelves from before the homepage move.
-if(location.hash && location.hash !== '#newsletter') location.replace('tracker.html'+location.search+location.hash);
-</script><link rel="stylesheet" href="css/originals.css"><link rel="stylesheet" href="css/newsletter-confirmation.css"></head><body><div class="home-wrap"><header class="home-nav"><a class="home-brand" href="index.html"><img src="essays/logo-tgw.png" alt=""><span>THAI GL WEEKLY</span></a><nav class="home-links" aria-label="Main navigation"><a href="next-watch.html">Find your next watch</a><a href="tracker.html">Free Tracker</a><a href="essays/">Essays</a><a href="originals.html">Originals</a><a href="tide-and-shadow-echoes.html">Echoes</a><a href="subscribe.html">Monday email</a></nav></header>
-<main><aside aria-label="New essay series" style="padding:24px;border:1px solid #edca73;border-radius:16px;margin:28px 0"><p class="eyebrow">Monday 26 October</p><h2>The Business of Love</h2><p>Four essays. Real receipts. Nobody’s private life. Free to read.</p><a href="essays/">Explore the series →</a></aside><section class="home-hero" aria-labelledby="home-title"><div><p class="eyebrow">For the shows you keep thinking about</p><h1 id="home-title">Your Thai GL week,<br>brought together.</h1><p class="home-lead">What’s worth watching. What moved us. What’s coming next. Sterling’s Top Six, essays, Dao’s films and the week ahead, in one free Monday email.</p><p class="home-trust">A point of view, with sources.<br>No dating rumours. No relationship speculation.</p></div><section class="home-originals" aria-labelledby="home-originals-title">
-  <img src="assets/originals/tide-and-shadow-cover.jpg" alt="Tide &amp; Shadow cover" width="1080" height="1350" loading="lazy" decoding="async">
-  <div class="home-originals-copy">
-    <p class="eyebrow">Thai GL Weekly Originals</p>
-    <h2 id="home-originals-title">Tide &amp; Shadow</h2>
-    <p>A Thai GL romantic thriller. A typhoon cuts off an offshore research station. Two women find a ledger someone is willing to kill for.</p>
-    <a class="home-originals-link" href="tide-and-shadow.html">Explore the novella and read Chapter 1 free <span aria-hidden="true">→</span></a>
+if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-week','#runaway','#books','#tracker','#hosts','#footer','#tonight'].includes(location.hash)) {
+  location.replace('tracker.html' + location.search + location.hash);
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="utility">
+  <div class="wrap">
+    <span class="date">Thai GL Weekly</span>
+    <aside class="translate translation-controls notranslate" translate="no" aria-label="Reading language">
+      <button type="button" class="translate-btn" id="language-menu" aria-expanded="false" aria-controls="translatePanel">
+        <span class="lbl-full">Read in your language</span><span class="lbl-short">Language</span>
+      </button>
+      <div class="translate-panel" id="translatePanel" hidden>
+        <h2 class="serif">Read in your language</h2>
+        <p>Automatic translation. Forms and newsletter emails stay in English.</p>
+        <button type="button" class="btn btn-maroon translate-action" id="enable-translation">Load translation options</button>
+        <div id="translation-selector"></div>
+        <p id="translation-status" role="status"></p>
+        <a href="?original=1">Return to original English</a><br>
+        <a href="privacy.html#translation">Translation privacy</a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Masthead -->
+<header class="masthead">
+  <div class="wrap">
+    <div>
+      <a class="wordmark notranslate" translate="no" href="#top">Thai<span class="gl">GL</span>Weekly</a>
+      <p class="tagline">The weekly reader for Thai GL</p>
+    </div>
+    <div class="mast-actions">
+      <a class="btn btn-ghost" href="#this-week">Latest issue</a>
+      <a class="btn btn-maroon" href="#newsletter">Subscribe free</a>
+    </div>
+  </div>
+  <nav class="primary" aria-label="Sections">
+    <div class="wrap">
+      <a href="#this-week">This Week</a>
+      <a href="#runaway">Runaway</a>
+      <a href="#books">Books</a>
+      <a href="#tracker">The Tracker</a>
+      <a href="#hosts">Your Hosts</a>
+      <a href="#footer">About</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content" tabindex="-1">
+<!-- Hero: the promise and the email field are the first screen now. -->
+<section class="hero" id="subscribe" aria-labelledby="home-title">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Free every week · No noise, just the week in Thai GL</p>
+      <h1 id="home-title">Your Thai GL week, <em>brought together.</em></h1>
+      <p class="lede">The premieres, stories and shows worth making time for, in one free Monday email. No dating rumours or relationship speculation.</p>
+      <div class="home-signup" id="newsletter">
+        <div class="ml-embedded" data-form="mO4Dhh"></div>
+        <p class="signup-note">Free every Monday. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+        <details class="home-confirm" id="home-confirmation"><summary>How email confirmation works</summary>
+          <p>Check your inbox and click the confirmation link to subscribe. Look in Spam or Promotions if the email doesn’t arrive.</p>
+          <p><a href="mailto:hello@thaiglweekly.com?subject=Newsletter%20confirmation%20help">Get confirmation help</a></p>
+        </details>
+        <noscript><p><a href="subscribe.html">Open the newsletter signup page</a></p></noscript>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="frame">
+        <a href="${featuredStory.href}"><img src="${featuredStory.src}" alt="${escapeHtml(featuredStory.alt)}" width="${featuredStory.width}" height="${featuredStory.height}" fetchpriority="high"></a>
+      </div>
+      <figcaption>${escapeHtml(featuredStory.caption)}</figcaption>
+    </figure>
   </div>
 </section>
-<section class="home-originals" aria-labelledby="home-ledger-title">
-  <img src="assets/originals/ledger-and-the-rose/cover.webp" alt="The Ledger and the Rose cover" width="1100" height="1628" loading="lazy" decoding="async">
-  <div class="home-originals-copy">
-    <h2 id="home-ledger-title">The Ledger and the Rose</h2>
-    <p>Two lawyers. One case. Opposite sides. A Thai GL legal thriller by Sterling Grey.</p>
-    <a class="home-originals-link" href="the-ledger-and-the-rose.html">Meet Anin and Lin <span aria-hidden="true">→</span></a>
+
+<section class="tonight" id="tonight" aria-labelledby="tonight-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif" id="tonight-title">On tonight in Bangkok</h2>
+      <a class="more" href="tracker.html">Open the full Tracker →</a>
+    </div>
+    <p id="tonight-status">See the Tracker for the latest dated episodes.</p>
+    <ul class="tonight-cards" id="tonight-cards"></ul>
   </div>
 </section>
-<section class="home-signup" id="newsletter" aria-labelledby="home-signup-title"><p class="eyebrow">Free every Monday</p><h2 id="home-signup-title">Make room for a better Thai GL week.</h2><p>Join the Monday email. No payment, no app, and you can unsubscribe in one click.</p><div class="embed"><div class="ml-embedded" data-form="mO4Dhh"></div></div><p class="home-confirm" id="home-confirmation"><strong>One more step: confirm your email.</strong> Look for the Thai GL Weekly confirmation email and click its confirmation link. If it hasn't arrived after a few minutes, check Promotions, Spam and Junk. Your subscription is active only after you confirm.</p><p class="home-confirm"><a href="mailto:hello@thaiglweekly.com?subject=Newsletter%20confirmation%20help">I subscribed but never got the confirmation email.</a></p><p class="home-fine"><a href="privacy.html">We never share your address.</a></p></section></section>
-<section class="home-tracker" aria-labelledby="next-watch-title"><div><p class="eyebrow">Free to explore · No account needed</p><h2 id="next-watch-title">Loved that show? Find your next one.</h2><p>Choose a Thai GL you enjoyed. Get a small shortlist with story connections, reasons and source links. Then bring the week together with our free Monday newsletter.</p></div><a class="home-button" href="next-watch.html">Find my next watch →</a></section>
-<section class="home-section" aria-labelledby="inside-title"><p class="eyebrow">From the Monday email · 2 November</p><h2 id="inside-title">More than a list of air dates.</h2><p class="home-section-intro">Sterling’s personal picks, a sourced essay and a welcome from Dao. These highlights are from our 2 November issue. <a href="newsletter/issue-007/">Read a complete earlier issue · 19 October →</a></p><div class="home-cards"><article class="home-card"><div class="home-card-copy"><p class="eyebrow">Sterling’s Top Six · 2 November</p><h3>PLS Love earns an A++.</h3><p>Lena and Miu lead Sterling’s personal picks after the finale. Third Person and Juliet &amp; Juliet follow with A+ grades.</p><p>Rankings and reactions belong to the dated issue. The next Monday brings a new week.</p></div></article><article class="home-card"><div class="home-card-copy"><p class="eyebrow">The essay · 2 November</p><h3>Building Their Own House</h3><p>Freen Sarocha and Becky Armstrong each run a company of her own now. The pairing goes on.</p><a href="essays/building-their-own-house/">Read Sterling’s essay →</a></div></article><article class="home-card"><a class="home-film" href="newsletter/issue-009/welcome/" aria-label="Watch Dao’s welcome from the 2 November issue"><img src="assets/newsletter/issue-009/dao-poster.jpg" alt="Dao welcoming readers to the 2 November issue" loading="lazy"></a><div class="home-card-copy"><p class="eyebrow">A welcome from Dao · 2 November</p><h3>Let’s get into your week.</h3><p>Dao introduces the issue, with captions and a written transcript.</p><a href="newsletter/issue-009/welcome/">Watch the welcome →</a></div></article></div></section>
-<section class="home-tracker" aria-labelledby="free-tracker-title"><div><p class="eyebrow">Free to explore · No account needed</p><h2 id="free-tracker-title">Looking for a show?</h2><p>Open the free Tracker to search shows, check episode dates, find viewing links and keep your own list. No sign-in or subscription required.</p></div><a class="home-button" href="tracker.html">Open the free Tracker →</a></section><section class="home-section"><h2>Your week, brought together.</h2><p class="home-section-intro">Get Sterling’s Monday perspective in your inbox. The Tracker is free to explore at any time.</p><a class="home-button" href="subscribe.html">Get the free Monday newsletter</a> <a href="essays/" style="margin-left:18px">Read our essays →</a></section></main><footer class="home-footer"><p>Thai GL Weekly · Every fact sourced. Uncertainty labelled. Corrections published.</p><a href="tracker.html">Free Tracker</a><a href="corrections.html">Corrections</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:hello@thaiglweekly.com">Contact</a></footer></div><script>
-const embed=document.querySelector('.home-signup .ml-embedded');
-const label=()=>{const button=embed.querySelector('button[type="submit"].primary');if(!button)return false;button.textContent='Get the free Monday newsletter';button.setAttribute('aria-describedby','home-confirmation');return true;};
-if(!label()){const observer=new MutationObserver(()=>{if(label())observer.disconnect();});observer.observe(embed,{childList:true,subtree:true});}
-</script>${beacon}</body></html>`; }
+
+<section class="band" id="this-week" aria-labelledby="issue-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">This week</p>
+        <h2 class="serif" id="issue-title">Issue ${issue.number} · ${escapeHtml(issue.dateLabel)}</h2>
+      </div>
+      <a class="more" href="newsletter/">Browse all issues →</a>
+    </div>
+    <div class="story-grid">
+      ${issue.stories.map((story, index) => `<article class="story${index === 0 ? ' lead' : ''}">
+        <p class="meta">${escapeHtml(story.label)}</p>
+        <h3 class="serif">${escapeHtml(story.title)}</h3>
+        <p>${escapeHtml(story.description)}</p>
+        <a class="read" href="${issue.href}">${escapeHtml(story.linkLabel)} →</a>
+      </article>`).join('')}
+    </div>
+  </div>
+</section>
+
+<!-- Runaway feature -->
+<section class="feature" id="runaway">
+  <div class="wrap">
+    <figure>
+      <div class="frame">
+        <img src="assets/homepage/runaway-bangkok-stage.webp" alt="Becky Armstrong at the end of a white runway making a heart with her hands, fans holding lights behind her at ICONSIAM Hall" width="1080" height="1350" loading="lazy" />
+      </div>
+      <figcaption>Page two of the special issue — the white runway, ICONSIAM Hall.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">Special issue · Free download</p>
+      <h2 class="serif">Runaway: one night in Bangkok, kept whole</h2>
+      <p>Revisit Becky Armstrong’s Bangkok concert in our free eight-page magazine special.</p>
+      <div class="actions">
+        <a class="btn btn-maroon" href="downloads/runaway-bangkok-2026-11-29.pdf" download>Download the free PDF</a>
+        <a class="btn btn-ghost" href="#this-week">Read this week's issue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Books -->
+<section class="band" id="books">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Sterling Grey · Books</p>
+        <h2 class="serif">Thai GL Weekly Originals</h2>
+      </div>
+      <a class="more" href="originals.html">All books &amp; free chapters →</a>
+    </div>
+    <div class="book-grid">
+      <article class="book">
+        <div class="cover"><img src="assets/homepage/ledger-and-the-rose.webp" alt="Cover of The Ledger and the Rose by Sterling Grey" width="640" height="947" loading="lazy" /></div>
+        <div class="body">
+          <p class="status">Out now</p>
+          <h3 class="serif"><a href="the-ledger-and-the-rose.html">The Ledger and the Rose</a></h3>
+          <p>Rival attorneys Anin and Lin, a financial-fraud case, and a slow burn neither of them billed for. Book One of the series.</p>
+          <p class="price">Kindle $2.99 · Paperback $9.99</p>
+          <div class="links">
+            <a href="https://www.amazon.com/dp/B0HR9TVZK7">Kindle</a>
+            <a href="https://www.amazon.com/dp/B0HRB4PT9Q">Paperback</a>
+            <a href="https://books.apple.com/us/book/the-ledger-and-the-rose/id6833503045">Apple Books</a>
+          </div>
+        </div>
+      </article>
+      <article class="book">
+        <div class="cover"><img src="assets/homepage/terms-of-surrender.webp" alt="Cover of Terms of Surrender by Sterling Grey" width="640" height="947" loading="lazy" /></div>
+        <div class="body">
+          <p class="status">Pre-order · Releases Wed Dec 9</p>
+          <h3 class="serif"><a href="terms-of-surrender.html">Terms of Surrender</a></h3>
+          <p>Book Two of The Ledger and the Rose. Anin and Lin return to court, and to each other.</p>
+          <p class="price" id="paperback-release">Paperback available December 9</p>
+          <div class="links">
+            <a href="https://www.amazon.com/dp/B0HSSKMZW4">Pre-order Kindle</a>
+            <a href="https://books.apple.com/us/book/terms-of-surrender/id6838766002">Pre-order on Apple Books</a>
+          </div>
+          <div class="sample-links">
+            <a href="https://thaiglweekly.com/one-in-a-hundred.html">Read the Christmas chapter</a>
+            <a href="https://thaiglweekly.com/terms-of-surrender-opening.html">Read the prologue</a>
+          </div>
+        </div>
+      </article>
+      <article class="book">
+        <div class="cover"><img src="assets/homepage/tide-and-shadow.webp" alt="Cover of Tide &amp; Shadow by Sterling Grey" width="720" height="900" loading="lazy" /></div>
+        <div class="body">
+          <p class="status">Out now · Chapter 1 free</p>
+          <h3 class="serif"><a href="tide-and-shadow.html">Tide &amp; Shadow</a></h3>
+          <p>A Thai GL romantic thriller set at an offshore research station. Read Chapter 1 free or unlock Chapter 2 with a confirmed newsletter subscription.</p>
+          <p class="price">Kindle $2.99 · Paperback $7.99</p>
+          <div class="links">
+            <a href="https://www.amazon.com/dp/B0HR9MV7MT">Kindle</a>
+            <a href="https://www.amazon.com/dp/B0HR7C648P">Paperback</a>
+            <a href="https://thaiglweekly.com/originals/tide-and-shadow-ch1.html">Read Chapter 1 free</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Tracker -->
+<section class="tracker" id="tracker">
+  <div class="wrap">
+    <div>
+      <h2 class="serif">Find a show in the free Tracker</h2>
+      <p>Browse Thai GL shows, check their premiere dates and find official viewing links.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="tracker.html">Open the Tracker</a>
+      <a class="fine" href="next-watch.html">Find your next watch</a>
+    </div>
+  </div>
+</section>
+
+<!-- Hosts -->
+<section class="band" id="hosts">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Your hosts</p>
+        <h2 class="serif">The voices of the Weekly</h2>
+      </div>
+    </div>
+    <div class="host-grid">
+      <div class="host">
+        <h3 class="serif">Stephanie Grey</h3>
+        <p class="role">Host &amp; Contributing Editor</p>
+        <p>Stephanie Grey is a host and contributing editor of Thai GL Weekly.</p>
+      </div>
+      <div class="host">
+        <h3 class="serif">Dao</h3>
+        <p class="role">Host, Dao's Top Six</p>
+        <p>The voice of the weekly chart — Dao's Top Six, ranking the series everyone's watching. The rankings and the takes are Sterling's; the delivery is all Dao.</p>
+      </div>
+      <div class="host">
+        <h3 class="serif">Anna</h3>
+        <p class="role">Contributing Voice</p>
+        <p>Anna joins Dao for conversations and specials.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- Footer -->
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3 class="serif">ThaiGLWeekly</h3>
+        <p>Your Thai GL week, brought together — a free weekly newsletter and Tracker from Sterling Grey, with Stephanie, Dao, and Anna.</p>
+      </div>
+      <div>
+        <h3 class="serif">Read</h3>
+        <ul>
+          <li><a href="#this-week">This week's issue</a></li>
+          <li><a href="newsletter/issue-012/">23 November edition</a></li>
+          <li><a href="#tracker">The Tracker</a></li>
+          <li><a href="#runaway">Runaway special issue</a></li>
+          <li><a href="#books">Books &amp; free chapters</a></li>
+          <li><a href="essays/">Essays</a></li>
+          <li><a href="tide-and-shadow-echoes.html">Echoes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="serif">About</h3>
+        <ul>
+          <li><a href="https://thaiglweekly.com/privacy.html">Privacy</a></li>
+          <li><a href="https://thaiglweekly.com/terms.html">Terms</a></li>
+          <li><a href="https://thaiglweekly.com/corrections.html">Corrections</a></li>
+          <li><a href="https://thaiglweekly.com/refund.html">Refunds</a></li>
+          <li><a href="mailto:hello@thaiglweekly.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Thai GL Weekly · thaiglweekly.com</span>
+      <span>Published from New York · Read in Bangkok, Manila, London &amp; everywhere the Angels are</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-subscribe" id="mobile-subscribe" hidden>
+  <a class="btn btn-gold" href="#newsletter">Subscribe free</a>
+  <button type="button" aria-label="Dismiss subscribe bar">×</button>
+</div>
+<script type="application/json" id="homepage-airings">${airingsJson}</script>
+<script src="js/editorial-home.js" defer></script>
+${beacon}</body></html>`;
+}

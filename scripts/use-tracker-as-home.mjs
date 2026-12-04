@@ -4,7 +4,7 @@
  * The complete, freely accessible Tracker stays at tracker.html.
  */
 import { newsletterHome } from "./newsletter-home.mjs";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,5 +42,8 @@ for (const file of readdirSync(OUT)) {
   writeFileSync(path, patch(readFileSync(path, "utf8"), file));
 }
 
-writeFileSync(join(OUT, "index.html"), newsletterHome(readFileSync(join(OUT, "tracker.html"), "utf8").match(/<script defer src="https:\/\/static\.cloudflareinsights\.com[\s\S]*?<\/script>/)?.[0] || ""));
+const catalog = JSON.parse(readFileSync(join(ROOT, "data/series.json"), "utf8"));
+const beacon = readFileSync(join(OUT, "tracker.html"), "utf8").match(/<script defer src="https:\/\/static\.cloudflareinsights\.com[\s\S]*?<\/script>/)?.[0] || "";
+writeFileSync(join(OUT, "index.html"), newsletterHome(beacon, catalog));
+if (OUT !== ROOT) copyFileSync(join(ROOT, "js/editorial-home.js"), join(OUT, "js/editorial-home.js"));
 console.log("Newsletter homepage assembled; complete free Tracker at tracker.html");

@@ -1,0 +1,276 @@
+/* Reading pages share the homepage palette. These tokens apply only on editorial routes. */
+html:has(body[data-editorial]) {
+  color-scheme: light;
+}
+
+body[data-editorial] {
+  --paper: #faf4e8;
+  --reading: #fffdf7;
+  --text: #2b1b1b;
+  --muted-ink: #5d4a42;
+  --wine: #5e1f24;
+  --wine-deep: #43151a;
+  --gold-ink: #795818;
+  --edge: #d7c5a3;
+  --wash-paper: #f3ead8;
+  --headings: 'Cormorant Garamond', Georgia, serif;
+  --body-copy: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--body-copy);
+}
+
+body[data-editorial] .editorial-masthead {
+  position: static;
+  display: block;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background: var(--reading);
+  border-top: 5px solid var(--wine-deep);
+  border-bottom: 1px solid var(--edge);
+  box-sizing: border-box;
+}
+
+.editorial-masthead-inner {
+  width: min(100% - 36px, 1184px);
+  min-height: 82px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  padding: 10px 0;
+}
+
+body[data-editorial] .editorial-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font: 700 clamp(26px, 3.4vw, 40px)/1 var(--headings);
+  text-decoration: none;
+  letter-spacing: -.04em;
+}
+
+.editorial-wordmark span { color: var(--wine); }
+
+body[data-editorial] .editorial-masthead nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin: 0;
+  padding: 0;
+}
+
+body[data-editorial] .editorial-masthead nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 9px;
+  color: var(--wine);
+  font: 650 14px/1.2 var(--body-copy);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+body[data-editorial] .editorial-masthead nav a:hover,
+body[data-editorial] .editorial-masthead nav a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: .28em;
+  border-bottom-color: var(--gold-ink);
+}
+
+body[data-editorial] :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid #fffdf7;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--wine-deep);
+}
+
+body[data-editorial] :is(h1, h2, h3):not(.modal-title) {
+  font-family: var(--headings);
+}
+
+body[data-editorial]:not([data-editorial="issue"]) a:not([class*="button"], .editorial-wordmark, .skip) {
+  color: var(--wine);
+}
+
+body[data-editorial]:is([data-editorial="essays"], [data-editorial="essay"], [data-editorial="newsletter"], [data-editorial="originals"], [data-editorial="subscribe"], [data-editorial="info"]) :is(main, article.prose) {
+  color: var(--text);
+  background-color: transparent;
+}
+
+body[data-editorial]:is([data-editorial="essay"], [data-editorial="essays"], [data-editorial="newsletter"]) :is(.intro, .date, .byline, .dek, footer) {
+  color: var(--muted-ink);
+}
+
+body[data-editorial]:is([data-editorial="essay"], [data-editorial="essays"]) :is(.eyebrow, .series > p:first-child) {
+  color: var(--gold-ink);
+}
+
+body[data-editorial]:is([data-editorial="essays"], [data-editorial="essay"]) :is(.essay-card, .series-overview, .subscribe, .upcoming) {
+  background: var(--reading);
+  border-color: var(--edge);
+  color: var(--text);
+}
+
+body[data-editorial="essays"] .essay-card:hover { background: var(--wash-paper); }
+body[data-editorial="essays"] .essay-card h2 { color: var(--wine); }
+body[data-editorial="essays"] :is(.essay-card p, .essay-card .date, .series-overview p, .series-links time) { color: var(--muted-ink); }
+body[data-editorial="essays"] .series-overview { padding: clamp(16px, 3vw, 26px); border: 1px solid var(--edge); border-radius: 12px; }
+body[data-editorial="essays"] :is(.series-links, .series-links li) { border-color: var(--edge); }
+body[data-editorial="essays"] .essay-list { gap: clamp(14px, 3vw, 24px); }
+body[data-editorial="essay"] article { color: var(--text); }
+body[data-editorial="essay"] article :is(p, li) { overflow-wrap: break-word; }
+body[data-editorial="essay"] h1 { color: var(--wine-deep); }
+
+body[data-editorial="newsletter"] main {
+  width: min(100% - 36px, 740px);
+  margin: 34px auto 64px;
+  line-height: 1.65;
+}
+
+body[data-editorial="newsletter"] main h2 {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+}
+
+body[data-editorial="issue"] { background: var(--paper) !important; }
+body[data-editorial="issue"] .web-actions { border: 1px solid var(--edge); border-radius: 8px; }
+body[data-editorial="issue"] .web-actions a { color: var(--wine); }
+body[data-editorial="issue"] .web-actions button { min-height: 44px; }
+body[data-editorial="issue"] .reading h1 { font-family: var(--headings) !important; }
+
+body[data-editorial="originals"] :is(.home-originals, .book-two-preorder) {
+  background: var(--reading);
+  border-color: var(--edge);
+  color: var(--text);
+}
+
+body[data-editorial="originals"] :is(.home-originals-copy > p:not(.eyebrow), .book-two-preorder p) {
+  color: var(--muted-ink);
+}
+
+body[data-editorial="originals"] .book-two-preorder .book-two-kicker { color: var(--gold-ink); }
+body[data-editorial="originals"] .book-two-links a { color: var(--wine); border-color: var(--edge); }
+body[data-editorial="originals"] .book-two-links a:hover { background: var(--wash-paper); }
+
+body[data-editorial]:is([data-editorial="info"],[data-editorial="subscribe"]) {
+  --bg: var(--paper);
+  --surface: var(--reading);
+  --card: var(--reading);
+  --text-dim: var(--muted-ink);
+  --text-muted: var(--muted-ink);
+  --accent: var(--wine);
+  --gold: var(--gold-ink);
+}
+
+body[data-editorial="info"] :is(.header, .stamp, .tgw-key) {
+  background: var(--reading);
+  border-color: var(--edge);
+  color: var(--text);
+}
+
+body[data-editorial="info"] :is(.hint, .subtitle, .header-meta, .tgw-key summary),
+body[data-editorial="subscribe"] :is(.tgw-sub-fine, .note) { color: var(--muted-ink); }
+
+/* The shared Tracker bundles add schedule chrome to these generated pages. */
+body[data-editorial="info"] :is(.header, .stamp, .tgw-key, .tz-bar) { display: none; }
+
+body[data-editorial]:is([data-editorial="info"],[data-editorial="subscribe"]) .tgw-foot {
+  background: var(--reading);
+  border-color: var(--edge);
+  color: var(--muted-ink);
+}
+
+body[data-editorial]:is([data-editorial="info"], [data-editorial="subscribe"]) .prose :is(p, li) {
+  font-size: 16px;
+}
+
+body[data-editorial="subscribe"] .prose { padding-top: clamp(25px, 6vw, 70px); }
+body[data-editorial="subscribe"] .signup {
+  --text: #fff1da;
+  --text-dim: #ead6b7;
+  background: var(--wine-deep);
+  color: var(--text);
+  border-color: var(--wine);
+}
+body[data-editorial="subscribe"] .signup :is(.sub, .fineprint) { color: #ead6b7; font-size: 14px; }
+body[data-editorial="subscribe"] .signup .ml-form-embedWrapper { background: transparent !important; }
+body[data-editorial="subscribe"] .signup a { color: #ffe0a1 !important; }
+body[data-editorial="subscribe"] .signup #signup-confirmation-note { color: #fff1da; }
+body[data-editorial="subscribe"] .signup .embed .ml-form-embedSubmit button {
+  min-height: 44px;
+  background: #c9a227 !important;
+  color: #2b1b1b !important;
+  border-radius: 999px !important;
+}
+body[data-editorial="subscribe"] .ml-embedded input[type="email"] { min-height: 48px; font-size: 16px !important; }
+
+body[data-editorial="next-watch"] {
+  --bg: var(--paper);
+  --panel: var(--reading);
+  --ink: var(--text);
+  --muted: var(--muted-ink);
+  --gold: var(--gold-ink);
+  --line: var(--edge);
+  --wash: var(--wash-paper);
+}
+
+body[data-editorial="next-watch"] :is(button, .button):not(.secondary),
+body[data-editorial="guide"] .guide-button,
+body[data-editorial="essay"] .button {
+  background: var(--wine);
+  color: #fff8ec;
+}
+
+body[data-editorial="next-watch"] .newsletter { background: var(--wash-paper); }
+body[data-editorial="next-watch"] .wordmark { display: none; }
+
+body[data-editorial="guide"] :is(.guide-art>p, .guide-breadcrumb, .guide-intro, .guide-pairing, .guide-answer p, .guide-facts span, .guide-section>p, .guide-opinion>p:not(.guide-eyebrow), .guide-episodes span, .guide-sources span, footer) {
+  color: var(--muted-ink);
+}
+
+body[data-editorial="guide"] .guide-small { color: var(--muted-ink) !important; }
+body[data-editorial="guide"] :is(.guide-eyebrow, .guide-facts strong) { color: var(--gold-ink); }
+body[data-editorial="guide"] :is(.guide-answer, .guide-art>img, .guide-opinion, .guide-signup, .guide-related) {
+  background: var(--reading);
+  border-color: var(--edge);
+}
+
+body[data-editorial="guide"] :is(.guide-facts, .guide-facts>div+div, .guide-section, .guide-episodes li) { border-color: var(--edge); }
+body[data-editorial] .editorial-language {
+  background: var(--wine-deep);
+  color: #f7ebd9;
+}
+body[data-editorial] .editorial-language:not([open]) .translation-test { display: none; }
+body[data-editorial] .editorial-language .translation-test {
+  padding-inline: max(18px, calc((100vw - 1184px) / 2));
+  border-bottom-color: var(--edge);
+}
+body[data-editorial] .editorial-language #translation-selector:empty { display: none; }
+body[data-editorial] .editorial-language summary {
+  width: fit-content;
+  min-height: 44px;
+  margin-inline: auto max(18px, calc((100% - 1184px) / 2));
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #f7ebd9;
+  font-weight: 650;
+}
+body[data-editorial] .translation-test { background: var(--wine-deep); }
+body[data-editorial] .translation-test a { color: #f3cf79 !important; }
+
+@media (max-width: 620px) {
+  .editorial-masthead-inner { gap: 0; padding: 8px 0; }
+  body[data-editorial] .editorial-masthead nav a { padding-inline: 7px; }
+}
+
+@media print {
+  body[data-editorial] :is(.editorial-masthead, .editorial-language) { display: none; }
+}

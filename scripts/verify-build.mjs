@@ -28,11 +28,27 @@ for (const file of ["index.html", "tracker.html", "subscribe.html", "welcome.htm
 }
 const corrections = read("corrections.html");
 assert.match(corrections, /juliet-2026-10-19/, "Public correction must survive a rebuild");
-assert.match(read("index.html"), /newsletter\/issue-007\//, "Homepage must offer a full sample issue");
+assert.match(read("index.html"), /newsletter\/issue-012\//, "Homepage must offer the complete 23 November sample issue");
+const home = read("index.html");
+assert.equal((home.match(/id="this-week"/g) || []).length, 1, "Homepage must have one current-issue section");
+assert.match(home, /id="paperback-release">Paperback available December 9<\/p>/);
+assert.doesNotMatch(home, /B0HSSDR36W|signupForm|Preview only/, "Production homepage must avoid unverified paperback links and demo controls");
+assert.match(home, /id="language-menu"[^>]*aria-expanded="false"/);
+assert.match(home, /id="mobile-subscribe" hidden/);
+const airings = JSON.parse(home.match(/id="homepage-airings">([^<]*)<\/script>/)[1]);
+assert.ok(airings.every(episode => episode.airsAt && episode.source.startsWith("https://")));
+const openIssue = read("newsletter/issue-013/index.html");
+assert.match(openIssue, /No signup, login or payment required/, "Full issue must be openly readable");
+assert.match(openIssue, /We never sell your email address or add you to unrelated mailing lists/, "Full issue must retain email reassurance");
+assert.doesNotMatch(openIssue, /INTERNAL REVIEW|PROPOSED EDITORIAL|type=["']email["']|\{\$unsubscribe\}/i, "Full issue must not expose review or email-only content");
+const latestArchive = read("newsletter/issue-012/index.html");
+assert.match(latestArchive, /Archived edition/, "The sample must identify its archived state");
+assert.doesNotMatch(latestArchive, /\{\$|7 Whittier|unsubscribe/i, "Web archive must exclude email-only footer data");
 const archive = read("newsletter/issue-007/index.html");
 assert.doesNotMatch(archive, /\{\$|ads@spinfuel|mom2jrs93/, "Public issue must not contain email merge tags or private recipient data");
 assert.match(archive, /corrections.html#juliet-2026-10-19/, "Archive must display the dated correction");
 const subscribe = read("subscribe.html");
+assert.doesNotMatch(subscribe, /unlock the full Tracker/, "Signup must not imply the free Tracker is gated");
 assert.match(subscribe, /id="signup-confirmation-note"/, "Rebuild removed the newsletter confirmation instructions");
 assert.match(subscribe, /Then check your inbox and click the confirmation link/, "Signup must explain email confirmation");
 console.log("Verified assembled free pages: homepage, shelves, styling, and no paid-access links");
@@ -59,7 +75,7 @@ for (const destination of [
  'https://www.iq.com/album/under-her-rules-2026-1g37nef392h?lang=en_us',
 ]) assert.ok(tracker.includes(`href="${destination}"`), `Direct viewing destination missing: ${destination}`);
 assert.ok(tracker.includes('Country playback and subtitle rendering were not tested.'), 'Released episode listings must retain unverified regional-access limits');
-assert.ok(tracker.includes('iQIYI lists full episodes 1–3 of 8,'), 'The Under Her Rules route must reflect the released episode listing');
+assert.ok(tracker.includes('iQIYI lists full episodes 1–4 of 8,'), 'The Under Her Rules route must reflect the released episode listing');
 assert.ok(tracker.includes('Watch on iQIYI ↗'), 'Airing show link must explain it opens the show');
 assert.ok(tracker.includes('Watch on WeTV (uncut) ↗'), 'Airing uncut route must retain its edition label');
 assert.ok(tracker.includes('Channel 3 · platform homepage ↗'), 'Broadcaster fallback must be labelled as homepage');

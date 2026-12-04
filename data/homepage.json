@@ -1,0 +1,44 @@
+{
+  "featuredStory": {
+    "src": "assets/homepage/runaway-bangkok-cover.webp",
+    "href": "downloads/runaway-bangkok-2026-11-29.pdf",
+    "width": 960,
+    "height": 1200,
+    "alt": "Thai GL Weekly’s Runaway tour coverage cover with Becky Armstrong on stage in Bangkok",
+    "caption": "Runaway special issue · Becky Armstrong in Bangkok"
+  },
+  "issue": {
+    "number": "013",
+    "dateLabel": "Monday 30 November",
+    "href": "newsletter/issue-013/",
+    "stories": [
+      {
+        "label": "From the editor",
+        "title": "Meet Stephanie Grey",
+        "description": "Stephanie introduces herself as host and contributing editor of Thai GL Weekly.",
+        "linkLabel": "Read the free issue"
+      },
+      {
+        "label": "The viewing guide",
+        "title": "Six shows to explore",
+        "description": "A shortlist for your next watch, plus the week ahead.",
+        "linkLabel": "See the weekly guide"
+      },
+      {
+        "label": "The essay",
+        "title": "Let the moment breathe",
+        "description": "On the moments that make a romance stay with you.",
+        "linkLabel": "Read the essay in Issue 013"
+      }
+    ]
+  },
+  "verifiedAirings": [
+    {
+      "seriesId": "buy-my-boss",
+      "number": 1,
+      "airsAt": "2026-12-02T19:00:00+07:00",
+      "source": "https://www.youtube.com/watch?v=lLQ5ADjXJbk",
+      "edition": "iQIYI uncut premiere"
+    }
+  ]
+}
