@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-05T13:20:21.546318+00:00",
-  "scope": "Saturday morning partial official-source review around the first Bangkok Saturday evening slot. Main/live catalog matched. Under Her Rules official album and direct full-episode metadata remain EP1–4, EP4 VIP; Netflix Oxytoxin has individual full entries only EP1–4 despite ten-episode header; WeTV My Boss I Love You lists full EP1. No newly confirmed catalog change.",
+  "checkedAt": "2026-12-05T19:20:51.500616+00:00",
+  "scope": "Saturday afternoon partial review after Bangkok evening slots. Main/live catalog matched. Confirmed Under Her Rules full EP5 VIP from direct iQIYI metadata, Oxytoxin full EP5 with 54-minute duration/synopsis on Netflix, and My Boss I Love You full EP2 VIP on WeTV playlist. Publish three confirmed updates; existing dated rows retained.",
   "open": [
-    "Under Her Rules EP5 not established by current album/direct metadata; retain EP4. A weekly cadence does not prove episode publication. Recheck later Saturday.",
-    "Oxytoxin full EP5 and My Boss I Love You EP2 not yet confirmed; their later Saturday evening slots are ahead of this review. Netflix header total does not prove full episode availability.",
-    "Other titles, near premieres and archive outside this partial review. Existing dated rows and Friday Love Me to Hurt Me EP5 correction retained; country playback/subtitles untested. Catalog-wide verified_at remains 2026-10-22."
+    "Under Her Rules generic extraction regressed to EP3 while direct album metadata confirms order5/episodeType0/VIP_MARK. No removal inferred.",
+    "Oxytoxin header says six but only EP1–5 have individual full entries; no EP6 inferred. My Boss I Love You EP2 VIP confirmed, not free playback. Exact release timestamps, country playback and subtitles untested.",
+    "Other titles/near premieres/archive outside this pass; full-catalog verified_at remains 2026-10-22."
   ]
 }
