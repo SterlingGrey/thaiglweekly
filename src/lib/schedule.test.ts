@@ -183,7 +183,7 @@ test("My Boss I Love You keeps its official teaser schedule, platform, and artwo
   assert.equal(show.image.kind, "poster");
   assert.match(show.image.url || "", /my-boss-i-love-you-official-poster/);
   assert.equal(show.trailer_youtube_id, "uXpZBnvfVj8");
-  assert.match(show.availability_note || "", /WeTV lists full episode 1/i);
+  assert.match(show.availability_note || "", /WeTV lists full episodes 1–2/i);
 });
 
 test("2025 audit includes 24 qualifying full-length series and anthology arcs", () => {
