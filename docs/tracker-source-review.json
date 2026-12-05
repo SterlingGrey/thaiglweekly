@@ -1,8 +1,9 @@
 {
-  "checkedAt": "2026-12-04T19:20:31.589430+00:00",
-  "scope": "Friday afternoon focused review after Bangkok Friday evening slots. Main/live catalog matched before edit. Official direct iQIYI album metadata lists full Love Me to Hurt Me EP5, VIP, dedicated EP5 URL resolves with matching title. Generic web extraction still EP4 and dedicated extraction failed; direct HTTPS succeeded. Publish confirmed full EP5 independently of other pending titles.",
+  "checkedAt": "2026-12-05T13:20:21.546318+00:00",
+  "scope": "Saturday morning partial official-source review around the first Bangkok Saturday evening slot. Main/live catalog matched. Under Her Rules official album and direct full-episode metadata remain EP1–4, EP4 VIP; Netflix Oxytoxin has individual full entries only EP1–4 despite ten-episode header; WeTV My Boss I Love You lists full EP1. No newly confirmed catalog change.",
   "open": [
-    "Love Me to Hurt Me EP5 order5/episodeType0/VIP_MARK confirmed directly. Metadata publishTime is series premiere, not EP5 release timestamp; existing dated rows unchanged. Country playback/subtitles untested.",
-    "Other titles, near premieres and archive outside focused pass. Morning review retained; full-catalog verified_at remains 2026-10-22."
+    "Under Her Rules EP5 not established by current album/direct metadata; retain EP4. A weekly cadence does not prove episode publication. Recheck later Saturday.",
+    "Oxytoxin full EP5 and My Boss I Love You EP2 not yet confirmed; their later Saturday evening slots are ahead of this review. Netflix header total does not prove full episode availability.",
+    "Other titles, near premieres and archive outside this partial review. Existing dated rows and Friday Love Me to Hurt Me EP5 correction retained; country playback/subtitles untested. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
