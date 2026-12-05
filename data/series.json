@@ -2567,6 +2567,11 @@
           "label": "Official full episode 4 listing verified directly; no exact release timestamp inferred.",
           "url": "https://www.iq.com/play/under-her-rules-episode-4-f89fyvdhdk?lang=en_us",
           "checked": "2026-11-28"
+        },
+        {
+          "label": "Official full-episode listing reviewed; full episode distinguished from teasers and header totals.",
+          "url": "https://www.iq.com/play/under-her-rules-episode-5-1jbsda62wz8?lang=en_us",
+          "checked": "2026-12-05"
         }
       ],
       "conflicts": [],
@@ -2586,7 +2591,7 @@
         {
           "name": "iQIYI",
           "url": "https://www.iq.com/album/under-her-rules-2026-1g37nef392h?lang=en_us",
-          "note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and previews listed separately. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP and previews listed separately. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "preferred": true
         },
         {
@@ -2603,7 +2608,7 @@
         "source": "https://x.com/UnderHerRulesTH/status/2109509926074868041",
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with iQIYI and MGI Beyond."
       },
-      "availability_note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and previews listed separately. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP and previews listed separately. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -2639,6 +2644,11 @@
           "checked": "2026-11-28",
           "note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and previews listed separately. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/play/under-her-rules-episode-4-f89fyvdhdk?lang=en_us"
+        },
+        {
+          "checked": "2026-12-05",
+          "note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP and previews listed separately. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "source": "https://www.iq.com/play/under-her-rules-episode-5-1jbsda62wz8?lang=en_us"
         }
       ]
     },
@@ -3153,6 +3163,11 @@
           "label": "Official WeTV full episode 1 page and playlist; ten episodes total. Listing review, not country playback verification.",
           "url": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7",
           "checked": "2026-12-03"
+        },
+        {
+          "label": "Official full-episode listing reviewed; full episode distinguished from teasers and header totals.",
+          "url": "https://wetv.vip/en/play/507916a4ee5xp3f",
+          "checked": "2026-12-05"
         }
       ],
       "conflicts": [],
@@ -3177,11 +3192,11 @@
           "name": "WeTV",
           "url": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7",
           "preferred": true,
-          "note": "WeTV lists full episode 1 and a ten-episode series. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Country playback, access tier and subtitle rendering have not been tested."
+          "note": "WeTV lists full episodes 1–2 of a ten-episode series, with episode 2 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 2 exact release timestamp, country playback and subtitle rendering remain unverified."
         }
       ],
       "confidence": "confirmed",
-      "availability_note": "WeTV lists full episode 1 and a ten-episode series. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Country playback, access tier and subtitle rendering have not been tested.",
+      "availability_note": "WeTV lists full episodes 1–2 of a ten-episode series, with episode 2 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 2 exact release timestamp, country playback and subtitle rendering remain unverified.",
       "wrap_note": "Filming is complete. The official teaser confirms Saturdays at 22:30 ICT on Channel 3HD from 28 Nov 2026.",
       "image": {
         "url": "assets/series/my-boss-i-love-you-official-poster.jpg",
@@ -3194,6 +3209,11 @@
           "checked": "2026-12-03",
           "note": "WeTV lists full episode 1 and a ten-episode series. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Country playback, access tier and subtitle rendering have not been tested.",
           "source": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7"
+        },
+        {
+          "checked": "2026-12-05",
+          "note": "WeTV lists full episodes 1–2 of a ten-episode series, with episode 2 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 2 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "source": "https://wetv.vip/en/play/507916a4ee5xp3f"
         }
       ]
     },
@@ -3476,6 +3496,11 @@
           "label": "Official full episode 4 listing verified directly; no exact release timestamp inferred.",
           "url": "https://www.netflix.com/title/82779947",
           "checked": "2026-11-28"
+        },
+        {
+          "label": "Official full-episode listing reviewed; full episode distinguished from teasers and header totals.",
+          "url": "https://www.netflix.com/title/82779947",
+          "checked": "2026-12-05"
         }
       ],
       "conflicts": [],
@@ -3498,7 +3523,7 @@
         },
         {
           "name": "Netflix",
-          "note": "Netflix lists full episodes 1–4, including a 54-minute episode 4 with synopsis. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "note": "Netflix lists full episodes 1–5, including a 54-minute episode 5 with synopsis. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "url": "https://www.netflix.com/title/82779947",
           "preferred": true
         }
@@ -3511,7 +3536,7 @@
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       },
       "wrap_note": "GMMTV announced Saturdays at 21:30 ICT from 7 November on GMM25 and Netflix. Netflix lists ten total and has published episode 2.",
-      "availability_note": "Netflix lists full episodes 1–4, including a 54-minute episode 4 with synopsis. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "Netflix lists full episodes 1–5, including a 54-minute episode 5 with synopsis. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -3531,6 +3556,11 @@
         {
           "checked": "2026-11-28",
           "note": "Netflix lists full episodes 1–4, including a 54-minute episode 4 with synopsis. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "source": "https://www.netflix.com/title/82779947"
+        },
+        {
+          "checked": "2026-12-05",
+          "note": "Netflix lists full episodes 1–5, including a 54-minute episode 5 with synopsis. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.netflix.com/title/82779947"
         }
       ]
