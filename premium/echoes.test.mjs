@@ -139,3 +139,22 @@ test("article and review queues paginate without duplicating roots", async t => 
   assert.match(queue, /href="\?before=23&amp;targetBefore=/);
   assert.doesNotMatch(queue, /Echo number 22</);
 });
+
+test("private rehearsal admits verified moderators, stays separate from public comments and cannot publish samples", async t => {
+  const { env, route, publicGet, review, db } = fixture(t);
+  const rehearsal = localEchoDatabase();
+  t.after(() => rehearsal.sqlite.close());
+  env.ECHOES_STORE = {
+    idFromName: id => id,
+    get: id => (id === "feature-echoes-review-v1" ? rehearsal.namespace : db.namespace).get(),
+  };
+  env.ECHOES_RELEASE = "review";
+  assert.equal((await publicGet()).status, 404);
+  assert.equal((await route("/echoes/review")).status, 403);
+  assert.equal((await review("", "sample")).status, 303);
+  assert.match(await (await route("/echoes/review", { headers: { "X-Test-Identity": moderate } })).text(), /Private rehearsal sample/);
+  assert.equal((await review(1, "approve")).status, 303);
+  env.ECHOES_RELEASE = "enabled";
+  assert.deepEqual((await (await publicGet()).json()).threads, []);
+  assert.equal((await review("", "sample")).status, 400);
+});

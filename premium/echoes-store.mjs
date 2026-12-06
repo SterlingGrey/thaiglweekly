@@ -130,7 +130,8 @@ export class EchoesStore {
 
 export function echoesStore(env, path, input) {
   const database = env.ECHOES_STORE;
-  return database.get(database.idFromName("feature-echoes-v1")).fetch(new Request("https://internal" + path, {
+  const scope = env.ECHOES_RELEASE === "review" ? "feature-echoes-review-v1" : "feature-echoes-v1";
+  return database.get(database.idFromName(scope)).fetch(new Request("https://internal" + path, {
     ...(input === undefined ? {} : { method: "POST", body: JSON.stringify(input) }),
   }));
 }

@@ -32,7 +32,7 @@ const escape = value => String(value ?? "").replace(/[&<>"']/g, c => ({
 const displayDate = value => new Date(value).toISOString().slice(0, 16).replace("T", " ") + " UTC";
 const action = (id, value, label) => `<form method="post" action="/echoes/review"><input type="hidden" name="id" value="${id}"><button name="action" value="${value}">${label}</button></form>`;
 
-export function reviewPage({ items, next, targets, nextTarget }, reviewer, notice, { before, targetBefore }) {
+export function reviewPage({ items, next, targets, nextTarget }, reviewer, notice, { before, targetBefore, rehearsal }) {
   const targetOptions = targets.map(target => `<option value="${escape(target.article)}/${target.id}">${escape(target.article)} · #${target.id} · ${escape(target.name)} · ${escape(target.excerpt)}</option>`).join("");
   const olderTargets = nextTarget ? `<p><a href="?before=${before}&amp;targetBefore=${nextTarget}#official-reply">Earlier published echoes</a></p>` : "";
   const cards = items.map(item => `<article>
@@ -53,7 +53,9 @@ export function reviewPage({ items, next, targets, nextTarget }, reviewer, notic
     .actions{display:flex;gap:.6rem;flex-wrap:wrap}button,input,textarea,select{font:inherit;padding:.55rem;color:inherit;background:#583646;border:1px solid #c6a46e;border-radius:.55rem}
     button,summary{cursor:pointer}a{color:#f6d999}label{display:block;margin:.75rem 0}.official-form textarea,.official-form select{display:block;width:100%;box-sizing:border-box}.notice{border-left:3px solid #f6d999;padding-left:.75rem}
   </style><main><h1>Echoes review</h1>
-  <p>Approve to publish, reject to keep it off the article, or flag a borderline submission for Sterling.</p>
+  ${rehearsal ? `<p>Private rehearsal. Actions here do not publish to the articles.</p><form method="post" action="/echoes/review">
+    <button name="action" value="sample">Add a sample echo</button></form>` :
+    "<p>Approve to publish, reject to keep it off the article, or flag a borderline submission for Sterling.</p>"}
   ${notice ? `<p class="notice" role="status">${escape(notice)}</p>` : ""}
   ${cards || "<p>No echoes or replies waiting for review.</p>"}
   ${next ? `<p><a href="?before=${next}&amp;targetBefore=${targetBefore}">Older submissions</a></p>` : ""}

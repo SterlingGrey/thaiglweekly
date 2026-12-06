@@ -268,9 +268,12 @@ Preview with `node premium/echoes-preview.mjs` (Node 22 or later), then open
 `http://127.0.0.1:4179/echoes/review`. The preview binds only to loopback and
 uses disposable sample data. Its simulated moderator never runs in production.
 
-After Sterling has seen the preview and approved release, deploy this Worker
-with the private route configured, then verify that unauthenticated review
-requests cannot read or change the queue and both public and existing Tracker
-routes still work. Enable Echoes, verify approval from each authorized
-moderator identity, and add the include to the three Features articles.
-Disable Echoes to restore the legacy form if the rollout needs to be reversed.
+For production acceptance, preserve the deployed Worker’s current source and
+settings, including the owner-preview wrapper. Stage the private route with
+`ECHOES_RELEASE=review`. That mode uses a separate rehearsal database and
+keeps the public comments endpoint closed. Verify an anonymous review request
+cannot see or change the queue. Have both moderators sign in independently,
+add a sample echo and approve it from the review page. Confirm the existing
+Tracker and member routes still work. Switch to `enabled` only after both
+acceptance checks, and mount the include as each Feature is published on its
+own schedule. Use `disabled` to restore the legacy form if needed.

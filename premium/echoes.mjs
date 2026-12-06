@@ -100,7 +100,7 @@ async function submitPublic(request, env, url, headers) {
 
 const notices = {
   approve: "Published.", reject: "Rejected.", escalate: "Moved to Sterling’s queue.",
-  official: "Official reply held for approval.", changed: "This submission already changed. Review the current queue.",
+  official: "Official reply held for approval.", sample: "Sample echo added to the private rehearsal.", changed: "This submission already changed. Review the current queue.",
 };
 
 async function privateReview(request, env, url, authenticate) {
@@ -115,7 +115,7 @@ async function privateReview(request, env, url, authenticate) {
     if (reviewer.owner) query.set("targetBefore", targetBefore);
     const queue = await echoesStore(env, "/queue?" + query);
     const result = url.searchParams.get("result");
-    return new Response(reviewPage(await queue.json(), reviewer, Object.hasOwn(notices, result) ? notices[result] : "", { before, targetBefore }), {
+    return new Response(reviewPage(await queue.json(), reviewer, Object.hasOwn(notices, result) ? notices[result] : "", { before, targetBefore, rehearsal: env.ECHOES_RELEASE === "review" }), {
       headers: { ...privateHeaders, "Referrer-Policy": "same-origin", "Content-Type": "text/html; charset=utf-8" },
     });
   }
@@ -126,7 +126,14 @@ async function privateReview(request, env, url, authenticate) {
   try { form = new URLSearchParams(await readBody(request)); } catch { return privateReply("Invalid submission.", 400); }
   const action = form.get("action");
   let result;
-  if (action === "official") {
+  if (action === "sample" && env.ECHOES_RELEASE === "review") {
+    const article = (env.ECHOES_ARTICLES || "").split(",")[0]?.trim() || "";
+    if (!allowArticle(article, env)) return privateReply("No rehearsal article is configured.", 503);
+    result = await echoesStore(env, "/submit", {
+      article, parentId: null, name: "Sample reader", email: null, note: "Private rehearsal sample. Safe to approve or reject.",
+      official: false, now: Date.now(),
+    });
+  } else if (action === "official") {
     if (!reviewer.owner) return privateReply("Only Sterling can write an official reply.", 403);
     const [article, parentId, ...rest] = (form.get("target") || "").split("/");
     const entry = !rest.length && allowArticle(article, env) && content(article, { parentId, note: form.get("note") }, true);
@@ -147,9 +154,9 @@ export async function featureEchoes(request, env, authenticate = echoReviewer) {
   const origin = request.headers.get("Origin");
   const allowed = env.ECHOES_PUBLIC_ORIGIN;
   const headers = publicHeaders(origin, allowed);
-  if (env.ECHOES_RELEASE !== "enabled" || !env.ECHOES_STORE || !allowed) return privateReply("Not found.", 404);
+  if (!env.ECHOES_STORE || !allowed || !["review", "enabled"].includes(env.ECHOES_RELEASE)) return privateReply("Not found.", 404);
   if (url.pathname === `${base}/review`) return privateReview(request, env, url, authenticate);
-  if (url.pathname !== base) return error("Not found.", 404, headers);
+  if (env.ECHOES_RELEASE !== "enabled" || url.pathname !== base) return error("Not found.", 404, headers);
   if ((origin && origin !== allowed) || (request.method !== "GET" && origin !== allowed)) return error("Forbidden.", 403, headers);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: {
     ...headers, "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type",
