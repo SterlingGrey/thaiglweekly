@@ -52,7 +52,7 @@
 .article-heading { padding-block: clamp(2.25rem, 6vw, 5rem); }
 .article-heading h1 { max-width: 18ch; }
 .article-heading .series-kicker { margin: 0 0 1rem; font-size: .9rem; }
-body[data-editorial] .series-kicker a { color: #f2ca84; }
+body[data-editorial] .series-hero .article-heading .series-kicker a { color: #f2ca84; }
 .read-column {
   width: min(100% - 36px, 760px);
   margin: clamp(2rem, 6vw, 4rem) auto;
