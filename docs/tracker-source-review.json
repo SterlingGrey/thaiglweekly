@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-12-05T19:20:51.500616+00:00",
-  "scope": "Saturday afternoon partial review after Bangkok evening slots. Main/live catalog matched. Confirmed Under Her Rules full EP5 VIP from direct iQIYI metadata, Oxytoxin full EP5 with 54-minute duration/synopsis on Netflix, and My Boss I Love You full EP2 VIP on WeTV playlist. Publish three confirmed updates; existing dated rows retained.",
+  "checkedAt": "2026-12-06T13:18:36.598557+00:00",
+  "scope": "Sunday morning partial official-source review before Bangkok Sunday late-evening slot. Main/live catalog matched. Love Bound official album and direct full-episode metadata remain EP1–4, EP2–4 VIP. WeTV My Boss I Love You reconfirms full EP2 VIP. Prior Saturday three-title correction retained; no newly confirmed catalog change.",
   "open": [
-    "Under Her Rules generic extraction regressed to EP3 while direct album metadata confirms order5/episodeType0/VIP_MARK. No removal inferred.",
-    "Oxytoxin header says six but only EP1–5 have individual full entries; no EP6 inferred. My Boss I Love You EP2 VIP confirmed, not free playback. Exact release timestamps, country playback and subtitles untested.",
-    "Other titles/near premieres/archive outside this pass; full-catalog verified_at remains 2026-10-22."
+    "Love Bound full EP5 not established; Sunday 22:30 ICT broadcast slot remains ahead of this check. No cadence-based episode or timestamp inferred; recheck after slot.",
+    "Other airing titles/near premieres/archive outside this partial pass. Existing dated rows and Saturday updates retained. Country playback/subtitles untested; catalog-wide verified_at remains 2026-10-22."
   ]
 }
