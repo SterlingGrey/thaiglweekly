@@ -1278,6 +1278,7 @@ console.log(
 
 // Standalone editorial pages travel with preview builds.
 copyIfDifferent(join(ROOT, "essays"), join(outDir, "essays"));
+copyIfDifferent(join(ROOT, "fact-vs-fiction"), join(outDir, "fact-vs-fiction"));
 
 // Public newsletter archives accompany local preview builds.
 copyIfDifferent(join(ROOT, "newsletter"), join(outDir, "newsletter"));

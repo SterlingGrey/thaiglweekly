@@ -90,6 +90,7 @@ function archiveRoutes(dir, prefix) {
   }
 }
 archiveRoutes(join(out, 'essays'), '/essays/');
+archiveRoutes(join(out, 'fact-vs-fiction'), '/fact-vs-fiction/');
 archiveRoutes(join(out, 'newsletter'), '/newsletter/');
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${origin}${esc(route)}</loc></url>`).join('')}</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
