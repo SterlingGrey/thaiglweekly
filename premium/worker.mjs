@@ -2,6 +2,8 @@ import { freeTracker } from "./free-tracker.mjs";
 import { hasFullAccess, verifiedEmail } from "./access.mjs";
 import { releaseEnabled, privateReviewAllowed } from "./release.mjs";
 import { memberApi } from "./member-api.mjs";
+import { featureEchoes } from "./echoes.mjs";
+export { EchoesStore } from "./echoes-store.mjs";
 export { MemberState } from "./member-state.mjs";
 
 const noStore = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };
@@ -16,6 +18,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const origin = request.headers.get("Origin");
+    if (url.pathname === "/echoes" || url.pathname.startsWith("/echoes/")) return featureEchoes(request, env);
     if (url.pathname === "/free-tracker") return freeTracker(request, env);
     if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/calendar/") || url.pathname.startsWith("/review/")) return memberApi(request, env);
     const sandbox = url.pathname === "/tracker-test";

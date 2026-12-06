@@ -13,13 +13,20 @@
     "PREMIUM_REVIEW": "disabled",
     "PREMIUM_REVIEW_EMAILS": "",
     "CLERK_ALLOWED_ORIGIN": "https://thaiglweekly.com",
-    "FREE_TRACKER_RELEASE": "enabled"
+    "FREE_TRACKER_RELEASE": "enabled",
+    "ECHOES_RELEASE": "disabled",
+    "ECHOES_PUBLIC_ORIGIN": "https://thaiglweekly.com",
+    "ECHOES_ARTICLES": "lingorm,lmsy,lenamiu"
   },
   "durable_objects": {
     "bindings": [
       {
         "name": "MEMBERS",
         "class_name": "MemberState"
+      },
+      {
+        "name": "ECHOES_STORE",
+        "class_name": "EchoesStore"
       }
     ]
   },
@@ -28,6 +35,12 @@
       "tag": "member-state-v1",
       "new_sqlite_classes": [
         "MemberState"
+      ]
+    },
+    {
+      "tag": "feature-echoes-v1",
+      "new_sqlite_classes": [
+        "EchoesStore"
       ]
     }
   ],

@@ -7,6 +7,10 @@ export function verifyEchoesPolicies(out, { sourceRoot = out } = {}) {
   const terms = readFileSync(join(out, "terms.html"), "utf8");
   const echoes = readFileSync(join(sourceRoot, "tide-and-shadow-echoes.html"), "utf8");
   assert.match(privacy, /id="reader-echoes"/, "Privacy must retain the Echoes disclosure");
+  assert.match(privacy, /id="feature-echoes-privacy"/, "Privacy must cover Features article Echoes");
+  assert.match(privacy, /An email address is optional and is never displayed/, "Features Echoes must explain email privacy");
+  assert.match(privacy, /Cloudflare hosts this comment service/, "Features Echoes must name its hosting provider");
+
   assert.match(privacy, /Formspree processes the note and any public name/, "Privacy must name the Echoes processor and optional attribution");
   assert.match(privacy, /form does not ask for your email address/, "Echoes must not imply an email is requested");
   assert.match(privacy, /for moderation/, "Privacy must explain moderation");
