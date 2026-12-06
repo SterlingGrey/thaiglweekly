@@ -1223,6 +1223,7 @@ const assetDir = existsSync(join(ROOT, "public/assets"))
   : join(ROOT, "assets");
 copyIfDifferent(assetDir, join(outDir, "assets"));
 copyIfDifferent(join(ROOT, "shop"), join(outDir, "shop"));
+copyIfDifferent(join(ROOT, "unspoken"), join(outDir, "unspoken"));
 
 copyIfDifferent(join(ROOT, "data/series.json"), join(outDir, "data/series.json"));
 if (existsSync(join(ROOT, "data/analytics.txt"))) {
