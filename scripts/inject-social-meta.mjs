@@ -21,7 +21,8 @@ function walk(dir){for(const f of readdirSync(dir,{withFileTypes:true})){
 }}
 function patch(path){
  const file=relative(out,path).replaceAll('\\','/');
- if(file==='access-check.html')return;
+ // Fact vs. Fiction pages provide their own canonical and sharing metadata.
+ if(file==='access-check.html'||file.startsWith('fact-vs-fiction/'))return;
  let html=readFileSync(path,'utf8');
  if(!/<head[\s>]/i.test(html))return;
  const kind=file==='index.html'?'home':file==='tracker.html'?'tracker':file==='subscribe.html'?'subscribe':file.startsWith('essays/')?'essays':file.startsWith('newsletter/')?'newsletter':file.startsWith('shows/')?'tracker':'home';

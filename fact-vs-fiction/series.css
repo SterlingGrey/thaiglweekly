@@ -70,6 +70,27 @@ body[data-editorial] .series-hero .article-heading .series-kicker a { color: #f2
 .read-next { margin-top: 1.5rem; }
 .editor-note p, .read-next :is(h2, p) { margin: .35rem 0; }
 
+.article-heading--illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 310px);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.article-photo { margin: 1.75rem 0 2.25rem; }
+.article-photo--portrait { max-width: 385px; margin-inline: auto; }
+.article-photo--lead { margin: 0; }
+.article-photo img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+}
+.article-photo--lead img { border: 1px solid #be9a65; }
+.article-photo figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.45; }
+.article-photo--lead figcaption { color: #f3dfc2; }
+body[data-editorial] .series-hero .article-photo figcaption a { color: #f2ca84; }
+
 @media (max-width: 700px) {
-  .series-grid { grid-template-columns: 1fr; }
+  .series-grid, .article-heading--illustrated { grid-template-columns: 1fr; }
+  .article-photo--lead { width: min(100%, 320px); }
 }
