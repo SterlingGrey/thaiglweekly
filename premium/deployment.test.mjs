@@ -8,6 +8,9 @@ test("shipping configuration keeps release closed and preserves Jekyll private-s
   assert.equal(config.vars.PREMIUM_RELEASE, "disabled");
   assert.equal(config.vars.PREMIUM_REVIEW, "disabled");
   assert.equal(config.vars.PREMIUM_REVIEW_EMAILS, "");
+  assert.equal(config.vars.ECHOES_RELEASE, "disabled");
+  assert.ok(config.migrations.some(migration => migration.new_sqlite_classes?.includes("EchoesStore")));
+
   const jekyll = readFileSync(new URL("../_config.yml", import.meta.url), "utf8");
   for (const path of ["launch-source", "premium", "preview", "node_modules", "scripts", "src", "docs", "access-check.html"]) assert.match(jekyll, new RegExp("  - " + path.replaceAll(".", "\\.")));
   assert.match(jekyll, /^  - site\/\*\*$/m, "Exclude preview descendants without matching sitemap.xml by prefix");

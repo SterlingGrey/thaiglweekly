@@ -231,3 +231,53 @@ acceptance used synthetic data only; API persistence is covered by regression te
 The public Cold Open leads to a confirmed-newsletter Chapter One reader. The existing `/free-tracker?layout=ledger-ch1` endpoint verifies the Clerk identity and current active MailerLite subscription before reading `originals:ledger-ch1` from the existing server-only PREMIUM_CONTENT store. It returns private, no-store text; chapter prose must never enter the public repository or build. Storage failure stays closed. The original18KB chapter exceeds the provider's5.1KB text-secret limit.
 
 The live Worker also contains newer owner-preview modules not yet in this checkout. This release preserves those exact live modules and changes only free-tracker.mjs. Do not deploy the repository's default Worker entry over that live owner-preview wrapper without reconciling it first. Existing release flags, issuer, namespaces and paid settings remain unchanged.
+
+## Features article Echoes
+
+Echoes shares this Worker and uses a separate SQLite Durable Object. It stays off
+with `ECHOES_RELEASE=disabled`. The legacy form remains available on Features
+pages during rollout and on the Tide & Shadow page permanently.
+
+For each approved Features page, place the Jekyll include directly after the
+newsletter sign-up box. Give the article a stable ID and list that ID in
+`ECHOES_ARTICLES`. The first three IDs are `lingorm`, `lmsy`, and `lenamiu`.
+
+    {% include feature-echoes.html article="lingorm" %}
+
+The include provides the legacy form until the new endpoint successfully loads.
+The direct link for moderation is
+`https://thai-gl-weekly-premium.se-1a1.workers.dev/echoes/review`. Protect that
+path alone with a self-hosted Cloudflare Access application, leaving the public
+endpoint and existing Tracker routes accessible. Configure its team slug and
+application audience in `ECHOES_ACCESS_TEAM` and `ECHOES_ACCESS_AUD`, and set
+`ECHOES_MODERATOR_EMAILS` and `ECHOES_OWNER_EMAIL` to the applicable verified
+identities in Worker settings. Store a random secret at least 32 characters
+long as `ECHOES_RATE_SECRET`. Keep these values out of the repository. Review
+requires an Access assertion signed for this application and an allowed
+identity. An owner-only form queues official Thai GL Weekly replies. For
+automated moderators, the signed Access service-token client IDs configured
+as `ECHOES_SCOUT_CLIENT_ID` and `ECHOES_JARVIS_CLIENT_ID` map to distinct audit
+identities. Scope those Access policies to the review application. The rehearsal
+client uses owner-protected local credential files and prints no credentials.
+
+The private review page has Approve, Reject, and Flag for Sterling actions.
+Escalated submissions require the owner’s decision. The moderator who flags a borderline submission gives Sterling a heads-up through the usual handoff. Links never publish a
+comment. Approval submits a POST and each accepted decision is recorded in
+the database. The public response contains only approved names, timestamps
+and notes, including their threaded replies. Moderators do not see readers’
+optional email addresses in the review page.
+
+Preview with `node premium/echoes-preview.mjs` (Node 22 or later), then open
+`http://127.0.0.1:4179/features/lingorm/` or
+`http://127.0.0.1:4179/echoes/review`. The preview binds only to loopback and
+uses disposable sample data. Its simulated moderator never runs in production.
+
+For production acceptance, preserve the deployed Worker’s current source and
+settings, including the owner-preview wrapper. Stage the private route with
+`ECHOES_RELEASE=review`. That mode uses a separate rehearsal database and
+keeps the public comments endpoint closed. Verify an anonymous review request
+cannot see or change the queue. Have both moderators sign in independently,
+add a sample echo and approve it from the review page. Confirm the existing
+Tracker and member routes still work. Switch to `enabled` only after both
+acceptance checks, and mount the include as each Feature is published on its
+own schedule. Use `disabled` to restore the legacy form if needed.

@@ -1045,7 +1045,10 @@ function buildPrivacy() {
       <li><strong style="color:var(--text)">The web tracker</strong> is free to use without signing in or subscribing. Your saved list and episode progress stay in your own browser; they are not synced to an account.</li>
     </ul>
     <h2 id="reader-echoes">Reader echoes</h2>
-    <p>If you leave an echo, Formspree processes the note and any public name you choose to give and forwards them to Thai GL Weekly for moderation. The form does not ask for your email address. If we approve a note, we may publish it with the name you supplied or attribute it to “Reader” if you left the name blank. Please leave out private details. See <a href="https://formspree.io/legal/privacy-policy/">Formspree’s privacy policy</a>.</p>
+    <p>If you use the Tide &amp; Shadow Echoes form or the fallback form on a Features article, Formspree processes the note and any public name you choose to give and forwards them to Thai GL Weekly for moderation. The form does not ask for your email address. If we approve a note, we may publish it with the name you supplied or attribute it to “Reader” if you left the name blank. Please leave out private details. See <a href="https://formspree.io/legal/privacy-policy/">Formspree’s privacy policy</a>.</p>
+    <h3 id="feature-echoes-privacy">Echoes on Features articles</h3>
+    <p>Comments and replies on Features are held for moderation. If approved, they appear with the name you enter, the submission time and your note. Please keep personal information out of your public name and note. An email address is optional and is never displayed. We may use it privately if we need to follow up about your submission.</p>
+    <p>Cloudflare hosts this comment service and stores submissions in a database controlled by Thai GL Weekly. Cloudflare processes request information to operate the service. To limit repeated submissions, we store a short-lived, keyed identifier derived from the connection’s IP address. The comment database does not keep the raw address. We remove optional contact emails after 90 days and rejected submissions after 30 days. To ask about or remove your submission, email <a href="mailto:hello@thaiglweekly.com">hello@thaiglweekly.com</a>. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
     <h2>Analytics, without asking you for anything</h2>
     <p>We do not use Google Analytics. We do not set tracking cookies. Our site measurement does not require tracking cookies. Optional page translation is described separately below.</p>
     <p>The site loads Cloudflare Web Analytics, which is cookieless and stores no personal data. Weekly totals are published on the audience page. Nothing that identifies a person is kept.</p>
@@ -1212,6 +1215,8 @@ const jsSrc = firstExisting([join(ROOT, "js/site.js"), join(ROOT, "site/js/site.
 copyIfDifferent(cssSrc, join(outDir, "css/site.css"));
 copyIfDifferent(jsSrc, join(outDir, "js/site.js"));
 copyIfDifferent(join(ROOT, "js/tracker-extras.js"), join(outDir, "js/tracker-extras.js"));
+copyIfDifferent(join(ROOT, "css/feature-echoes.css"), join(outDir, "css/feature-echoes.css"));
+copyIfDifferent(join(ROOT, "js/feature-echoes.js"), join(outDir, "js/feature-echoes.js"));
 
 const assetDir = existsSync(join(ROOT, "public/assets"))
   ? join(ROOT, "public/assets")
