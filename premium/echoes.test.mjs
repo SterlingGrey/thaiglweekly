@@ -123,6 +123,16 @@ test("Cloudflare Access requires a signed assertion, matching audience and an al
   assert.equal(await check(token("stranger@example.test")), null);
   assert.equal(await check(token(owner.email, "incorrect")), null);
   assert.equal(await check(token(owner.email, env.ECHOES_ACCESS_AUD, wrongKey)), null);
+  env.ECHOES_SCOUT_CLIENT_ID = "scout-token.access";
+  env.ECHOES_JARVIS_CLIENT_ID = "jarvis-token.access";
+  const service = clientId => new SignJWT({ common_name: clientId })
+    .setProtectedHeader({ alg: "RS256" }).setIssuer("https://example.cloudflareaccess.com")
+    .setAudience(env.ECHOES_ACCESS_AUD).setExpirationTime("5m").sign(privateKey);
+  assert.deepEqual(await check(service(env.ECHOES_SCOUT_CLIENT_ID)), { id: "Scout", owner: false });
+  assert.deepEqual(await check(service(env.ECHOES_JARVIS_CLIENT_ID)), { id: "Jarvis", owner: false });
+  assert.equal(await check(service("random-token.access")), null);
+  env.ECHOES_JARVIS_CLIENT_ID = env.ECHOES_SCOUT_CLIENT_ID;
+  assert.equal(await check(service(env.ECHOES_SCOUT_CLIENT_ID)), null);
 });
 
 test("article and review queues paginate without duplicating roots", async t => {

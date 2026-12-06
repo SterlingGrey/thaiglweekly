@@ -254,7 +254,11 @@ application audience in `ECHOES_ACCESS_TEAM` and `ECHOES_ACCESS_AUD`, and set
 identities in Worker settings. Store a random secret at least 32 characters
 long as `ECHOES_RATE_SECRET`. Keep these values out of the repository. Review
 requires an Access assertion signed for this application and an allowed
-identity. An owner-only form queues official Thai GL Weekly replies.
+identity. An owner-only form queues official Thai GL Weekly replies. For
+automated moderators, the signed Access service-token client IDs configured
+as `ECHOES_SCOUT_CLIENT_ID` and `ECHOES_JARVIS_CLIENT_ID` map to distinct audit
+identities. Scope those Access policies to the review application. The rehearsal
+client uses owner-protected local credential files and prints no credentials.
 
 The private review page has Approve, Reject, and Flag for Sterling actions.
 Escalated submissions require the owner’s decision. The moderator who flags a borderline submission gives Sterling a heads-up through the usual handoff. Links never publish a

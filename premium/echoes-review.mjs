@@ -15,9 +15,17 @@ export async function echoReviewer(request, env, keyResolver) {
   }
   try {
     const { payload } = await jwtVerify(token, keyResolver, {
-      issuer, audience, algorithms: ["RS256"], requiredClaims: ["exp", "email"],
+      issuer, audience, algorithms: ["RS256"], requiredClaims: ["exp"],
     });
-    if (typeof payload.email !== "string") return null;
+    if (typeof payload.email !== "string") {
+      const clientId = payload.common_name;
+      if (typeof clientId !== "string" || !clientId) return null;
+      if (env.ECHOES_SCOUT_CLIENT_ID && env.ECHOES_SCOUT_CLIENT_ID !== env.ECHOES_JARVIS_CLIENT_ID &&
+          clientId === env.ECHOES_SCOUT_CLIENT_ID) return { id: "Scout", owner: false };
+      if (env.ECHOES_JARVIS_CLIENT_ID && env.ECHOES_SCOUT_CLIENT_ID !== env.ECHOES_JARVIS_CLIENT_ID &&
+          clientId === env.ECHOES_JARVIS_CLIENT_ID) return { id: "Jarvis", owner: false };
+      return null;
+    }
     const email = payload.email.toLowerCase();
     const owner = !!env.ECHOES_OWNER_EMAIL && email === env.ECHOES_OWNER_EMAIL.trim().toLowerCase();
     return owner || addresses(env.ECHOES_MODERATOR_EMAILS).includes(email) ? { email, owner } : null;

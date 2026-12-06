@@ -143,7 +143,7 @@ async function privateReview(request, env, url, authenticate) {
   } else {
     const id = numberId(form.get("id"));
     if (!id || !["approve", "reject", "escalate"].includes(action)) return privateReply("Invalid moderation action.", 400);
-    result = await echoesStore(env, "/review", { id, action, reviewer: reviewer.email, owner: reviewer.owner, now: Date.now() });
+    result = await echoesStore(env, "/review", { id, action, reviewer: reviewer.id ?? reviewer.email, owner: reviewer.owner, now: Date.now() });
     if (!result.ok && result.status !== 409) return privateReply("The review could not be saved.", result.status);
   }
   return new Response(null, { status: 303, headers: { ...privateHeaders, Location: `${base}/review?result=${result.ok ? action : "changed"}` } });
