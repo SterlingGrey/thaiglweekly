@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-06T13:18:36.598557+00:00",
-  "scope": "Sunday morning partial official-source review before Bangkok Sunday late-evening slot. Main/live catalog matched. Love Bound official album and direct full-episode metadata remain EP1–4, EP2–4 VIP. WeTV My Boss I Love You reconfirms full EP2 VIP. Prior Saturday three-title correction retained; no newly confirmed catalog change.",
+  "checkedAt": "2026-12-06T19:19:47.355285+00:00",
+  "scope": "Sunday afternoon focused official-source review after Bangkok Sunday late-evening slot. Main/live catalog matched. Official Love Bound album and dedicated page now list full EP5/8; direct metadata confirms order5/episodeType0/VIP_MARK. Publish confirmed EP5 independently of unrelated pending titles.",
   "open": [
-    "Love Bound full EP5 not established; Sunday 22:30 ICT broadcast slot remains ahead of this check. No cadence-based episode or timestamp inferred; recheck after slot.",
-    "Other airing titles/near premieres/archive outside this partial pass. Existing dated rows and Saturday updates retained. Country playback/subtitles untested; catalog-wide verified_at remains 2026-10-22."
+    "Love Bound full EP5 VIP confirmed; exact episode 3–5 release timestamps unverified, existing dated rows retained. Country playback/subtitles not tested.",
+    "Other titles/near premieres/archive outside focused pass. Prior Saturday updates retained; catalog-wide verified_at remains 2026-10-22."
   ]
 }

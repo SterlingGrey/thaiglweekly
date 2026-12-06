@@ -3062,6 +3062,11 @@
           "label": "Direct official album and dedicated EP4 embedded metadata confirm order4/episodeType0/VIP.",
           "url": "https://www.iq.com/play/love-bound-episode-4-2f1sx7644uk?lang=en_us",
           "checked": "2026-11-29"
+        },
+        {
+          "label": "Official iQIYI full EP5 page and album; direct metadata order5/episodeType0/VIP_MARK confirmed.",
+          "url": "https://www.iq.com/play/love-bound-episode-5-zppp3yji8g?lang=en_us",
+          "checked": "2026-12-06"
         }
       ],
       "conflicts": [],
@@ -3086,7 +3091,7 @@
           "name": "iQIYI",
           "url": "https://www.iq.com/album/love-bound-2026-24t2h7s82i5?lang=en_us",
           "preferred": true,
-          "note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and a dedicated episode 4 page. Exact episode 3 and 4 release timestamps, country playback and subtitle rendering remain unverified."
+          "note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP and a dedicated episode 5 page. Exact episode 3–5 release timestamps, country playback and subtitle rendering remain unverified."
         }
       ],
       "confidence": "confirmed",
@@ -3122,9 +3127,14 @@
           "checked": "2026-11-29",
           "note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and a dedicated episode 4 page. Exact episode 3 and 4 release timestamps, country playback and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/play/love-bound-episode-4-2f1sx7644uk?lang=en_us"
+        },
+        {
+          "checked": "2026-12-06",
+          "note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP and a dedicated episode 5 page. Exact episode 3–5 release timestamps, country playback and subtitle rendering remain unverified.",
+          "source": "https://www.iq.com/play/love-bound-episode-5-zppp3yji8g?lang=en_us"
         }
       ],
-      "availability_note": "iQIYI lists full episodes 1–4 of 8, with episode 4 marked VIP and a dedicated episode 4 page. Exact episode 3 and 4 release timestamps, country playback and subtitle rendering remain unverified."
+      "availability_note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP and a dedicated episode 5 page. Exact episode 3–5 release timestamps, country playback and subtitle rendering remain unverified."
     },
     {
       "title_th": "ฮักนะ My Boss",
