@@ -68,6 +68,7 @@ body[data-editorial] .series-hero .article-heading .series-kicker a { color: #f2
 }
 .editor-note { border-left: 4px solid var(--wine); }
 .read-next { margin-top: 1.5rem; }
+.series-signup { box-sizing: border-box; margin-top: 0; margin-bottom: 3rem; }
 .editor-note p, .read-next :is(h2, p) { margin: .35rem 0; }
 
 .article-heading--illustrated {
