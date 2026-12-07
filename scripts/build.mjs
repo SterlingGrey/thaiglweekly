@@ -29,6 +29,7 @@ for (const script of [
   "subscriber-gate.mjs",
   "build-next-watch.mjs",
   "build-book-pages.mjs",
+  "newsletter-archive.mjs",
   "editorial-shell.mjs",
   "site-navigation.mjs",
 ]) {
