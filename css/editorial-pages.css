@@ -274,3 +274,24 @@ body[data-editorial] .translation-test a { color: #f3cf79 !important; }
 @media print {
   body[data-editorial] :is(.editorial-masthead, .editorial-language) { display: none; }
 }
+
+.newsletter-archive .newsletter-archive-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.newsletter-archive .newsletter-archive-list li {
+  border-top: 1px solid var(--edge);
+  padding: 1rem 0;
+}
+
+.newsletter-archive .newsletter-archive-date {
+  color: var(--muted-ink);
+  font-size: .9rem;
+  margin: 0;
+}
+
+.newsletter-archive .newsletter-archive-list h2 {
+  margin: .3rem 0 0;
+}
