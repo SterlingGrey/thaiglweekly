@@ -1,34 +1,40 @@
 {
   "featuredStory": {
-    "src": "assets/homepage/runaway-bangkok-cover.webp",
-    "href": "downloads/runaway-bangkok-2026-11-29.pdf",
-    "width": 960,
-    "height": 1200,
-    "alt": "Thai GL Weekly’s Runaway tour coverage cover with Becky Armstrong on stage in Bangkok",
-    "caption": "Runaway special issue · Becky Armstrong in Bangkok"
+    "label": "Thai GL Weekly · Featured",
+    "title": "Freen Sarocha, on Her Own Terms",
+    "description": "From Gap: The Series and The Loyal Pin to Valentino and her own company, Freen Sarocha is taking charge of what comes next.",
+    "href": "/essays/freen-on-her-own-terms/",
+    "linkLabel": "Read the Freen feature",
+    "src": "assets/homepage/freen-vogue.jpg",
+    "width": 2160,
+    "height": 2700,
+    "alt": "Portrait of Freen Sarocha resting her chin on her hands beneath the Vogue masthead",
+    "caption": "Freen Sarocha in a Vogue portrait."
   },
   "issue": {
-    "number": "013",
-    "dateLabel": "Monday 30 November",
-    "href": "newsletter/issue-013/",
+    "number": "014",
+    "dateLabel": "Monday 7 December",
+    "href": "newsletter/issue-014/",
     "stories": [
       {
-        "label": "From the editor",
-        "title": "Meet Stephanie Grey",
-        "description": "Stephanie introduces herself as host and contributing editor of Thai GL Weekly.",
-        "linkLabel": "Read the free issue"
+        "label": "The newsletter",
+        "title": "Thai GL to watch. Stories to come back to.",
+        "description": "Steph opens the issue with a look at what’s coming up, including the December 9 release of Terms of Surrender and the launch giveaway.",
+        "linkLabel": "Read Issue 014"
       },
       {
         "label": "The viewing guide",
-        "title": "Six shows to explore",
-        "description": "A shortlist for your next watch, plus the week ahead.",
+        "title": "Choose your kind of tension",
+        "description": "Six shows to explore, from Buy My Boss to Love Bound, plus the week ahead.",
+        "href": "newsletter/issue-014/#viewing-guide",
         "linkLabel": "See the weekly guide"
       },
       {
-        "label": "The essay",
-        "title": "Let the moment breathe",
-        "description": "On the moments that make a romance stay with you.",
-        "linkLabel": "Read the essay in Issue 013"
+        "label": "This week on video",
+        "title": "A welcome from Steph",
+        "description": "A 40-second look at release week, the giveaway, and where to meet Anin and Lin.",
+        "href": "newsletter/issue-014/welcome/",
+        "linkLabel": "Watch Steph’s welcome"
       }
     ]
   },

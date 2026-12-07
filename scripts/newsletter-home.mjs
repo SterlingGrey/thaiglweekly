@@ -183,13 +183,14 @@ export function newsletterHome(beacon = "", catalog) {
   .hero-points{display:flex;gap:22px;flex-wrap:wrap;margin:26px 0 0;padding:20px 0 0;border-top:1px solid rgba(247,235,217,.22);list-style:none}
   .hero-points li{font-size:14.5px;color:#EAD9BE}
   .hero-points strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:#FBF3E2;line-height:1.1}
-  .hero-figure{margin:0}
+  .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+  .hero-issue{display:inline-flex;align-items:center;min-height:44px;color:var(--maroon-ink);font-weight:700;text-underline-offset:.22em}
+  .hero-figure{margin:0;width:min(100%,430px);justify-self:center}
   .hero-figure .frame{
     border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);
     border:1px solid rgba(247,235,217,.25);
-    aspect-ratio:4/5;background:#101418;
+    aspect-ratio:${featuredStory.width}/${featuredStory.height};background:#101418;
   }
-  /* The cover is a true 4:5 image in a true 4:5 frame — shown whole, never stretched. */
   .hero-figure .frame a{display:block;width:100%;height:100%;outline-offset:-5px}
   .hero-figure img{width:100%;height:100%;object-fit:cover}
   .hero-figure figcaption{margin-top:12px;font-size:13px;color:#C9B48C;text-align:right}
@@ -202,7 +203,7 @@ export function newsletterHome(beacon = "", catalog) {
   .section-head a.more{font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}
   .section-head a.more:hover{text-decoration:underline}
 
-  .story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
   .story{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:26px;display:flex;flex-direction:column;gap:10px;
@@ -217,19 +218,6 @@ export function newsletterHome(beacon = "", catalog) {
   .story.lead h3{font-size:clamp(30px,3vw,40px)}
   .story.lead p{color:#EAD9BE}
   .story.lead a.read{color:var(--gold-bright)}
-
-  /* ---------- Runaway feature ---------- */
-  .feature{background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .feature .wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(28px,4.5vw,60px);align-items:center;
-    padding-top:clamp(44px,6vw,76px);padding-bottom:clamp(44px,6vw,76px)}
-  .feature figure{margin:0}
-  .feature .frame{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;background:#101418}
-  .feature .frame img{width:100%;height:100%;object-fit:cover}
-  .feature figcaption{margin-top:12px;font-size:13px;color:var(--ink-soft)}
-  .feature h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,3.8vw,50px);line-height:1.08;margin:0 0 16px}
-  .feature .kicker{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
-  .feature p{color:var(--ink-soft);font-size:17.5px;margin:0 0 16px;max-width:36em}
-  .feature .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 
   /* ---------- Books ---------- */
   .book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -296,8 +284,6 @@ export function newsletterHome(beacon = "", catalog) {
     .hero-figure{max-width:520px}
     .story-grid{grid-template-columns:1fr 1fr}
     .story.lead{grid-column:span 2}
-    .feature .wrap{grid-template-columns:1fr}
-    .feature figure{max-width:520px}
     .book-grid{grid-template-columns:1fr 1fr}
     .tracker .wrap{grid-template-columns:1fr}
     .host-grid{grid-template-columns:1fr}
@@ -375,7 +361,6 @@ export function newsletterHome(beacon = "", catalog) {
   .tonight-cards li p{margin:4px 0;font-size:15px}
   .tonight-cards li a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
   .mobile-subscribe{display:none}
-  .hero-figure img{animation:cover-in .75s ease-out both}
   @keyframes cover-in{from{opacity:.35}to{opacity:1}}
   @media(prefers-reduced-motion:reduce){.hero-figure img{animation:none}}
   @media(min-width:961px){.hero .wrap > div{margin-bottom:54px}}
@@ -442,7 +427,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
   <nav class="primary" aria-label="Sections">
     <div class="wrap">
       <a href="#this-week">This Week</a>
-      <a href="#runaway">Runaway</a>
+      <a href="/unspoken/">UNSPOKEN Tour</a>
       <a href="#books">Books</a>
       <a href="/shop/">Shop</a>
       <a href="#tracker">The Tracker</a>
@@ -454,13 +439,17 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
 </header>
 
 <main id="main-content" tabindex="-1">
-<!-- Hero: the promise and the email field are the first screen now. -->
+<!-- Weekly editorial lead and newsletter signup -->
 <section class="hero" id="subscribe" aria-labelledby="home-title">
   <div class="wrap">
     <div>
-      <p class="kicker">Free every week · No noise, just the week in Thai GL</p>
-      <h1 id="home-title">Your Thai GL week, <em>brought together.</em></h1>
-      <p class="lede">The premieres, stories and shows worth making time for, in one free Monday email. No dating rumours or relationship speculation.</p>
+      <p class="kicker">${escapeHtml(featuredStory.label)}</p>
+      <h1 id="home-title">${escapeHtml(featuredStory.title)}</h1>
+      <p class="lede">${escapeHtml(featuredStory.description)}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="${escapeHtml(featuredStory.href)}">${escapeHtml(featuredStory.linkLabel)}</a>
+        <a class="hero-issue" href="${escapeHtml(issue.href)}">Read Issue ${issue.number}</a>
+      </div>
       <div class="home-signup" id="newsletter">
         <div class="ml-embedded" data-form="mO4Dhh"></div>
         <p class="signup-note">Free every Monday. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
@@ -473,21 +462,10 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     </div>
     <figure class="hero-figure">
       <div class="frame">
-        <a href="${featuredStory.href}"><img src="${featuredStory.src}" alt="${escapeHtml(featuredStory.alt)}" width="${featuredStory.width}" height="${featuredStory.height}" fetchpriority="high"></a>
+        <a href="${escapeHtml(featuredStory.href)}"><img src="${escapeHtml(featuredStory.src)}" alt="${escapeHtml(featuredStory.alt)}" width="${featuredStory.width}" height="${featuredStory.height}" fetchpriority="high"></a>
       </div>
       <figcaption>${escapeHtml(featuredStory.caption)}</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="tonight" id="tonight" aria-labelledby="tonight-title">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 class="serif" id="tonight-title">On tonight in Bangkok</h2>
-      <a class="more" href="tracker.html">Open the full Tracker →</a>
-    </div>
-    <p id="tonight-status">See the Tracker for the latest dated episodes.</p>
-    <ul class="tonight-cards" id="tonight-cards"></ul>
   </div>
 </section>
 
@@ -505,32 +483,23 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
         <p class="meta">${escapeHtml(story.label)}</p>
         <h3 class="serif">${escapeHtml(story.title)}</h3>
         <p>${escapeHtml(story.description)}</p>
-        <a class="read" href="${issue.href}">${escapeHtml(story.linkLabel)} →</a>
+        <a class="read" href="${escapeHtml(story.href ?? issue.href)}">${escapeHtml(story.linkLabel)} →</a>
       </article>`).join('')}
     </div>
   </div>
 </section>
 
-<!-- Runaway feature -->
-<section class="feature" id="runaway">
+<section class="tonight" id="tonight" aria-labelledby="tonight-title">
   <div class="wrap">
-    <figure>
-      <div class="frame">
-        <img src="assets/homepage/runaway-bangkok-stage.webp" alt="Becky Armstrong at the end of a white runway making a heart with her hands, fans holding lights behind her at ICONSIAM Hall" width="1080" height="1350" loading="lazy" />
-      </div>
-      <figcaption>Page two of the special issue — the white runway, ICONSIAM Hall.</figcaption>
-    </figure>
-    <div>
-      <p class="kicker">Special issue · Free download</p>
-      <h2 class="serif">Runaway: one night in Bangkok, kept whole</h2>
-      <p>Revisit Becky Armstrong’s Bangkok concert in our free eight-page magazine special.</p>
-      <div class="actions">
-        <a class="btn btn-maroon" href="downloads/runaway-bangkok-2026-11-29.pdf" download>Download the free PDF</a>
-        <a class="btn btn-ghost" href="#this-week">Read this week's issue</a>
-      </div>
+    <div class="section-head">
+      <h2 class="serif" id="tonight-title">On tonight in Bangkok</h2>
+      <a class="more" href="tracker.html">Open the full Tracker →</a>
     </div>
+    <p id="tonight-status">See the Tracker for the latest dated episodes.</p>
+    <ul class="tonight-cards" id="tonight-cards"></ul>
   </div>
 </section>
+
 
 <!-- Books -->
 <section class="band" id="books">
@@ -650,7 +619,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
           <li><a href="#this-week">This week's issue</a></li>
           <li><a href="newsletter/issue-012/">23 November edition</a></li>
           <li><a href="#tracker">The Tracker</a></li>
-          <li><a href="#runaway">Runaway special issue</a></li>
+          <li><a id="runaway" href="/unspoken/#runaway">Runaway special issue</a></li>
           <li><a href="#books">Books &amp; free chapters</a></li>
           <li><a href="/shop/">Shop</a></li>
           <li><a href="essays/">Essays</a></li>
