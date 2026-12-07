@@ -1,0 +1,84 @@
+.year-review {
+  --year-wine: #46151e;
+  --year-gold: #c49b55;
+  --year-paper: #fffcf4;
+  width: min(100% - 36px, 1080px);
+  margin: 0 auto clamp(2.5rem, 7vw, 6rem);
+  scroll-margin-top: 12px;
+}
+
+.year-banner {
+  position: relative;
+  background: var(--year-wine);
+  color: #fff3dd;
+  border-top: 4px solid var(--year-gold);
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  overflow: hidden;
+}
+
+.year-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(28%, 240px);
+  background: repeating-linear-gradient(45deg, transparent 0 18px, #e9c17b38 19px 20px, transparent 21px 38px),
+              repeating-linear-gradient(-45deg, transparent 0 18px, #e9c17b38 19px 20px, transparent 21px 38px);
+  mask-image: linear-gradient(to right, transparent, #000);
+  pointer-events: none;
+}
+
+.year-thai {
+  display: block;
+  color: #785317;
+  font: 650 .91rem/1.5 "Noto Sans Thai", Thonburi, Tahoma, sans-serif;
+}
+
+.year-banner .year-thai { color: #f1cb8a; }
+.year-banner h2, .year-section h3 {
+  margin: .22em 0 0;
+  font-family: var(--headings);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.year-banner h2 { font-size: clamp(2.45rem, 5vw, 4.15rem); }
+.year-section h3 { font-size: clamp(1.65rem, 3vw, 2.55rem); color: var(--year-wine); }
+
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: stretch;
+}
+.year-section {
+  min-width: 0;
+  background: var(--year-paper);
+  border: 1px solid #dfcca7;
+  border-top: 3px solid var(--year-gold);
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+.year-section ul { padding: 0; margin: 1.1rem 0 0; list-style: none; }
+.year-section li { padding: .9rem 0; line-height: 1.55; }
+.year-section li + li { border-top: 1px solid #eadcc5; }
+.year-section li:last-child { padding-bottom: 0; }
+.year-section li .milestone-title {
+  display: block;
+  color: var(--year-wine);
+  margin-bottom: .28rem;
+}
+.year-section--music { background: #f3e5d0; }
+.year-section--music li:first-child {
+  border-left: 3px solid var(--year-gold);
+  padding: .8rem .9rem;
+  margin-bottom: .1rem;
+  background: #fff8e9;
+}
+body[data-editorial] .feature-grid .year-jump {
+  display: inline-block;
+  color: #f5d79d;
+  text-underline-offset: .22em;
+  margin-top: 1rem;
+  font-weight: 650;
+}
+body[data-editorial] .feature-hero .feature-grid figure figcaption a { color: #f3d79c; }
+@media (max-width: 675px) { .year-grid { grid-template-columns: 1fr; } }
