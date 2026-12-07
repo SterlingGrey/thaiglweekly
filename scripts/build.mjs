@@ -30,6 +30,7 @@ for (const script of [
   "build-next-watch.mjs",
   "build-book-pages.mjs",
   "editorial-shell.mjs",
+  "site-navigation.mjs",
 ]) {
   const result = spawnSync(process.execPath, ["--experimental-strip-types", join(root, "scripts", script)], {
     cwd: root,
