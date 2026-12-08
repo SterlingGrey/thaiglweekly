@@ -3823,10 +3823,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/mjFRMlugvn0/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "mjFRMlugvn0",
-        "permission": "Official 22Style Entertainment trailer frame, hotlinked from img.youtube.com, for editorial identification on the tracker card. Not a studio poster. Rights remain with 22Style Entertainment."
+        "url": "assets/series/firstlove-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://mydramalist.com/811970-firstlove",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with the studio or platform."
       },
       "verified_updates": [
         {
@@ -5762,10 +5762,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/E2KFC2etiWc/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "E2KFC2etiWc",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/us-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://mydramalist.com/738599-us",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       }
     },
     {
@@ -6019,10 +6019,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/_s14syADEbA/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "_s14syADEbA",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/queendom-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://mydramalist.com/781276-queendom",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with WeTV and GET MORE FILM."
       }
     },
     {
