@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-08T13:24:54.210472+00:00",
-  "scope": "Tuesday morning partial official-source review. Main/live catalog matched. Prior review PR156 remains open; verification47900312271 still queued since Monday, no jobs. Direct WeTV reconfirms Built in Love EP7 VIP/EP8 Express and Love on Hire EP8 VIP/EP9 Express. iQIYI Buy My Boss remains full EP1/8; Love Bound dedicated full EP5 remains listed. No newly confirmed catalog change. Refresh same pending review PR rather than duplicate.",
+  "checkedAt": "2026-12-08T19:20:01.158719+00:00",
+  "scope": "Tuesday afternoon partial official-source review. Main/live catalog matched. Direct WeTV reconfirms Built in Love EP7 VIP/EP8 Express and Love on Hire EP8 VIP/EP9 Express. Direct iQIYI Buy My Boss album metadata lists full EP1; web extraction instead returned location-unavailable screen. No new catalog fact; prior confirmed row retained. Morning PR156 is merged and deployment verified in Brain receipt.",
   "open": [
-    "PR156 verification queued for about18 hours; no failure reason or runner job supplied. Main review record remains Monday morning until checks complete and PR merges. Publication/deployment must wait for passing checks.",
-    "Wednesday Built in Love and Buy My Boss slots still ahead; no future full episode inferred. Express does not establish regular VIP release. Country playback/subtitles and exact release timestamps untested.",
-    "Other titles/near premieres/archive outside this pass; catalog-wide verified_at remains 2026-10-22."
+    "Buy My Boss extraction reports location unavailable while direct HTTPS metadata lists full EP1; no country-wide removal inferred. Retain confirmed EP1 and country-unverified wording. Wednesday slot remains ahead.",
+    "Built in Love EP8/Love on Hire EP9 remain Express, not regular VIP. Full episodes and teasers remain separate. Exact release timestamps, country playback/subtitles untested.",
+    "Other titles/near premieres/archive outside partial pass; catalog-wide verified_at remains 2026-10-22."
   ]
 }
