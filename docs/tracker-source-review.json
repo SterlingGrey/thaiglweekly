@@ -1,8 +1,9 @@
 {
-  "checkedAt": "2026-12-07T19:21:55.311363+00:00",
-  "scope": "Monday afternoon focused official-source review. Main/live catalog matched; morning Love on Hire correction already live. Direct WeTV playlist reconfirms full EP9 Express, EP2–8 VIP and separate EP10 teaser. Built in Love official playlist remains EP7 VIP/EP8 Express; Love Bound dedicated full EP5 page remains listed. No newly confirmed catalog change.",
+  "checkedAt": "2026-12-08T13:24:54.210472+00:00",
+  "scope": "Tuesday morning partial official-source review. Main/live catalog matched. Prior review PR156 remains open; verification47900312271 still queued since Monday, no jobs. Direct WeTV reconfirms Built in Love EP7 VIP/EP8 Express and Love on Hire EP8 VIP/EP9 Express. iQIYI Buy My Boss remains full EP1/8; Love Bound dedicated full EP5 remains listed. No newly confirmed catalog change. Refresh same pending review PR rather than duplicate.",
   "open": [
-    "Love on Hire EP9 and Built in Love EP8 remain Express, not confirmed regular VIP. EP10 Love on Hire is teaser only. No full episode inferred from teaser or cadence.",
-    "Love Bound EP5 retained. Exact episode timestamps, country playback and subtitles remain untested; other titles/near premieres/archive outside focused pass. Catalog-wide verified_at remains 2026-10-22."
+    "PR156 verification queued for about18 hours; no failure reason or runner job supplied. Main review record remains Monday morning until checks complete and PR merges. Publication/deployment must wait for passing checks.",
+    "Wednesday Built in Love and Buy My Boss slots still ahead; no future full episode inferred. Express does not establish regular VIP release. Country playback/subtitles and exact release timestamps untested.",
+    "Other titles/near premieres/archive outside this pass; catalog-wide verified_at remains 2026-10-22."
   ]
 }
