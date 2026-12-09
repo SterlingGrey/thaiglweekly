@@ -58,7 +58,7 @@
 <div class="guide-wrap">
 <main><p class="guide-breadcrumb"><a href="../../tracker.html#card-juliet-and-juliet">Tracker</a> / Viewing guide</p>
 <section class="guide-hero" aria-labelledby="series-title"><div class="guide-art"><img src="../../assets/series/juliet-and-juliet-official-poster.jpg" alt="Juliet & Juliet official promotional poster" fetchpriority="high"><p>Official promotional artwork. Rights remain with the rights holder.</p></div><div><p class="guide-eyebrow">The story is ready to revisit</p><h1 id="series-title" class="notranslate" translate="no">Juliet & Juliet</h1><p class="guide-pairing notranslate" translate="no">MingmingNepjune</p><p class="guide-intro">Tokyo and Blue fall in love at a convent school, unaware that they are daughters of rival crime families.</p>
-<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official show page.</h2><a class="guide-button" href="https://www.gagaoolala.com/en/videos/8842/juliet-and-juliet-2026" target="_blank" rel="noreferrer" aria-label="Watch Juliet & Juliet on GagaOOLala (opens in a new tab)">Watch on GagaOOLala ↗</a><p>GagaOOLala uncut route, as recorded in the Tracker.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div></div></section>
+<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official show page.</h2><a class="guide-button" href="https://www.gagaoolala.com/en/videos/8842/juliet-and-juliet-2026" target="_blank" rel="noreferrer" aria-label="Watch Juliet & Juliet on GagaOOLala (opens in a new tab)">Watch on GagaOOLala ↗</a><p>GagaOOLala uncut route, as recorded in the Tracker.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div><details class="guide-share"><summary>Share this show</summary><p><label>Show link <input type="url" readonly value="https://thaiglweekly.com/shows/juliet-and-juliet/?utm_source=show-share"></label> <button type="button" hidden>Share link</button> <span role="status"></span></p></details></div></section>
 <section class="guide-facts" aria-label="Release facts"><div><span>Next in the schedule</span><strong>Run complete</strong><p>Final scheduled episode: Sat 24 Oct · 8:30 PM ICT</p></div><div><span>Series length</span><strong>8 episodes</strong><p>Recorded in the Tracker; evidence and edition notes below.</p></div><div><span>Schedule clock</span><strong>Thailand time</strong><p>ICT is UTC+7. This page does not convert to your local time.</p></div></section>
 <section class="guide-section" aria-labelledby="country-notes"><p class="guide-eyebrow">Before you press play</p><h2 id="country-notes">A listing is not a country guarantee.</h2><p>English subtitles were observed on GagaOOLala in the US on 8 Sep; the first episode is listed free. The US App Store lists $7.99/month as of 21 Sep; web and regional prices may differ. oneD was blocked in the US on 6 Sep, and its English CC label did not render captions in a separate 8 Sep check. Recheck access in your territory. GagaOOLala promoted the finale on 29 October as available worldwide except Thailand, South Korea, Japan, Hong Kong and Macau. These are the platform’s stated territory limits, not a new playback test.</p><details class="guide-uncertainty"><summary>What is still unresolved?</summary><h3>Worldwide uncut vs what plays in practice</h3><p>English was observed on GagaOOLala in the US on 6–8 Sep. At that check, oneD was blocked in the US and its CC label did not produce on-screen captions. Recheck territorial availability and subtitles before making a current or worldwide claim.</p></details><p class="guide-small">Episode times follow the recorded Thai broadcast schedule; the streaming edition can appear later. Source review is separate from a playback test. <a href="../../tracker.html#card-juliet-and-juliet">See the full Tracker record and evidence</a>.</p></section>
 <section class="guide-opinion" aria-labelledby="sterling-take"><p class="guide-eyebrow">Sterling’s verdict · Personal opinion</p><h2 id="sterling-take">Sterling’s take</h2><blockquote>A modest budget, an Asian mafia story and two young women caught in the middle. Say what you will: I’m still enjoying Juliet & Juliet far more than I expected.</blockquote><p>From the 19 October 2026 newsletter. Rankings and reactions belong to that issue.</p><a href="../../newsletter/issue-007/">Read the complete issue →</a></section>
@@ -73,4 +73,29 @@ document.getElementById('editorial-original').addEventListener('click', event =>
   event.currentTarget.href = url.href;
 });
 </script><!-- EDITORIAL TRANSLATION END -->
-</body></html>
+<script>
+(() => {
+  const share = document.querySelector('.guide-share');
+  const link = share.querySelector('input');
+  const button = share.querySelector('button');
+  const status = share.querySelector('[role="status"]');
+  link.addEventListener('focus', () => link.select());
+  if (!navigator.share && !navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.textContent = navigator.share ? 'Share link' : 'Copy link';
+  button.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      if (navigator.share) await navigator.share({ title: document.querySelector('h1').textContent, url: link.value });
+      else {
+        await navigator.clipboard.writeText(link.value);
+        status.textContent = 'Link copied.';
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      link.focus();
+      status.textContent = 'Copy the selected link.';
+    }
+  });
+})();
+</script></body></html>

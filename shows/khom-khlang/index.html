@@ -58,7 +58,7 @@
 <div class="guide-wrap">
 <main><p class="guide-breadcrumb"><a href="../../tracker.html#card-khom-khlang">Tracker</a> / Viewing guide</p>
 <section class="guide-hero" aria-labelledby="series-title"><div class="guide-art"><img src="../../assets/series/khom-khlang-official-poster.jpg" alt="Khom Khlang official promotional poster" fetchpriority="high"><p>Official promotional artwork. Rights remain with the rights holder.</p></div><div><p class="guide-eyebrow">The story is ready to revisit</p><h1 id="series-title" class="notranslate" translate="no">Khom Khlang</h1><p class="guide-pairing notranslate" translate="no">BintPuinoon</p><p class="guide-intro">Occult mystery. Bulan, a woman with a mysterious aura, and Peem, a police officer on a case the law cannot answer.</p>
-<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official show page.</h2><a class="guide-button" href="https://wetv.vip/en/play/l8u24vqut3sseql" target="_blank" rel="noreferrer" aria-label="Watch Khom Khlang on WeTV (opens in a new tab)">Watch on WeTV ↗</a><p>WeTV uncut route, as recorded in the Tracker.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div></div></section>
+<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official show page.</h2><a class="guide-button" href="https://wetv.vip/en/play/l8u24vqut3sseql" target="_blank" rel="noreferrer" aria-label="Watch Khom Khlang on WeTV (opens in a new tab)">Watch on WeTV ↗</a><p>WeTV uncut route, as recorded in the Tracker.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div><details class="guide-share"><summary>Share this show</summary><p><label>Show link <input type="url" readonly value="https://thaiglweekly.com/shows/khom-khlang/?utm_source=show-share"></label> <button type="button" hidden>Share link</button> <span role="status"></span></p></details></div></section>
 <section class="guide-facts" aria-label="Release facts"><div><span>Next in the schedule</span><strong>Run complete</strong><p>Final scheduled episode: Mon 9 Nov · 8:00 PM ICT</p></div><div><span>Series length</span><strong>10 episodes</strong><p>Recorded in the Tracker; evidence and edition notes below.</p></div><div><span>Schedule clock</span><strong>Thailand time</strong><p>ICT is UTC+7. This page does not convert to your local time.</p></div></section>
 <section class="guide-section" aria-labelledby="country-notes"><p class="guide-eyebrow">Before you press play</p><h2 id="country-notes">A listing is not a country guarantee.</h2><p>Star Hunter identifies episode 10 as the finale in the regular Monday 20:00 ICT slot. WeTV’s newer playlist snapshot marks episode 10 VIP. Older snapshots showed Express. Country playback was not tested.</p><details class="guide-uncertainty"><summary>What is still unresolved?</summary><h3>Production house</h3><p>Treat the studio credit as the softer fact. WeTV's official EP1 trailer confirms the Monday 20:00 ICT release time and uncut exclusivity.</p></details><p class="guide-small">Episode times follow the recorded Thai broadcast schedule; the streaming edition can appear later. Source review is separate from a playback test. <a href="../../tracker.html#card-khom-khlang">See the full Tracker record and evidence</a>.</p></section>
 <section class="guide-opinion" aria-labelledby="sterling-take"><p class="guide-eyebrow">Sterling’s verdict · Personal opinion</p><h2 id="sterling-take">Sterling’s take</h2><blockquote>I know plenty of people love it, and I admire the way light and shadow paint the scenes. Visually, it can be brilliant. For me, though, it’s just boring.</blockquote><p>From the 19 October 2026 newsletter. Rankings and reactions belong to that issue.</p><a href="../../newsletter/issue-007/">Read the complete issue →</a></section>
@@ -73,4 +73,29 @@ document.getElementById('editorial-original').addEventListener('click', event =>
   event.currentTarget.href = url.href;
 });
 </script><!-- EDITORIAL TRANSLATION END -->
-</body></html>
+<script>
+(() => {
+  const share = document.querySelector('.guide-share');
+  const link = share.querySelector('input');
+  const button = share.querySelector('button');
+  const status = share.querySelector('[role="status"]');
+  link.addEventListener('focus', () => link.select());
+  if (!navigator.share && !navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.textContent = navigator.share ? 'Share link' : 'Copy link';
+  button.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      if (navigator.share) await navigator.share({ title: document.querySelector('h1').textContent, url: link.value });
+      else {
+        await navigator.clipboard.writeText(link.value);
+        status.textContent = 'Link copied.';
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      link.focus();
+      status.textContent = 'Copy the selected link.';
+    }
+  });
+})();
+</script></body></html>

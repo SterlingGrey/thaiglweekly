@@ -58,7 +58,7 @@
 <div class="guide-wrap">
 <main><p class="guide-breadcrumb"><a href="../../tracker.html#card-fairway-of-love">Tracker</a> / Viewing guide</p>
 <section class="guide-hero" aria-labelledby="series-title"><div class="guide-art"><img src="../../assets/series/fairway-of-love-official-poster.jpg" alt="Fairway of Love official promotional poster" fetchpriority="high"><p>Official promotional artwork. Rights remain with the rights holder.</p></div><div><p class="guide-eyebrow">Recorded regular schedule finished</p><h1 id="series-title" class="notranslate" translate="no">Fairway of Love</h1><p class="guide-pairing notranslate" translate="no">IngCartoon + MinagiBam</p><p class="guide-intro">Thailand's first golf-themed GL. Two-couple story. 8 episodes plus 2 specials.</p>
-<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official show page.</h2><a class="guide-button" href="https://wetv.vip/en/play/ry6xp1egi7y2f8m-Fairway_of_Love" target="_blank" rel="noreferrer" aria-label="Watch Fairway of Love on WeTV (opens in a new tab)">Watch on WeTV ↗</a><p>WeTV series listing; no uncut edition is established by this record.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div></div></section>
+<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official show page.</h2><a class="guide-button" href="https://wetv.vip/en/play/ry6xp1egi7y2f8m-Fairway_of_Love" target="_blank" rel="noreferrer" aria-label="Watch Fairway of Love on WeTV (opens in a new tab)">Watch on WeTV ↗</a><p>WeTV series listing; no uncut edition is established by this record.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div><details class="guide-share"><summary>Share this show</summary><p><label>Show link <input type="url" readonly value="https://thaiglweekly.com/shows/fairway-of-love/?utm_source=show-share"></label> <button type="button" hidden>Share link</button> <span role="status"></span></p></details></div></section>
 <section class="guide-facts" aria-label="Release facts"><div><span>Next in the schedule</span><strong>No further regular episode dated</strong><p>Final scheduled episode: Sun 25 Oct · 10:30 PM ICT</p></div><div><span>Series length</span><strong>8 regular episodes recorded</strong><p>Regular episodes recorded; see the unresolved platform count below.</p></div><div><span>Schedule clock</span><strong>Thailand time</strong><p>ICT is UTC+7. This page does not convert to your local time.</p></div></section>
 <section class="guide-section" aria-labelledby="country-notes"><p class="guide-eyebrow">Before you press play</p><h2 id="country-notes">A listing is not a country guarantee.</h2><p>WeTV labels this route Original Ver. and All 10 EPs. The Tracker records eight regular episodes plus two specials; their platform breakdown is unresolved. Country playback, current price and subtitles not tested.</p><details class="guide-uncertainty"><summary>What is still unresolved?</summary><h3>Episode count and specials</h3><p>Do not assume the 10-item platform label means 10 regular weekly episodes. Keep the eight dated regular episodes pending a studio or platform breakdown of the two specials.</p></details><p class="guide-small">Episode times follow the recorded Thai broadcast schedule; the streaming edition can appear later. Source review is separate from a playback test. <a href="../../tracker.html#card-fairway-of-love">See the full Tracker record and evidence</a>.</p></section>
 <section class="guide-opinion" aria-labelledby="sterling-take"><p class="guide-eyebrow">Sterling’s verdict · Personal opinion</p><h2 id="sterling-take">Sterling’s take</h2><blockquote>For me, the casting is where this show falls apart. […] Ing Tanatcha deserves a word of her own. There’s an assurance to her performance that makes me want to see more of her.</blockquote><p>From the 19 October 2026 newsletter. Rankings and reactions belong to that issue.</p><a href="../../newsletter/issue-007/">Read the complete issue →</a></section>
@@ -73,4 +73,29 @@ document.getElementById('editorial-original').addEventListener('click', event =>
   event.currentTarget.href = url.href;
 });
 </script><!-- EDITORIAL TRANSLATION END -->
-</body></html>
+<script>
+(() => {
+  const share = document.querySelector('.guide-share');
+  const link = share.querySelector('input');
+  const button = share.querySelector('button');
+  const status = share.querySelector('[role="status"]');
+  link.addEventListener('focus', () => link.select());
+  if (!navigator.share && !navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.textContent = navigator.share ? 'Share link' : 'Copy link';
+  button.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      if (navigator.share) await navigator.share({ title: document.querySelector('h1').textContent, url: link.value });
+      else {
+        await navigator.clipboard.writeText(link.value);
+        status.textContent = 'Link copied.';
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      link.focus();
+      status.textContent = 'Copy the selected link.';
+    }
+  });
+})();
+</script></body></html>
