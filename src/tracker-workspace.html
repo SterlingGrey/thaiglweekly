@@ -289,7 +289,7 @@
                   </span>
                 </div>
                 <p class="text-[11px] text-purple-200/70 hidden sm:block">
-                  Included with your free Monday newsletter subscription
+                  Free to browse and save shows on this device
                 </p>
               </div>
             </a>
@@ -351,6 +351,8 @@
               <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-obsidian-800 text-purple-300/70 rounded border border-white/10">/</kbd>
             </div>
           </div>
+
+          <a id="search-results-link" href="#active-shelf-heading" class="hidden lg:col-span-12 py-2 text-sm font-semibold text-gold-300 underline underline-offset-4">See search results</a>
 
           <!-- Confidence Tier Filter + Content style Filter (4 cols) -->
           <div class="lg:col-span-8 grid grid-cols-2 xl:grid-cols-4 gap-2">
@@ -1251,7 +1253,7 @@
     <!-- ===================================================================== -->
     <!-- 4. MAIN WORKSPACE: STICKY 10-SHELF SIDEBAR (DESKTOP) + CATALOG GRID   -->
     <!-- ===================================================================== -->
-    <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4">
+    <main id="tracker-catalog" class="max-w-[1440px] mx-auto px-4 sm:px-6 py-4">
 
       <!-- Tablet & Mobile Horizontal Sticky Shelf Pill Rail -->
       <div class="mobile-tablet-rail lg:hidden sticky top-[61px] z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 bg-obsidian-950/95 backdrop-blur-xl border-y border-white/10 mb-4 flex items-center gap-2 overflow-x-auto no-scrollbar" id="mobile-shelf-rail">
@@ -1416,7 +1418,7 @@
           <!-- Active Shelf Status Bar -->
           <div aria-live="polite" class="rounded-2xl bg-obsidian-900/90 border border-white/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2.5">
-              <h2 id="active-shelf-heading" class="font-display font-bold text-lg sm:text-xl text-white">Currently Airing</h2>
+              <h2 id="active-shelf-heading" tabindex="-1" class="scroll-mt-48 font-display font-bold text-lg sm:text-xl text-white">Currently Airing</h2>
               <span id="active-shelf-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-gold-500/20 text-gold-400 border border-gold-500/30">4 entries</span>
               <p id="active-shelf-subtitle" class="text-xs text-purple-200/75">Active weekly Thai GL broadcasts and uncut streaming runs tracked in Asia/Bangkok time.</p>
             </div>
@@ -2350,8 +2352,17 @@
       const modeBtn = document.getElementById('main-shelf-mode-btn');
       const sidebarModeBadge = document.getElementById('sidebar-mode-badge');
 
-      const hasSearchOrFilter = state.searchQuery.trim() !== '' || state.confidenceFilter !== 'ALL' || state.heatFilter !== 'ALL' || state.studioFilter !== 'ALL' || state.platformFilter !== null;
+      const hasSearch = state.searchQuery.trim() !== '';
+      const hasSearchOrFilter = hasSearch || state.confidenceFilter !== 'ALL' || state.heatFilter !== 'ALL' || state.studioFilter !== 'ALL' || state.platformFilter !== null;
       const effectiveMode = hasSearchOrFilter ? 'ALL' : state.shelfViewMode;
+      const catalog = document.getElementById('tracker-catalog');
+      const thisWeek = document.getElementById('this-week-section');
+      document.getElementById('search-results-link').classList.toggle('hidden', !hasSearch);
+      if (hasSearch && catalog.nextElementSibling !== thisWeek) {
+        catalog.after(thisWeek);
+      } else if (!hasSearch && thisWeek.nextElementSibling !== catalog) {
+        catalog.before(thisWeek);
+      }
 
       modeBtn.textContent = effectiveMode === 'ALL' ? '🗂️ Switch to Single-Shelf Focus' : '📂 Show All 10 Shelves';
       sidebarModeBadge.textContent = effectiveMode === 'ALL' ? 'All Open' : 'Focus Mode';

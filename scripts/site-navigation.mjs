@@ -12,7 +12,7 @@ const links = [
   ['/unspoken/', 'UNSPOKEN Tour'],
   ['/#books', 'Books'],
   ['/shop/', 'Shop'],
-  ['/#tracker', 'The Tracker'],
+  ['/tracker.html', 'The Tracker'],
   ['/next-watch.html', 'Next Watch'],
   ['/essays/', 'Essays'],
   ['/fact-vs-fiction/', 'Fact vs. Fiction'],
