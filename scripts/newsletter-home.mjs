@@ -430,7 +430,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
       <a href="/unspoken/">UNSPOKEN Tour</a>
       <a href="#books">Books</a>
       <a href="/shop/">Shop</a>
-      <a href="#tracker">The Tracker</a>
+      <a href="/tracker.html">The Tracker</a>
       <a href="/essays/">Essays</a>
       <a href="#hosts">Your Hosts</a>
       <a href="#footer">About</a>
@@ -449,6 +449,8 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
       <div class="hero-actions">
         <a class="btn btn-gold" href="${escapeHtml(featuredStory.href)}">${escapeHtml(featuredStory.linkLabel)}</a>
         <a class="hero-issue" href="${escapeHtml(issue.href)}">Read Issue ${issue.number}</a>
+        <a class="hero-issue" href="/tracker.html">Open the free Tracker</a>
+        <a class="hero-issue" href="/tracker.html#this-week-section">See what’s airing</a>
       </div>
       <div class="home-signup" id="newsletter">
         <div class="ml-embedded" data-form="mO4Dhh"></div>
@@ -618,7 +620,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
         <ul>
           <li><a href="#this-week">This week's issue</a></li>
           <li><a href="newsletter/issue-012/">23 November edition</a></li>
-          <li><a href="#tracker">The Tracker</a></li>
+          <li><a href="/tracker.html">The Tracker</a></li>
           <li><a id="runaway" href="/unspoken/#runaway">Runaway special issue</a></li>
           <li><a href="#books">Books &amp; free chapters</a></li>
           <li><a href="/shop/">Shop</a></li>
