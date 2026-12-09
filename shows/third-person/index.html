@@ -58,7 +58,7 @@
 <div class="guide-wrap">
 <main><p class="guide-breadcrumb"><a href="../../tracker.html#card-third-person">Tracker</a> / Viewing guide</p>
 <section class="guide-hero" aria-labelledby="series-title"><div class="guide-art"><img src="../../assets/series/third-person-official-poster.jpg" alt="Third Person official promotional poster" fetchpriority="high"><p>Official promotional artwork. Rights remain with the rights holder.</p></div><div><p class="guide-eyebrow">The story is ready to revisit</p><h1 id="series-title" class="notranslate" translate="no">Third Person</h1><p class="guide-pairing notranslate" translate="no">Garn & Mimie</p><p class="guide-intro">Four years after an accident, Chris has rebuilt a life with Nadia until a woman named Sun starts pulling at what she was told.</p>
-<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official episode upload.</h2><a class="guide-button" href="https://www.youtube.com/watch?v=BjuLJVmAAF4" target="_blank" rel="noreferrer" aria-label="Watch Third Person on YouTube (opens in a new tab)">Watch on YouTube ↗</a><p>YouTube uncut route, as recorded in the Tracker.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div></div></section>
+<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official episode upload.</h2><a class="guide-button" href="https://www.youtube.com/watch?v=BjuLJVmAAF4" target="_blank" rel="noreferrer" aria-label="Watch Third Person on YouTube (opens in a new tab)">Watch on YouTube ↗</a><p>YouTube uncut route, as recorded in the Tracker.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div><details class="guide-share"><summary>Share this show</summary><p><label>Show link <input type="url" readonly value="https://thaiglweekly.com/shows/third-person/?utm_source=show-share"></label> <button type="button" hidden>Share link</button> <span role="status"></span></p></details></div></section>
 <section class="guide-facts" aria-label="Release facts"><div><span>Next in the schedule</span><strong>Run complete</strong><p>Final scheduled episode: Sat 21 Nov · 10:25 PM ICT</p></div><div><span>Series length</span><strong>10 episodes</strong><p>Recorded in the Tracker; evidence and edition notes below.</p></div><div><span>Schedule clock</span><strong>Thailand time</strong><p>ICT is UTC+7. This page does not convert to your local time.</p></div></section>
 <section class="guide-section" aria-labelledby="country-notes"><p class="guide-eyebrow">Before you press play</p><h2 id="country-notes">A listing is not a country guarantee.</h2><p>North Star Entertainment lists the full uncut episode 10 in four parts, uploaded 21 November. Country playback and subtitle rendering have not been tested.</p><p class="guide-small">Episode times follow the recorded Thai broadcast schedule; the streaming edition can appear later. Source review is separate from a playback test. <a href="../../tracker.html#card-third-person">See the full Tracker record and evidence</a>.</p></section>
 <section class="guide-opinion" aria-labelledby="sterling-take"><p class="guide-eyebrow">Sterling’s verdict · Personal opinion</p><h2 id="sterling-take">Sterling’s take</h2><blockquote>I’m loving Third Person more and more, even with YouTube being my viewing route here in America. After episode six, we’re beginning to untangle this mystery, but I still have no idea how it will end.</blockquote><p>From the 19 October 2026 newsletter. Rankings and reactions belong to that issue.</p><a href="../../newsletter/issue-007/">Read the complete issue →</a></section>
@@ -73,4 +73,29 @@ document.getElementById('editorial-original').addEventListener('click', event =>
   event.currentTarget.href = url.href;
 });
 </script><!-- EDITORIAL TRANSLATION END -->
-</body></html>
+<script>
+(() => {
+  const share = document.querySelector('.guide-share');
+  const link = share.querySelector('input');
+  const button = share.querySelector('button');
+  const status = share.querySelector('[role="status"]');
+  link.addEventListener('focus', () => link.select());
+  if (!navigator.share && !navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.textContent = navigator.share ? 'Share link' : 'Copy link';
+  button.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      if (navigator.share) await navigator.share({ title: document.querySelector('h1').textContent, url: link.value });
+      else {
+        await navigator.clipboard.writeText(link.value);
+        status.textContent = 'Link copied.';
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      link.focus();
+      status.textContent = 'Copy the selected link.';
+    }
+  });
+})();
+</script></body></html>

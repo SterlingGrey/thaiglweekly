@@ -58,7 +58,7 @@
 <div class="guide-wrap">
 <main><p class="guide-breadcrumb"><a href="../../tracker.html#card-pls-love">Tracker</a> / Viewing guide</p>
 <section class="guide-hero" aria-labelledby="series-title"><div class="guide-art"><img src="../../assets/series/pls-love-official-poster.jpg" alt="PLS Love official promotional poster" fetchpriority="high"><p>Official promotional artwork. Rights remain with the rights holder.</p></div><div><p class="guide-eyebrow">The story is ready to revisit</p><h1 id="series-title" class="notranslate" translate="no">PLS Love</h1><p class="guide-pairing notranslate" translate="no">LenaMiu</p><p class="guide-intro">A business heiress falls for a young woman she meets at the seaside. Class prejudice, secrets and misunderstandings keep pulling them apart.</p>
-<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official show page.</h2><a class="guide-button" href="https://www.iq.com/album/pls-love-2026-wopu9fjxm5?lang=en_us" target="_blank" rel="noreferrer" aria-label="Watch PLS Love on iQIYI (opens in a new tab)">Watch on iQIYI ↗</a><p>iQIYI series listing; no uncut edition is established by this record.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div></div></section>
+<div class="guide-answer"><p class="guide-eyebrow">Where to watch</p><h2>Start with the official show page.</h2><a class="guide-button" href="https://www.iq.com/album/pls-love-2026-wopu9fjxm5?lang=en_us" target="_blank" rel="noreferrer" aria-label="Watch PLS Love on iQIYI (opens in a new tab)">Watch on iQIYI ↗</a><p>iQIYI series listing; no uncut edition is established by this record.</p><p class="guide-small">Official listing reviewed 2026-10-22. Playback varies by country.</p></div><details class="guide-share"><summary>Share this show</summary><p><label>Show link <input type="url" readonly value="https://thaiglweekly.com/shows/pls-love/?utm_source=show-share"></label> <button type="button" hidden>Share link</button> <span role="status"></span></p></details></div></section>
 <section class="guide-facts" aria-label="Release facts"><div><span>Next in the schedule</span><strong>Run complete</strong><p>Final scheduled episode: Fri 30 Oct · 8:30 PM ICT</p></div><div><span>Series length</span><strong>8 episodes</strong><p>Recorded in the Tracker; evidence and edition notes below.</p></div><div><span>Schedule clock</span><strong>Thailand time</strong><p>ICT is UTC+7. This page does not convert to your local time.</p></div></section>
 <section class="guide-section" aria-labelledby="country-notes"><p class="guide-eyebrow">Before you press play</p><h2 id="country-notes">A listing is not a country guarantee.</h2><p>The iQIYI series page lists all eight episodes, including episode 8. It advertises English subtitles. The 3Plus finale and country playback were not independently tested in this review.</p><p class="guide-small">Episode times follow the recorded Thai broadcast schedule; the streaming edition can appear later. Source review is separate from a playback test. <a href="../../tracker.html#card-pls-love">See the full Tracker record and evidence</a>.</p></section>
 <section class="guide-opinion" aria-labelledby="sterling-take"><p class="guide-eyebrow">Sterling’s verdict · Personal opinion</p><h2 id="sterling-take">Sterling’s take</h2><blockquote>PLS Love stays at No. 1, and Lena and Miu have made me love them more than ever.</blockquote><p>From the 19 October 2026 newsletter. Rankings and reactions belong to that issue.</p><a href="../../newsletter/issue-007/">Read the complete issue →</a></section>
@@ -73,4 +73,29 @@ document.getElementById('editorial-original').addEventListener('click', event =>
   event.currentTarget.href = url.href;
 });
 </script><!-- EDITORIAL TRANSLATION END -->
-</body></html>
+<script>
+(() => {
+  const share = document.querySelector('.guide-share');
+  const link = share.querySelector('input');
+  const button = share.querySelector('button');
+  const status = share.querySelector('[role="status"]');
+  link.addEventListener('focus', () => link.select());
+  if (!navigator.share && !navigator.clipboard?.writeText) return;
+  button.hidden = false;
+  button.textContent = navigator.share ? 'Share link' : 'Copy link';
+  button.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      if (navigator.share) await navigator.share({ title: document.querySelector('h1').textContent, url: link.value });
+      else {
+        await navigator.clipboard.writeText(link.value);
+        status.textContent = 'Link copied.';
+      }
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      link.focus();
+      status.textContent = 'Copy the selected link.';
+    }
+  });
+})();
+</script></body></html>
