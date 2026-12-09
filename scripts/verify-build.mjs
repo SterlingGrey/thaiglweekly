@@ -31,7 +31,7 @@ assert.match(corrections, /juliet-2026-10-19/, "Public correction must survive a
 assert.match(read("index.html"), /newsletter\/issue-012\//, "Homepage must offer the complete 23 November sample issue");
 const home = read("index.html");
 assert.equal((home.match(/id="this-week"/g) || []).length, 1, "Homepage must have one current-issue section");
-assert.match(home, /id="paperback-release">Paperback available December 9<\/p>/);
+assert.doesNotMatch(home, /Paperback available December 9/, "Homepage must omit the dated paperback announcement");
 assert.doesNotMatch(home, /B0HSSDR36W|signupForm|Preview only/, "Production homepage must avoid unverified paperback links and demo controls");
 assert.match(home, /id="language-menu"[^>]*aria-expanded="false"/);
 assert.match(home, /id="mobile-subscribe" hidden/);
