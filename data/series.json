@@ -2769,6 +2769,11 @@
           "label": "Official WeTV playlist: full07VIP/full08Express, teasers separate, reviewed after Wednesday slot.",
           "url": "https://wetv.vip/en/play/z506bchzh793iok",
           "checked": "2026-12-02"
+        },
+        {
+          "label": "Direct official WeTV playlist: full EP8 VIP/full EP9 Express, separate EP9 teaser; header9 conflicts with prior10.",
+          "url": "https://wetv.vip/en/play/z506bchzh793iok/y41034fmf4b",
+          "checked": "2026-12-09"
         }
       ],
       "conflicts": [],
@@ -2790,7 +2795,7 @@
           "name": "WeTV",
           "uncut": true,
           "url": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)",
-          "note": "WeTV lists full episodes 1–7 in the uncut edition, with episodes 2–7 marked VIP. Full episode 8 is listed separately as Express access; this does not confirm its regular VIP release. Episode 8 also has a separate teaser. Country playback and subtitle rendering have not been tested.",
+          "note": "WeTV lists full episodes 1–8 in the uncut edition, with episodes 2–8 marked VIP. Full episode 9 is listed separately as Express access; this does not confirm its regular VIP release. Episode 9 also has a separate teaser. The current WeTV header says nine episodes, conflicting with the previously recorded ten-episode schedule; the finale count remains under review. Country playback and subtitle rendering have not been tested.",
           "preferred": true
         }
       ],
@@ -2803,7 +2808,7 @@
         "checked": "2026-10-13",
         "permission": "Official promotional poster published by Studio Wabi Sabi; used for editorial identification on the Tracker. Rights remain with the respective rights holders; no separate reuse license is asserted."
       },
-      "availability_note": "WeTV lists full episodes 1–7 in the uncut edition, with episodes 2–7 marked VIP. Full episode 8 is listed separately as Express access; this does not confirm its regular VIP release. Episode 8 also has a separate teaser. Country playback and subtitle rendering have not been tested.",
+      "availability_note": "WeTV lists full episodes 1–8 in the uncut edition, with episodes 2–8 marked VIP. Full episode 9 is listed separately as Express access; this does not confirm its regular VIP release. Episode 9 also has a separate teaser. The current WeTV header says nine episodes, conflicting with the previously recorded ten-episode schedule; the finale count remains under review. Country playback and subtitle rendering have not been tested.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -2829,6 +2834,11 @@
           "checked": "2026-12-02",
           "note": "WeTV lists full episodes 1–7 in the uncut edition, with episodes 2–7 marked VIP. Full episode 8 is listed separately as Express access; this does not confirm its regular VIP release. Episode 8 also has a separate teaser. Country playback and subtitle rendering have not been tested.",
           "source": "https://wetv.vip/en/play/z506bchzh793iok"
+        },
+        {
+          "checked": "2026-12-09",
+          "note": "WeTV lists full episodes 1–8 in the uncut edition, with episodes 2–8 marked VIP. Full episode 9 is listed separately as Express access; this does not confirm its regular VIP release. Episode 9 also has a separate teaser. The current WeTV header says nine episodes, conflicting with the previously recorded ten-episode schedule; the finale count remains under review. Country playback and subtitle rendering have not been tested.",
+          "source": "https://wetv.vip/en/play/z506bchzh793iok/y41034fmf4b"
         }
       ]
     },
