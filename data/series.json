@@ -2919,6 +2919,11 @@
           "label": "Official iQIYI album updated1/8 and dedicated fullEP1 metadata order1/episodeType0 verified directly.",
           "url": "https://www.iq.com/play/buy-my-boss-episode-1-x1oxg6tyx4?lang=en_us",
           "checked": "2026-12-02"
+        },
+        {
+          "label": "Official iQIYI full EP2 page and album; direct metadata order2/episodeType0/VIP_MARK verified.",
+          "url": "https://www.iq.com/play/buy-my-boss-episode-2-cbl3f1ba3c?lang=en_us",
+          "checked": "2026-12-09"
         }
       ],
       "conflicts": [],
@@ -2941,7 +2946,7 @@
           "url": "https://www.iq.com/album/buy-my-boss-2026-1s6g9pza0it?lang=en_us",
           "preferred": true,
           "uncut": true,
-          "note": "iQIYI lists full episode 1 of 8. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Country playback, access tier and subtitle rendering have not been tested."
+          "note": "iQIYI lists full episodes 1–2 of 8, with episode 2 marked VIP. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Episode 2 exact release timestamp, country playback and subtitle rendering have not been tested."
         },
         {
           "name": "YouTube",
@@ -2972,9 +2977,14 @@
           "checked": "2026-12-02",
           "note": "iQIYI lists full episode 1 of 8. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Country playback, access tier and subtitle rendering have not been tested.",
           "source": "https://www.iq.com/play/buy-my-boss-episode-1-x1oxg6tyx4?lang=en_us"
+        },
+        {
+          "checked": "2026-12-09",
+          "note": "iQIYI lists full episodes 1–2 of 8, with episode 2 marked VIP. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Episode 2 exact release timestamp, country playback and subtitle rendering have not been tested.",
+          "source": "https://www.iq.com/play/buy-my-boss-episode-2-cbl3f1ba3c?lang=en_us"
         }
       ],
-      "availability_note": "iQIYI lists full episode 1 of 8. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Country playback, access tier and subtitle rendering have not been tested."
+      "availability_note": "iQIYI lists full episodes 1–2 of 8, with episode 2 marked VIP. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Episode 2 exact release timestamp, country playback and subtitle rendering have not been tested."
     },
     {
       "title_th": "รักนี้ตีตรา",
