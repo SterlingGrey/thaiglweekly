@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-12-09T13:17:51.183083+00:00",
-  "scope": "Wednesday morning focused official review after Buy My Boss 19:00 ICT slot and before Built in Love evening slot. Main/live catalog matched. Official iQIYI album and dedicated EP2 page confirm Buy My Boss full EP2 VIP. Built in Love direct playlist remains EP7VIP/EP8Express; header now says nine total versus prior ten. Publish confirmed EP2; retain dated rows while count conflict is researched.",
+  "checkedAt": "2026-12-09T19:23:49.679657+00:00",
+  "scope": "Wednesday afternoon focused official review after Bangkok evening slots. Main/live catalog matched. Direct WeTV Built in Love playlist now full EP8 VIP/full EP9 Express with separate EP9 teaser. Publish confirmed access update while retaining dated rows and recording unresolved nine-versus-ten episode count.",
   "open": [
-    "Buy My Boss EP2 full/VIP confirmed, exact episode release timestamp and country playback/subtitles untested. Future dated rows remain provisional.",
-    "Built in Love header changed from ten to nine total; retain last confirmed catalog schedule pending studio/finale corroboration rather than remove a dated row solely from header. EP8 remains Express and later Wednesday slot ahead.",
-    "Other airing titles/near premieres/archive outside focused pass; catalog-wide verified_at remains 2026-10-22."
+    "Built in Love direct header9 conflicts with prior10; secondary finale schedules still say ten but do not resolve studio confirmation. Retain prior dated schedule pending official finale corroboration, expose conflict in availability note. EP9 Express is not regular VIP.",
+    "Country playback/subtitles and exact release timestamps untested. Buy My Boss morning EP2 correction retained; other titles/near premieres/archive outside pass. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
