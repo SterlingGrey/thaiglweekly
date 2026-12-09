@@ -529,13 +529,13 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
       <article class="book">
         <div class="cover"><img src="assets/homepage/terms-of-surrender.webp" alt="Cover of Terms of Surrender by Sterling Grey" width="640" height="947" loading="lazy" /></div>
         <div class="body">
-          <p class="status">Pre-order · Releases Wed Dec 9</p>
+          <p class="status">Out now</p>
           <h3 class="serif"><a href="terms-of-surrender.html">Terms of Surrender</a></h3>
           <p>Book Two of The Ledger and the Rose. Anin and Lin return to court, and to each other.</p>
           <p class="price" id="paperback-release">Paperback available December 9</p>
           <div class="links">
-            <a href="https://www.amazon.com/dp/B0HSSKMZW4">Pre-order Kindle</a>
-            <a href="https://books.apple.com/us/book/terms-of-surrender/id6838766002">Pre-order on Apple Books</a>
+            <a href="https://www.amazon.com/dp/B0HSSKMZW4">Buy Now on Kindle</a>
+            <a href="https://books.apple.com/us/book/terms-of-surrender/id6838766002">Buy Now on Apple Books</a>
           </div>
           <div class="sample-links">
             <a href="https://thaiglweekly.com/one-in-a-hundred.html">Read the Christmas chapter</a>
