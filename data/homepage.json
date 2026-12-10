@@ -15,6 +15,10 @@
     "number": "014",
     "dateLabel": "Monday 7 December",
     "href": "newsletter/issue-014/",
+    "eventLink": {
+      "label": "Becky’s UNSPOKEN concert in Manila",
+      "href": "/unspoken/#manila"
+    },
     "stories": [
       {
         "label": "The newsletter",
