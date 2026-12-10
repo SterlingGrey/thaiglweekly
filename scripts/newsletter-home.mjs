@@ -204,6 +204,8 @@ export function newsletterHome(beacon = "", catalog) {
   .section-head a.more:hover{text-decoration:underline}
 
   .story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+  .week-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px}
+  .week-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:.2em}
   .story{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:26px;display:flex;flex-direction:column;gap:10px;
@@ -488,6 +490,10 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
         <a class="read" href="${escapeHtml(story.href ?? issue.href)}">${escapeHtml(story.linkLabel)} →</a>
       </article>`).join('')}
     </div>
+    <nav class="week-links" aria-label="This week’s schedule and events">
+      <a href="/tracker.html#this-week-section">What’s airing this week</a>
+      ${issue.eventLink ? `<a href="${escapeHtml(issue.eventLink.href)}">${escapeHtml(issue.eventLink.label)}</a>` : ""}
+    </nav>
   </div>
 </section>
 
