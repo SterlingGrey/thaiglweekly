@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-12-10T13:19:21.642543+00:00",
-  "scope": "Thursday morning partial review around Bangkok Thursday evening slot. Main/live catalog matched. Direct Love on Hire playlist and dedicated full EP9 page now mark EP9 VIP, resolving stale album web extraction still showing Express. Publish access-tier correction. Built in Love official listing displays All9EPs with EP8VIP/EP9Express; prior count conflict retained.",
+  "checkedAt": "2026-12-10T19:18:22.585588+00:00",
+  "scope": "Thursday afternoon focused official-source review after Bangkok Thursday evening slot. Main/live catalog matched. Official Love on Hire album and direct playlist reconfirm full EP1–9 with EP2–9 VIP; EP10 remains teaser only. Morning access-tier correction already live. No newly confirmed catalog change.",
   "open": [
-    "Love on Hire fullEP1–9 confirmed, EP2–9VIP. EP10 teaser not full episode. Exact timestamps, country playback/subtitles untested.",
-    "Built in Love WeTV uncut edition displays nine total; prior ten-episode dated broadcast schedule remains disputed. Do not silently equate platform edition count with broadcast schedule or claim regular VIP finale. Conflict remains visible in card.",
-    "Other titles/near premieres/archive outside partial pass; country playback/subtitles and exact release timestamps untested. Catalog-wide verified_at remains 2026-10-22."
+    "Love on Hire EP10 full episode not established; teaser and EP9 highlights are not full EP10. Existing dated rows retained; exact timestamps, country playback/subtitles untested.",
+    "Built in Love nine-versus-ten edition/broadcast count conflict remains open from prior review; not re-audited in this focused pass. Other airing titles/near premieres/archive outside scope. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
