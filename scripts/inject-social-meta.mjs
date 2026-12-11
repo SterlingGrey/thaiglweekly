@@ -34,8 +34,9 @@ function patch(path){
  html=html.replace(/<meta\b[^>]*(?:property|name)=["'](?:og:|twitter:)[^"']*["'][^>]*>\s*/gi,'');
  html=html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi,'');
  const showId=file.match(/^shows\/([^/]+)\/index\.html$/)?.[1];
- const essayId=file.match(/^essays\/(what-a-studio-owes-its-artists|how-to-love-thai-gl-without-overspending)\/index\.html$/)?.[1];
+ const essayId=file.match(/^essays\/(what-a-studio-owes-its-artists|how-to-love-thai-gl-without-overspending|becky-in-command-of-the-frame)\/index\.html$/)?.[1];
  const image=origin+'/assets/social/'+(file==='newsletter/issue-013/index.html'?'issue-013':essayId||showId||kind)+'-v1.png';
+ const imageAlt=essayId==='becky-in-command-of-the-frame' ? 'Becky Armstrong for Thai GL Weekly: In Command of the Frame.' : 'Thai GL Weekly: '+descriptions[kind];
  const article=kind==='essays'&&file!=='essays/index.html';
  const meta=`<!-- SOCIAL PREVIEW START -->
 <link rel="canonical" href="${escape(url)}">
@@ -49,12 +50,12 @@ function patch(path){
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${escape('Thai GL Weekly: '+descriptions[kind])}">
+<meta property="og:image:alt" content="${escape(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(title)}">
 <meta name="twitter:description" content="${escape(desc)}">
 <meta name="twitter:image" content="${image}">
-<meta name="twitter:image:alt" content="${escape('Thai GL Weekly: '+descriptions[kind])}">
+<meta name="twitter:image:alt" content="${escape(imageAlt)}">
 <!-- SOCIAL PREVIEW END -->`;
  html=html.replace(/<\/head>/i,meta+'\n</head>');
  writeFileSync(path,html);
