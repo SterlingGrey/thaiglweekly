@@ -9201,6 +9201,11 @@
           "label": "Direct official iQIYI album and dedicated full EP5 HTML verify order5/episodeType0/VIP_MARK; generic web extraction remains EP4.",
           "url": "https://www.iq.com/play/love-me-to-hurt-me-episode-5-vn8rjbevc0?lang=en_us",
           "checked": "2026-12-04"
+        },
+        {
+          "label": "Official iQIYI album lists full EP6; direct metadata order6/episodeType0/VIP_MARK verified.",
+          "url": "https://www.iq.com/play/love-me-to-hurt-me-episode-6-1uzgsclha4c?lang=en_us",
+          "checked": "2026-12-11"
         }
       ],
       "conflicts": [],
@@ -9221,11 +9226,11 @@
           "name": "iQIYI",
           "url": "https://www.iq.com/album/love-me-to-hurt-me-2026-1ja19076q3d?lang=en_us",
           "preferred": true,
-          "note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified."
+          "note": "iQIYI lists full episodes 1–6 of 8, with episode 6 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 6 exact release timestamp, country playback and subtitle rendering remain unverified."
         }
       ],
       "confidence": "confirmed",
-      "availability_note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "iQIYI lists full episodes 1–6 of 8, with episode 6 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 6 exact release timestamp, country playback and subtitle rendering remain unverified.",
       "image": {
         "url": "assets/series/love-me-to-hurt-me-official-poster.jpg",
         "kind": "poster",
@@ -9262,6 +9267,11 @@
           "checked": "2026-12-04",
           "note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 5 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/play/love-me-to-hurt-me-episode-5-vn8rjbevc0?lang=en_us"
+        },
+        {
+          "checked": "2026-12-11",
+          "note": "iQIYI lists full episodes 1–6 of 8, with episode 6 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 6 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "source": "https://www.iq.com/play/love-me-to-hurt-me-episode-6-1uzgsclha4c?lang=en_us"
         }
       ]
     },

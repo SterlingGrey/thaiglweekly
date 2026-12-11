@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-11T13:21:15.070821+00:00",
-  "scope": "Friday morning focused official-source review before Bangkok Friday evening slots. Main/live catalog matched. Love Me to Hurt Me official album and direct full-episode metadata reconfirm EP1–5/8, EP2–5 VIP. No full EP6 listed and no new catalog change; retain confirmed rows.",
+  "checkedAt": "2026-12-11T19:16:33.645740+00:00",
+  "scope": "Friday afternoon focused official review after Bangkok evening slots. Main/live catalog matched; pending morning Pages48791397325 confirmed successful before new work. Official iQIYI album now full Love Me to Hurt Me EP6/8; direct metadata order6/episodeType0/VIP_MARK. Publish confirmed EP6 independently of unrelated pending titles.",
   "open": [
-    "Love Me to Hurt Me Friday20:30ICT broadcast/22:00ICT streaming slots remain ahead; no EP6 inferred from cadence. Recheck afterward. Exact release timestamps, country playback/subtitles untested.",
-    "Built in Love nine-versus-ten edition/broadcast count conflict remains open from prior review; other airing titles/near premieres/archive outside focused pass. Catalog-wide verified_at remains 2026-10-22."
+    "Love Me to Hurt Me EP6 full/VIP confirmed; exact release timestamp, country playback/subtitles untested. Existing dated rows retained rather than infer timestamps from cadence.",
+    "Built in Love nine-versus-ten edition/broadcast count conflict remains open from prior review. Other titles/near premieres/archive outside focused pass; catalog-wide verified_at remains 2026-10-22."
   ]
 }
