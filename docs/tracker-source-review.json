@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-10T19:18:22.585588+00:00",
-  "scope": "Thursday afternoon focused official-source review after Bangkok Thursday evening slot. Main/live catalog matched. Official Love on Hire album and direct playlist reconfirm full EP1–9 with EP2–9 VIP; EP10 remains teaser only. Morning access-tier correction already live. No newly confirmed catalog change.",
+  "checkedAt": "2026-12-11T13:21:15.070821+00:00",
+  "scope": "Friday morning focused official-source review before Bangkok Friday evening slots. Main/live catalog matched. Love Me to Hurt Me official album and direct full-episode metadata reconfirm EP1–5/8, EP2–5 VIP. No full EP6 listed and no new catalog change; retain confirmed rows.",
   "open": [
-    "Love on Hire EP10 full episode not established; teaser and EP9 highlights are not full EP10. Existing dated rows retained; exact timestamps, country playback/subtitles untested.",
-    "Built in Love nine-versus-ten edition/broadcast count conflict remains open from prior review; not re-audited in this focused pass. Other airing titles/near premieres/archive outside scope. Catalog-wide verified_at remains 2026-10-22."
+    "Love Me to Hurt Me Friday20:30ICT broadcast/22:00ICT streaming slots remain ahead; no EP6 inferred from cadence. Recheck afterward. Exact release timestamps, country playback/subtitles untested.",
+    "Built in Love nine-versus-ten edition/broadcast count conflict remains open from prior review; other airing titles/near premieres/archive outside focused pass. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
