@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-12-12T13:17:51.225549+00:00",
-  "scope": "Saturday morning partial official-source review around first Bangkok Saturday evening slot. Main/live catalog matched. Under Her Rules direct album metadata remains fullEP1–5/8, EP2–5VIP. Netflix Oxytoxin has individual full entries throughEP5 despite ten-episode header; WeTV My Boss I Love You extraction remains fullEP2VIP. No new confirmed catalog change.",
+  "checkedAt": "2026-12-12T19:20:41.426222+00:00",
+  "scope": "Saturday afternoon partial review after Bangkok evening slots. Main/live catalog matched. Confirmed Under Her Rules fullEP6VIP via direct iQIYI metadata; Oxytoxin fullEP6 with47-minute duration/synopsis on Netflix; My Boss I Love You fullEP3VIP via direct WeTV playlist. Publish three confirmed additions; retain existing dated rows.",
   "open": [
-    "Under Her Rules fullEP6 not established in direct metadata at observation; recheck later Saturday. OxytoxinEP6 and MyBossEP3 later Saturday slots ahead; no cadence-based publication inferred.",
-    "My Boss WeTV web extraction is five days old; retain prior confirmed fullEP2 and recheck direct playlist after slot. Netflix header total does not prove new full episodes. Country playback/subtitles and exact timestamps untested.",
+    "Exact episode release timestamps, country playback/subtitles untested. Netflix header10 is not proof of fullEP7–10; current individual entries throughEP6 only.",
     "Built in Love count conflict retained from prior review; other titles/near premieres/archive outside this pass. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
