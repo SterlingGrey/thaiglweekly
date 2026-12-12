@@ -35,6 +35,7 @@ const publicDirectories = [
   'essays', 'fact-vs-fiction', 'newsletter', 'originals', 'shop', 'shows', 'unspoken',
 ];
 const stylesheet = 'css/site-navigation.css';
+const mobileAssets = '<link rel="stylesheet" href="/css/compact-menu.css">\n<script defer src="/js/compact-menu.js"></script>';
 const styleTag = `<link rel="stylesheet" href="/${stylesheet}">`;
 const sharedNav = /<nav\b[^>]* data-site-navigation(?:\s|>)[\s\S]*?<\/nav>/;
 const originalNav = /<nav\b[^>]* (?:aria-label="Explore Thai GL Weekly"|aria-label="Thai GL Weekly"|aria-label="Preview navigation"|class="header-nav"|class="primary")[^>]*>[\s\S]*?<\/nav>/;
@@ -92,9 +93,20 @@ for (const path of [...rootPages, ...publicDirectories.flatMap(directory => [...
   if (kind === 'standalone' && !result.includes(styleTag)) {
     result = result.replace('</head>', styleTag + '\n</head>');
   }
+  // Older welcome clips omit the head tags, but include the shared stylesheet.
+  if (!result.includes(mobileAssets)) {
+    result = result.includes('</head>')
+      ? result.replace('</head>', mobileAssets + '\n</head>')
+      : result.replace(styleTag, styleTag + '\n' + mobileAssets);
+  }
+  if (!result.includes(mobileAssets)) throw new Error('Missing menu assets in ' + path);
   if (result !== html) writeFileSync(filename, result);
   count += 1;
 }
 
-if (out !== root) copyFileSync(join(root, stylesheet), join(out, stylesheet));
+if (out !== root) {
+  for (const asset of [stylesheet, 'css/compact-menu.css', 'js/compact-menu.js']) {
+    copyFileSync(join(root, asset), join(out, asset));
+  }
+}
 console.log(`Synchronized site navigation on ${count} pages`);

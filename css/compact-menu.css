@@ -1,0 +1,190 @@
+.weekly-globe { display:none; }
+/* The navigation is enhanced only on smaller screens. Keep desktop, print and
+   the no-script layout intact. No fixed bar over the article when reading. */
+@media screen and (max-width: 960px) {
+  body[data-editorial] .editorial-masthead:has([data-compact]) {
+    border-top: 0;
+    border-bottom: 0;
+  }
+  body[data-editorial] .editorial-masthead-inner:has([data-compact]),
+  header.mast > .wrap:has([data-compact]) {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .editorial-masthead-inner:has([data-compact]) > a.editorial-wordmark,
+  header.mast > .wrap:has([data-compact]) > a.wordmark,
+  header.masthead:has([data-compact]) > .wrap {
+    display: none;
+  }
+  body nav[data-site-navigation][data-compact] {
+    --paper-nav: #fffdf7;
+    --wine-nav: #5e1f24;
+    --line-nav: #dfd2bd;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    background: var(--paper-nav);
+    border: 0;
+    border-top: 3px solid #43151a;
+    border-bottom: 1px solid var(--line-nav);
+    text-align: left;
+    color: #2b1b1b;
+    font: 600 15px/1.25 system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  nav[data-compact] .tgw-bar,
+  nav[data-compact] #weekly-sections {
+    width: min(100% - 32px, 720px);
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  nav[data-compact] .weekly-globe { display: block; }
+  body:has(nav.primary[data-compact]) > .utility { display: none; }
+  nav[data-compact] .tgw-bar {
+    position: relative;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+  }
+  body nav[data-compact] .tgw-bar a.tgw-title {
+    display: inline-flex;
+    align-items: center;
+    font: bold clamp(21px, 6vw, 29px)/1.1 Georgia, serif;
+    color: #2b1b1b;
+    letter-spacing: -.045em;
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    text-decoration: none;
+    background: none;
+    margin: 0;
+  }
+  nav[data-compact] a.tgw-title span { color: var(--wine-nav); }
+  nav[data-compact] .tgw-bar > button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 86px;
+    padding: 0 8px;
+    margin: 0 -6px 0 0;
+    border-radius: 6px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    color: var(--wine-nav);
+    font: 650 15px/1.2 system-ui, sans-serif;
+    text-transform: none;
+    letter-spacing: normal;
+    box-shadow: none;
+  }
+  nav[data-compact] .tgw-bar > button[aria-expanded=false] :is(path:last-child,span:last-child),
+  nav[data-compact] .tgw-bar > button[aria-expanded=true] :is(path:first-child,span:first-of-type),
+  #weekly-sections[hidden] { display: none; }
+  nav[data-compact] .tgw-bar > :is(details.editorial-language,aside.translate) {
+    position: static;
+    margin: 0 0 0 auto;
+    padding: 0;
+    background: none;
+    color: var(--wine-nav);
+  }
+  body nav[data-compact] .tgw-bar :is(details.editorial-language > summary,#language-menu) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: 0;
+    border: none;
+    cursor: pointer;
+    color: var(--wine-nav);
+    background: transparent;
+  }
+  nav[data-compact] .tgw-bar summary::-webkit-details-marker { display: none; }
+  nav[data-compact] .tgw-bar #language-menu span { display: none; }
+  body nav[data-compact] .tgw-bar :is(.translation-test, .translate-panel) {
+    position: absolute;
+    z-index: 80;
+    top: 100%;
+    right: 0;
+    box-sizing: border-box;
+    width: min(100%, 345px);
+    max-height: 75vh;
+    overflow-y: auto;
+    background: #43151a;
+    color: #fffdf7;
+    border: 1px solid var(--line-nav);
+    border-radius: 0 0 8px 8px;
+    padding: 16px;
+    text-align: left;
+    font: 400 15px/1.5 system-ui, sans-serif;
+  }
+  body nav[data-compact] .tgw-bar :is(.translation-test, .translate-panel) :is(a, p, h2) {
+    color: #fff5df;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  body nav[data-compact] .tgw-bar .translation-test a { padding: 5px 0; }
+  #weekly-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    column-gap: 16px;
+    padding: 4px 0 16px;
+    border-top: 1px solid var(--line-nav);
+  }
+  #weekly-sections > :is(.site-navigation-inner,.wrap) { display: contents; }
+  body nav #weekly-sections a {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 9px 3px;
+    min-height: 46px;
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--wine-nav);
+    font: 600 14px/1.25 system-ui, sans-serif;
+    text-decoration: none;
+    border: 0;
+    border-bottom: 1px solid var(--line-nav);
+  }
+  body nav #weekly-sections a:is([aria-current],:hover) {
+    text-decoration: underline;
+    text-decoration-color: #916927;
+    text-underline-offset: 4px;
+  }
+  body nav #weekly-sections a[href="/subscribe.html"] {
+    margin-top: 4px;
+    background: var(--wine-nav);
+    border: none;
+    color: var(--paper-nav);
+    min-height: 44px;
+    border-radius: 6px;
+    justify-content: center;
+    text-decoration-color: currentColor;
+  }
+  body nav[data-compact] :is(button,a):focus-visible {
+    outline: 3px solid #906325;
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+}
+@media screen and (min-width:640px) and (max-width:960px) {
+  #weekly-sections { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
