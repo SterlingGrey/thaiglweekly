@@ -45,5 +45,9 @@ for (const file of readdirSync(OUT)) {
 const catalog = JSON.parse(readFileSync(join(ROOT, "data/series.json"), "utf8"));
 const beacon = readFileSync(join(OUT, "tracker.html"), "utf8").match(/<script defer src="https:\/\/static\.cloudflareinsights\.com[\s\S]*?<\/script>/)?.[0] || "";
 writeFileSync(join(OUT, "index.html"), newsletterHome(beacon, catalog));
-if (OUT !== ROOT) copyFileSync(join(ROOT, "js/editorial-home.js"), join(OUT, "js/editorial-home.js"));
+if (OUT !== ROOT) {
+  for (const asset of ["js/editorial-home.js", "css/mobile-cover.css"]) {
+    copyFileSync(join(ROOT, asset), join(OUT, asset));
+  }
+}
 console.log("Newsletter homepage assembled; complete free Tracker at tracker.html");
