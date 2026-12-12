@@ -76,5 +76,6 @@
     closeLanguage(e);
     if (!panel.hidden && !panel.contains(e.target) && !button.contains(e.target)) show(false);
   });
-  window.addEventListener('pageshow', () => show(false));
+  // A reader may already have opened the menu while a slow video loads.
+  window.addEventListener('pageshow', e => { if (e.persisted) show(false); });
 })();

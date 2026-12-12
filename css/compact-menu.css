@@ -20,7 +20,7 @@
   header.masthead:has([data-compact]) > .wrap {
     display: none;
   }
-  body nav[data-site-navigation][data-compact] {
+  body nav[data-site-navigation][data-compact]:not([hidden]) {
     --paper-nav: #fffdf7;
     --wine-nav: #5e1f24;
     --line-nav: #dfd2bd;

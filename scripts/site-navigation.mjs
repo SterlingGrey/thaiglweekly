@@ -93,11 +93,13 @@ for (const path of [...rootPages, ...publicDirectories.flatMap(directory => [...
   if (kind === 'standalone' && !result.includes(styleTag)) {
     result = result.replace('</head>', styleTag + '\n</head>');
   }
-  // Older welcome clips omit the head tags, but include the shared stylesheet.
-  if (!result.includes(mobileAssets)) {
-    result = result.includes('</head>')
-      ? result.replace('</head>', mobileAssets + '\n</head>')
-      : result.replace(styleTag, styleTag + '\n' + mobileAssets);
+  // Keep the web menu separate from the editorial styles and the release-specific
+  // head/body boundary. Some older welcome pages omit head tags entirely.
+  const anchor = ['<!-- EDITORIAL TRANSLATION START -->', '</head>', styleTag]
+    .find(candidate => result.includes(candidate));
+  if (anchor) {
+    result = result.replace(mobileAssets + '\n', '');
+    result = result.replace(anchor, mobileAssets + '\n' + anchor);
   }
   if (!result.includes(mobileAssets)) throw new Error('Missing menu assets in ' + path);
   if (result !== html) writeFileSync(filename, result);
