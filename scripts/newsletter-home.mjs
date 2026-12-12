@@ -1,12 +1,51 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const homepage = JSON.parse(readFileSync(new URL("../data/homepage.json", import.meta.url), "utf8"));
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
 
+// Use the same dated web issue and feature as the links below. Never select a
+// different story from the wall clock while a Monday edition is being prepared.
+function localPage(href) {
+  if (!/^\/?(?:essays|newsletter|fact-vs-fiction)\/[a-z0-9-]+\/$/.test(href)) return "";
+  const path = new URL("../" + href.replace(/^\//, "") + "index.html", import.meta.url);
+  return existsSync(path) ? readFileSync(path, "utf8") : "";
+}
+
+export function coverDetails(story, issue) {
+  const edition = localPage(issue.href);
+  const date = edition.match(/<meta name="newsletter-archive-date" content="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  const day = date && Number.isFinite(Date.parse(date))
+    ? `<time datetime="${date}">${new Date(date).toLocaleDateString("en-GB", {
+        day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+      })}</time>`
+    : `<span>Issue ${escapeHtml(issue.number)}</span>`;
+
+  const main = localPage(story.href).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] || "";
+  const words = main.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]+>|&nbsp;/g, " ").match(/\S+/g)?.length || 0;
+  const minutes = Math.ceil(words / 225);
+  const split = story.title.indexOf(", ");
+  const tail = split > 0 ? story.title.slice(split + 2) : "";
+  const title = tail
+    ? `${escapeHtml(story.title.slice(0, split + 1))} <span class="subline">${escapeHtml(tail)}</span>`
+    : escapeHtml(story.title);
+  const styles = [];
+  if (Number.isFinite(story.mobileFocusY)) {
+    styles.push(`--focus:${Math.max(0, Math.min(100, story.mobileFocusY))}%`);
+  }
+  if (tail.length > 19) styles.push("--second:.74em");
+  return { day, title, minutes, style: styles.length ? ` style="${styles.join(";")}"` : "" };
+}
+
+function coverIcon(path) {
+  return `<svg class="phone-only" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+}
+
 export function newsletterHome(beacon = "", catalog) {
   const { featuredStory, issue, verifiedAirings } = homepage;
+  const cover = coverDetails(featuredStory, issue);
   const airings = verifiedAirings.flatMap(({ seriesId, number, airsAt, source, edition }) => {
     const series = catalog.series.find(entry => entry.id === seriesId);
     const episode = series?.episodes?.find(entry => entry.number === number);
@@ -384,6 +423,7 @@ export function newsletterHome(beacon = "", catalog) {
     html.has-mobile-subscribe body{padding-bottom:65px}
   }
 </style>
+<link rel="stylesheet" href="/css/mobile-cover.css">
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2598833');
 if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-week','#runaway','#books','#tracker','#hosts','#footer','#tonight'].includes(location.hash)) {
@@ -442,19 +482,42 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
 
 <main id="main-content" tabindex="-1">
 <!-- Weekly editorial lead and newsletter signup -->
-<section class="hero" id="subscribe" aria-labelledby="home-title">
+<section class="hero" id="subscribe" aria-labelledby="home-title"${cover.style}>
   <div class="wrap">
     <div>
-      <p class="kicker">${escapeHtml(featuredStory.label)}</p>
-      <h1 id="home-title">${escapeHtml(featuredStory.title)}</h1>
+      <p class="kicker">
+        <span class="wide-only">${escapeHtml(featuredStory.label)}</span>
+        <span class="phone-only">The Monday feature ${cover.day}</span>
+      </p>
+      <h1 id="home-title">${cover.title}</h1>
       <p class="lede">${escapeHtml(featuredStory.description)}</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="${escapeHtml(featuredStory.href)}">${escapeHtml(featuredStory.linkLabel)}</a>
-        <a class="hero-issue" href="${escapeHtml(issue.href)}">Read Issue ${issue.number}</a>
-        <a class="hero-issue" href="/tracker.html">Open the free Tracker</a>
-        <a class="hero-issue" href="/tracker.html#this-week-section">See what’s airing</a>
+        <a class="btn btn-gold" href="${escapeHtml(featuredStory.href)}">
+          <span class="wide-only">${escapeHtml(featuredStory.linkLabel)}</span>
+          <span class="phone-only">Read the feature</span>
+          ${coverIcon("M3 12h17m-6-6 6 6-6 6")}
+        </a>
+        ${cover.minutes ? `<span class="phone-only read-time">${coverIcon("M22 12a10 10 0 11-20 0 10 10 0 0120 0M12 6v6l4 2")}${cover.minutes} min read</span>` : ""}
+        <div class="issue-row">
+          <a class="hero-issue" href="${escapeHtml(issue.href)}">
+            <span class="wide-only">Read Issue ${escapeHtml(issue.number)}</span>
+            ${coverIcon("M3 4.5c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0-3-1.5-6-1.5-9 0zM12 4.5v15")}
+            <span class="phone-only">Issue ${escapeHtml(issue.number)}</span>
+          </a>
+          <a class="hero-issue" href="/tracker.html">
+            <span class="wide-only">Open the free Tracker</span>
+            ${coverIcon("M5 4h14a2 2 0 012 2v14l-9-5-9 5V6a2 2 0 012-2zM9 9l2 2 4-4")}
+            <span class="phone-only">Free Tracker</span>
+          </a>
+          <a class="hero-issue" href="/tracker.html#this-week-section">
+            <span class="wide-only">See what’s airing</span>
+            ${coverIcon("M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2M7 3v4M17 3v4M3 10h18M9 15h6")}
+            <span class="phone-only">What’s airing</span>
+          </a>
+        </div>
       </div>
       <div class="home-signup" id="newsletter">
+        <h2 class="phone-only">Get Thai GL Weekly free</h2>
         <div class="ml-embedded" data-form="mO4Dhh"></div>
         <p class="signup-note">Free every Monday. Unsubscribe any time. <a href="privacy.html">Privacy</a></p>
         <details class="home-confirm" id="home-confirmation"><summary>How email confirmation works</summary>
