@@ -255,6 +255,18 @@ export function newsletterHome(beacon = "", catalog) {
   .story p{margin:0;color:var(--ink-soft);font-size:16px}
   .story a.read{margin-top:auto;padding-top:8px;font-weight:700;font-size:15.5px;text-decoration:none}
   .story a.read:hover{text-decoration:underline}
+  .story .film-link{display:block;text-decoration:none;color:inherit}
+  .film-still{display:block;position:relative;margin:-26px -26px 16px}
+  .film-still img{width:100%;display:block;border-radius:var(--radius) var(--radius) 0 0;aspect-ratio:16/9;height:auto}
+  .film-still::after{content:"";position:absolute;inset:auto auto 10px 12px;width:36px;height:36px;border-radius:50%;background:#43151aed;border:1px solid #f8e2ad}
+  .film-still::before{content:"";position:absolute;bottom:22px;left:27px;border:7px solid transparent;border-left:11px solid #fff4df;z-index:1}
+  .story .film-link:hover .film-label{text-decoration:underline}
+  .issue-player{width:min(900px,96vw);box-sizing:border-box;border:1px solid #ac845c;border-radius:14px;color:#fff4df;background:#351016;padding:0}
+  .issue-player::backdrop{background:rgb(18 7 10 / .8)}
+  .issue-player .player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+  .issue-player button{font:inherit;border:1px solid #b68963;border-radius:26px;min-height:44px;padding:0 16px;color:#fff4df;cursor:pointer;background:transparent}
+  .issue-player video{display:block;width:100%;aspect-ratio:16/9;max-height:68dvh;background:#100a0b}
+  .issue-player a{display:inline-flex;align-items:center;color:#f9d688;min-height:48px;margin:0 16px}
   .story.lead{grid-column:span 2;background:var(--maroon);color:var(--maroon-ink);border-color:var(--maroon)}
   .story.lead .meta{color:var(--gold-bright)}
   .story.lead h3{font-size:clamp(30px,3vw,40px)}
@@ -548,10 +560,21 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     </div>
     <div class="story-grid">
       ${issue.stories.map((story, index) => `<article class="story${index === 0 ? ' lead' : ''}">
-        <p class="meta">${escapeHtml(story.label)}</p>
+        ${story.film ? `<a class="film-link" data-welcome href="${escapeHtml(story.href)}" aria-label="${escapeHtml(story.linkLabel)}">
+          <span class="film-still"><img loading="lazy" src="${escapeHtml(story.film.poster)}" width="1200" height="675" alt=""></span>
+          <span class="meta film-label">${escapeHtml(story.label)}</span>
+        </a>` : `<p class="meta">${escapeHtml(story.label)}</p>`}
         <h3 class="serif">${escapeHtml(story.title)}</h3>
         <p>${escapeHtml(story.description)}</p>
-        <a class="read" href="${escapeHtml(story.href ?? issue.href)}">${escapeHtml(story.linkLabel)} →</a>
+        <a class="read"${story.film ? " data-welcome" : ""} href="${escapeHtml(story.href ?? issue.href)}">${escapeHtml(story.linkLabel)} →</a>${story.film ? `
+        <dialog class="issue-player" aria-label="${escapeHtml(story.title)}">
+          <form class="player-top" method="dialog"><strong>${escapeHtml(story.title)}</strong><button autofocus>Close</button></form>
+          <video controls playsinline preload="none" poster="${escapeHtml(story.film.poster)}" aria-label="${escapeHtml(story.title)}">
+            <source src="${escapeHtml(story.film.src)}" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="${escapeHtml(story.film.captions)}">
+          </video>
+          <a href="${escapeHtml(story.href)}">Full player and transcript →</a>
+        </dialog>` : ""}
       </article>`).join('')}
     </div>
     <nav class="week-links" aria-label="This week’s schedule and events">

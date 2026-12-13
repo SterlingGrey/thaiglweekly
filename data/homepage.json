@@ -1,20 +1,21 @@
 {
   "featuredStory": {
+    "mobileFocusY": 4,
     "label": "Thai GL Weekly · Featured",
-    "title": "Freen Sarocha, on Her Own Terms",
-    "description": "From Gap: The Series and The Loyal Pin to Valentino and her own company, Freen Sarocha is taking charge of what comes next.",
-    "href": "/essays/freen-on-her-own-terms/",
-    "linkLabel": "Read the Freen feature",
-    "src": "assets/homepage/freen-vogue.jpg",
-    "width": 2160,
-    "height": 2700,
-    "alt": "Portrait of Freen Sarocha resting her chin on her hands beneath the Vogue masthead",
-    "caption": "Freen Sarocha in a Vogue portrait."
+    "title": "Becky Armstrong, in Command of the Frame",
+    "description": "From Thai GL and Nanno to her debut EP and first world tour, Becky Armstrong has widened the frame around her work.",
+    "href": "/essays/becky-in-command-of-the-frame/",
+    "linkLabel": "Read the Becky feature",
+    "src": "assets/becky-feature/becky-vogue-thailand.jpg",
+    "width": 1280,
+    "height": 1600,
+    "alt": "Becky Armstrong in a red dress beside a ship’s wheel",
+    "caption": "Becky Armstrong, photographed by @keny___v for Vogue Thailand."
   },
   "issue": {
-    "number": "014",
-    "dateLabel": "Monday 7 December",
-    "href": "newsletter/issue-014/",
+    "number": "015",
+    "dateLabel": "Monday 14 December",
+    "href": "newsletter/issue-015/",
     "eventLink": {
       "label": "Becky’s UNSPOKEN concert in Manila",
       "href": "/unspoken/#manila"
@@ -22,23 +23,28 @@
     "stories": [
       {
         "label": "The newsletter",
-        "title": "Thai GL to watch. Stories to come back to.",
-        "description": "Steph opens the issue with a look at what’s coming up, including the December 9 release of Terms of Surrender and the launch giveaway.",
-        "linkLabel": "Read Issue 014"
+        "title": "Becky Armstrong, in command of the frame",
+        "description": "The full Becky feature, Steph’s opening note and the week’s viewing diary.",
+        "linkLabel": "Read Issue 015"
       },
       {
         "label": "The viewing guide",
-        "title": "Choose your kind of tension",
-        "description": "Six shows to explore, from Buy My Boss to Love Bound, plus the week ahead.",
-        "href": "newsletter/issue-014/#viewing-guide",
+        "title": "This week’s viewing diary",
+        "description": "Official viewing links for Buy My Boss, Built in Love and Under Her Rules.",
+        "href": "newsletter/issue-015/#viewing-guide",
         "linkLabel": "See the weekly guide"
       },
       {
-        "label": "This week on video",
-        "title": "A welcome from Steph",
-        "description": "A 40-second look at release week, the giveaway, and where to meet Anin and Lin.",
-        "href": "newsletter/issue-014/welcome/",
-        "linkLabel": "Watch Steph’s welcome"
+        "label": "Video · 1:02",
+        "title": "A welcome from Steph and Dao",
+        "description": "Join us in the kitchen for Becky’s cover story and a first look at the free site updates.",
+        "href": "newsletter/issue-015/welcome/",
+        "linkLabel": "Watch the welcome",
+        "film": {
+          "poster": "/assets/newsletter/issue-015/kitchen.jpg",
+          "src": "/assets/newsletter/issue-015/welcome.mp4",
+          "captions": "/assets/newsletter/issue-015/welcome.en.vtt"
+        }
       }
     ]
   },
