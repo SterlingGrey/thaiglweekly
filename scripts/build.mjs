@@ -32,6 +32,7 @@ for (const script of [
   "newsletter-archive.mjs",
   "editorial-shell.mjs",
   "site-navigation.mjs",
+  "site-analytics.mjs",
 ]) {
   const result = spawnSync(process.execPath, ["--experimental-strip-types", join(root, "scripts", script)], {
     cwd: root,

@@ -100,19 +100,11 @@ Trailers and pilots open in an on-site YouTube iframe (~800×600), unmodified. I
 
 ## Analytics
 
-Cookieless. No Google Analytics. The Cloudflare Web Analytics beacon is in the shared page shell (`scripts/build-site.mjs` → `cfBeacon()`). It does not fire until a token is in `data/cloudflare-beacon.txt`.
+The last build step, `scripts/site-analytics.mjs`, installs one local loader on each public reading page. Its host check keeps file copies and localhost previews out of traffic reports. Subscriber chapters, previews and implementation directories stay outside the measurement scope. Public welcome films remain eligible even if omitted from search results.
 
-To activate it on Cloudflare:
+Use only the existing public site token in `data/cloudflare-beacon.txt`. Never put a reporting credential here. A blank token disables the loader. For a branch-based Pages build run `SITE_OUT=. node scripts/site-analytics.mjs` and commit the resulting public HTML. Add new top-level routes to its allowlist. Use `--check` to check without writing.
 
-1. Sign in at dash.cloudflare.com.
-2. Open **Analytics & logs**, then **Web Analytics**. (This works even if thaiglweekly.com DNS is still on GitHub Pages. You are adding a JavaScript beacon, not changing DNS.)
-3. **Add a site.** Hostname: `thaiglweekly.com`.
-4. Cloudflare shows a JavaScript snippet. Inside it is `data-cf-beacon='{"token": "……"}'`. Copy only the token, the string between the quotes.
-5. Put that token as the only non-comment line in `data/cloudflare-beacon.txt`.
-6. Rebuild. The token then appears in every page, just before `</body>`.
-7. After a day of live traffic, open Web Analytics, copy unique visitors, page views, which paths were hit, and the top referrer into a new row of `data/analytics.txt`. That file is what `/audience` prints.
-
-Until the token is in the file, the pages carry an HTML comment instead of the script, so a preview cannot pretend it is counting.
+Read the aggregate report in Cloudflare Web Analytics. Visits can include repeat visitors. Page load time measures performance. Keep private traffic exports out of the public repository.
 
 ## House rules for prose
 
