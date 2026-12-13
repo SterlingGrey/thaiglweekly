@@ -25,10 +25,6 @@ const fullAccessReview = false;
 const outDir = join(ROOT, OUT);
 
 const catalog = JSON.parse(readFileSync(join(ROOT, "data/series.json"), "utf8"));
-const analytics = existsSync(join(ROOT, "data/analytics.txt"))
-  ? readFileSync(join(ROOT, "data/analytics.txt"), "utf8")
-  : "";
-
 const CF_TOKEN = readBeaconToken(join(ROOT, 'data/cloudflare-beacon.txt'));
 
 /** Placeholder field colour per studio. Hand-editable; see the _note in the file. */
@@ -1049,9 +1045,9 @@ function buildPrivacy() {
     <h3 id="feature-echoes-privacy">Echoes on Features articles</h3>
     <p>Comments and replies on Features are held for moderation. If approved, they appear with the name you enter, the submission time and your note. Please keep personal information out of your public name and note. An email address is optional and is never displayed. We may use it privately if we need to follow up about your submission.</p>
     <p>Cloudflare hosts this comment service and stores submissions in a database controlled by Thai GL Weekly. Cloudflare processes request information to operate the service. To limit repeated submissions, we store a short-lived, keyed identifier derived from the connection’s IP address. The comment database does not keep the raw address. We remove optional contact emails after 90 days and rejected submissions after 30 days. To ask about or remove your submission, email <a href="mailto:hello@thaiglweekly.com">hello@thaiglweekly.com</a>. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
-    <h2>Analytics, without asking you for anything</h2>
-    <p>We do not use Google Analytics. We do not set tracking cookies. Our site measurement does not require tracking cookies. Optional page translation is described separately below.</p>
-    <p>The site loads Cloudflare Web Analytics, which is cookieless and stores no personal data. Weekly totals are published on the audience page. Nothing that identifies a person is kept.</p>
+    <h2>Website analytics</h2>
+    <p>We use Cloudflare Web Analytics to estimate visits and page views and measure page performance. We do not use Google Analytics. We do not set tracking cookies.</p>
+    <p>Our reports show aggregate counts by page, referring site and device type. They do not tell us which articles an individual finished. See <a href="/audience.html">how we measure readership</a>. Optional translation has its own language setting, described below.</p>
     <h2 id="translation">Optional page translation</h2>
     <p>The homepage, editorial pages, viewing guides and Tracker offer an optional automatic reading translation. The external translator loads only when you choose to enable it. Choosing it connects your browser to GTranslate and Google Translate: public page text is processed for translation, and those services receive normal connection information such as your IP address. Their own privacy policies apply.</p>
     <p>The translator uses a <code>googtrans</code> cookie to remember the selected language. This is separate from our cookieless site measurement. Signup forms and newsletter emails remain in English. Automatic translations can contain mistakes; original English is the reference. A translated page does not change a show's viewing rights in your country.</p>
@@ -1154,15 +1150,19 @@ function buildRefund() {
 function buildAudience() {
   const body = `${header("audience", "Audience")}
   <article class="prose">
-    <h1>Audience</h1>
-    <p>Unique visitors, page views, which of the two views gets used, top referrers, and the week-on-week trend. Nothing that identifies a person. No cookies. No consent banner. No Google Analytics.</p>
-    <p>Counting starts once thaiglweekly.com is registered with Cloudflare Web Analytics.</p>
-    <pre class="log">${esc(analytics)}</pre>
+    <h1>How we measure readership</h1>
+    <p>We use Cloudflare Web Analytics to see which stories, show guides and Tracker pages people open. This helps us decide where to spend our reporting time.</p>
+    <h2>What the numbers mean</h2>
+    <p>A page view counts a page load. A visit starts when someone arrives directly or follows a link from another site. One person can visit more than once, and one visit can include several page views.</p>
+    <p>Counts are estimates. A repeat visit can raise them, and a browser that blocks analytics can leave a page view out. A quiet page in a report may also reflect a gap in coverage.</p>
+    <h2>What stays private</h2>
+    <p>Our site analytics use no tracking cookies. We see aggregate traffic, referring sites and device types. We can see how quickly a page loads, but we can’t tell how long you read it or whether you finished it.</p>
+    <p>Read our <a href="/privacy.html">privacy notice</a> for details about newsletter links, comments and optional translation.</p>
   </article>
   ${footer()}`;
   return shell({
     title: "Audience — Thai GL Weekly",
-    desc: "Cookieless audience log.",
+    desc: "How Thai GL Weekly measures visits and page views without tracking cookies.",
     current: "audience",
     showVideoModal: false,
     body,
