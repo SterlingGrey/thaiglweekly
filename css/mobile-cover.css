@@ -68,3 +68,8 @@
 @media screen and (min-width:961px),print {
   .hero .issue-row {display:contents}
 }
+
+.home-confirm .confirmation-retry {
+  display:block; min-height:44px; padding:0; background:none; color:inherit; font:inherit;
+  text-decoration:underline; text-underline-offset:3px; cursor:pointer; border:0;
+}

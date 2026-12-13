@@ -188,3 +188,26 @@
 @media screen and (min-width:640px) and (max-width:960px) {
   #weekly-sections { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+
+/* Companion links stay inside the reading column and wrap at larger text sizes. */
+aside.feature-body .weekly-explore {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1.4rem;
+  background:#41161b; color:#fff5df; margin:0 0 2.4rem; padding:clamp(1.15rem,4vw,2rem);
+  border-radius:14px; border-top:4px solid #c79d45; text-align:left;
+}
+aside.feature-body .weekly-explore h2 {
+  grid-column:1/-1; padding:0 0 1.2rem; margin:0; color:inherit;
+  font:600 clamp(1.65rem,5vw,2.4rem)/1.1 var(--headings,Georgia,serif);
+}
+aside.feature-body .weekly-explore a {
+  color:inherit; padding:1rem 1.25rem 1rem 0; position:relative; border-top:1px solid #86554d;
+  text-decoration:none; line-height:1.4; overflow-wrap:anywhere;
+}
+.weekly-explore a::after {content:"→"; position:absolute; top:1rem; right:0; color:#f4d287}
+.weekly-explore a:focus-visible {outline:3px solid #f7d995; outline-offset:3px}
+.weekly-explore a:is(:hover,:focus-visible) strong {text-decoration:underline; text-underline-offset:4px}
+.weekly-explore a small {display:block; font:700 .72rem/1.4 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; color:#f4d287}
+.weekly-explore a strong {display:block; font:600 1.5rem/1.2 var(--headings,Georgia,serif); margin:.3rem 0}
+.weekly-explore a span {display:block; font:400 .91rem/1.45 system-ui,sans-serif; color:#efdeca}
+@media (max-width:560px){aside.feature-body .weekly-explore{grid-template-columns:minmax(0,1fr)}}
+@media print {aside.feature-body .weekly-explore{display:none}}

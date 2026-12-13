@@ -13,6 +13,8 @@ export type Heat = "bold" | "mainstream" | "unset";
 export type Platform = {
   name: string;
   uncut?: boolean;
+  preferred?: boolean;
+  link_label?: string;
   url?: string;
   note?: string;
 };

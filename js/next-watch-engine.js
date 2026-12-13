@@ -27,7 +27,7 @@ function distribution(s,country,now=Date.now()){
  const available=rows.filter(a=>a.status==='available'&&safeUrl(a.source)&&Number.isFinite(Date.parse(a.checked))&&now-Date.parse(a.checked)<=30*86400000&&Date.parse(a.checked)<=now);
  return {recorded:available.length>0,evidence:rows,text:available.length?'Recent distribution record for your country. Playback, subtitles and price may vary.':'Country playback, subtitles and price have not been verified.'};
 }
-function routes(s){const out=[];if(s.matchProfile?.route&&safeUrl(s.matchProfile.route.url))out.push(s.matchProfile.route);for(const p of s.platforms||[])if(safeUrl(p.url))out.push({url:p.url,label:p.name+' catalogue link',checked:null,kind:'catalogue',playbackVerified:false});return out.filter((r,i,a)=>a.findIndex(t=>t.url===r.url)===i);}
+function routes(s){const out=[];if(s.matchProfile?.route&&safeUrl(s.matchProfile.route.url))out.push(s.matchProfile.route);for(const p of s.platforms||[])if(safeUrl(p.url))out.push({url:p.url,label:p.link_label ? p.name+' · '+p.link_label : p.name+' catalogue link',checked:(s.sources||[]).find(ref=>ref.url===p.url)?.checked||null,kind:'catalogue',playbackVerified:false});return out.filter((r,i,a)=>a.findIndex(t=>t.url===r.url)===i);}
 function rank(seed,series,options={}){
  const now=options.now??Date.now(),w={...defaults,...options.weights};for(const k of Object.keys(w))w[k]=Number.isFinite(Number(w[k]))?Math.max(0,Math.min(100,Number(w[k]))):0;
  const a=profile(seed),total=Object.values(w).reduce((x,y)=>x+y,0);if(!total)return [];

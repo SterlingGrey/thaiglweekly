@@ -25,12 +25,32 @@
   });
 
   const embed = document.querySelector('.home-signup .ml-embedded');
+  const help = document.getElementById('home-confirmation');
+  if (help && embed) {
+    const note = document.createElement('p');
+    note.className = 'signup-note';
+    note.id = 'confirm-next-step';
+    note.textContent = 'After signup, click the link in your confirmation email to start your subscription.';
+    embed.after(note);
+    help.querySelector('summary').textContent = 'No confirmation email?';
+    help.querySelector('p').textContent = 'Look for Thai GL Weekly in Spam, Junk or Promotions. Still missing? Enter the same address above and submit the form again for a fresh link.';
+  }
+
   function labelSignup() {
     const button = embed.querySelector('button[type="submit"].primary');
     const email = embed.querySelector('input[type="email"]');
     if (!button || !email) return false;
     if (button.textContent.trim() !== 'Join free') button.textContent = 'Join free';
     email.setAttribute('aria-label', 'Email address');
+    if (help) {
+      const again = document.createElement('button');
+      again.type = 'button';
+      again.textContent = 'Back to the email field';
+      again.className = 'confirmation-retry';
+      again.addEventListener('click', () => email.focus());
+      help.querySelector('p').after(again);
+      button.setAttribute('aria-describedby', 'confirm-next-step');
+    }
     return true;
   }
   if (!labelSignup()) {
