@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-13T13:20:25.969283+00:00",
-  "scope": "Sunday morning focused official-source review before Bangkok Sunday late-evening slot. Main/live catalog matched. Love Bound official album and direct full-episode metadata remain fullEP1–5/8, EP2–5VIP. Saturday three-title additions retained. No newly confirmed catalog change.",
+  "checkedAt": "2026-12-13T19:18:19.066591+00:00",
+  "scope": "Sunday afternoon focused official-source review after Bangkok late-evening slot. Main/live catalog matched. Direct iQIYI album metadata confirms full Love Bound EP6/8, order6/episodeType0/VIP_MARK and dedicated URL; generic web extraction still EP5. Publish confirmed EP6 independently of pending titles; retain existing dated rows.",
   "open": [
-    "Love Bound fullEP6 not listed at observation; Sunday22:30ICT broadcast slot remains ahead. No cadence-based episode publication or timestamp inferred; recheck afterward.",
-    "Other titles/near premieres/archive outside focused pass; prior Built in Love edition-count conflict remains open. Exact release timestamps, country playback/subtitles untested. Catalog-wide verified_at remains 2026-10-22."
+    "Love Bound EP6 full/VIP confirmed; exact episode3–6 timestamps, country playback/subtitles untested. Generic extraction staleEP5 does not establish removal.",
+    "Other airing titles/near premieres/archive outside pass; prior Built in Love edition-count conflict retained. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
