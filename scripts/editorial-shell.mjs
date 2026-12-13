@@ -7,6 +7,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const out = join(root, process.env.SITE_OUT || 'site');
 const paths = new Map([
   ['subscribe.html', 'subscribe'],
+  ['welcome.html', 'subscribe'],
   ['originals.html', 'originals'],
   ['next-watch.html', 'next-watch'],
   ['audience.html', 'info'],
