@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readBeaconToken } from './beacon-token.mjs';
 import { trackerExtrasData } from './tracker-extras-data.mjs';
+import { latestIssueHref } from './newsletter-home.mjs';
 /**
  * Emit static HTML from data/series.json.
  * All date-dependent state is computed here via src/lib/schedule.ts.
@@ -666,7 +667,7 @@ function legend() {
 function subStrip() {
   // The dated ranking prompt ends with the signup experiment, Friday 5 PM ET.
   if (now < Date.parse("2026-10-16T21:00:00Z")) return `<aside class="tgw-sub" aria-label="Free Monday newsletter">
-  <div class="tgw-sub-copy"><b>Khom Khlang at #4. Too low?</b> Our October 12–18 chart is Sterling’s editorial pick. Get his next Top Six, sourced news and the week’s viewing guide in the free Monday email.</div>
+  <div class="tgw-sub-copy"><b>What’s on this week?</b> Get the viewing guide, our cover story and essays in one free Monday email.</div>
   <a class="tgw-cta" href="subscribe.html">Get the free Monday email</a>
 </aside>`;
   return `<div class="tgw-sub">
@@ -946,7 +947,7 @@ function buildTracker() {
   });
 }
 
-const confirmationAssets = `<link rel="stylesheet" href="/css/newsletter-confirmation.css?v=20261213b">
+const confirmationAssets = `<link rel="stylesheet" href="/css/newsletter-confirmation.css?v=20261213c">
 <script type="module" src="/js/newsletter-confirmation.js?v=20261213b"></script>`;
 
 function buildSubscribe() {
@@ -963,7 +964,7 @@ ml('account', '2598833');
   </header>
   <main class="prose" style="padding-top:24px">
     <h1>The Monday brief</h1>
-    <p>Find your next Thai GL story. Get viewing guides, thoughtful essays, original fiction and the week ahead in one free Monday email. The full Tracker is free to explore without signing in.</p>
+    <p>Every Monday, get our Thai GL cover story, essays and a guide to what’s airing. It’s free, and the Tracker is open to everyone.</p>
     <div class="signup">
       <h2>Subscribe free</h2>
       <p class="sub">No cost, no app, no spam. Unsubscribe in one click.</p>
@@ -976,17 +977,17 @@ ml('account', '2598833');
       </details>
       <p class="fineprint">One free newsletter a week. We never sell your email address or add you to unrelated mailing lists. Unsubscribe whenever you like.</p>
     </div>
-    <div class="gets">
-      <h3>What lands in your inbox</h3>
-      <p><a href="newsletter/issue-013/">Read Monday’s complete issue before you join →</a></p>
+    <section class="gets" aria-labelledby="inbox-heading">
+      <h2 id="inbox-heading">What lands in your inbox</h2>
+      <p><a href="${esc(latestIssueHref)}">Read the latest web edition <span aria-hidden="true">→</span></a></p>
       <ul>
-        <li><b>Dao’s Top Six</b> <span>Sterling’s personal picks, with reasons you can agree or disagree with.</span></li>
-        <li><b>Essays</b> <span>Thoughtful writing about the performances and stories that stay with us.</span></li>
-        <li><b>Watch with Dao</b> <span>A featured film, alongside the week’s writing.</span></li>
-        <li><b>The week ahead</b> <span>Episode dates, premieres and official viewing routes, with uncertainty labelled. Country access varies.</span></li>
-        <li><b>Corrections</b> <span>Important changes explained openly. The full Tracker is free to explore without signing in.</span></li>
+        <li><b>The cover story</b> <span>Get to know the actresses behind your favorite roles, on set and on tour.</span></li>
+        <li><b>A video welcome</b> <span>Steph introduces the issue, often with Dao at the kitchen table.</span></li>
+        <li><b>Essays for subscribers</b> <span>Some of our essays on life on set and in the fandom appear only in your inbox.</span></li>
+        <li><b>Your viewing guide</b> <span>Find episode dates and official links to watch. Availability varies by country.</span></li>
+        <li><b>More from Anin and Lin</b> <span>Follow our two Bangkok lawyers through free chapters, short films and book news.</span></li>
       </ul>
-    </div>
+    </section>
     <div class="law">
       <h3>The rules this newsletter runs on</h3>
       <p><b>Everything carries a confidence label.</b> Aired, confirmed, announced, fan-sourced, unverified. If we cannot confirm it, we say so instead of guessing.</p>
@@ -1018,7 +1019,7 @@ if (signupEmbed) {
 </script>`;
   return shell({
     title: "Subscribe — Thai GL Weekly",
-    desc: "The verified Thai Girls Love briefing, every Monday. Every fact sourced, every rumor labeled.",
+    desc: "Get Thai GL Weekly free every Monday. Read the cover story, find essays written for subscribers and plan your week with official viewing links.",
     current: "subscribe",
     showStamp: false,
     showVideoModal: false,

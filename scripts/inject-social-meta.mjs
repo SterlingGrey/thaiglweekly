@@ -9,8 +9,8 @@ const origin='https://thaiglweekly.com';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'");
 const descriptions={
- home:'Your Thai GL week, brought together: Sterling’s Top Six, essays, Dao’s films and a free series Tracker.',
- subscribe:'Get the free Thai GL Weekly Monday newsletter. Sterling’s Top Six, essays, Dao’s films and the week ahead. Sign up, then confirm your email.',
+ home:'Your Thai GL week, brought together. Cover stories, essays, video welcomes and a free series Tracker.',
+ subscribe:'Get the free Monday newsletter. Cover stories, essays and your viewing guide.',
  tracker:'Search Thai GL series, check episode dates and find official viewing links with country notes. Free, with no signup required.',
  newsletter:'Read a complete Thai GL Weekly issue before you join the free Monday email.',
  essays:'Essays by Sterling Grey on Thai GL, the performances and the stories that stay with us.'};
@@ -35,7 +35,7 @@ function patch(path){
  html=html.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi,'');
  const showId=file.match(/^shows\/([^/]+)\/index\.html$/)?.[1];
  const essayId=file.match(/^essays\/(what-a-studio-owes-its-artists|how-to-love-thai-gl-without-overspending|becky-in-command-of-the-frame)\/index\.html$/)?.[1];
- const image=origin+'/assets/social/'+(file==='newsletter/issue-013/index.html'?'issue-013':essayId||showId||kind)+'-v1.png';
+ const image=origin+'/assets/social/'+(file==='newsletter/issue-013/index.html'?'issue-013':essayId||showId||kind)+'-v1.png'+(kind==='subscribe'?'?v=20261213':'');
  const imageAlt=essayId==='becky-in-command-of-the-frame' ? 'Becky Armstrong for Thai GL Weekly: In Command of the Frame.' : 'Thai GL Weekly: '+descriptions[kind];
  const article=kind==='essays'&&file!=='essays/index.html';
  const meta=`<!-- SOCIAL PREVIEW START -->

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 
 const homepage = JSON.parse(readFileSync(new URL("../data/homepage.json", import.meta.url), "utf8"));
+export const latestIssueHref = homepage.issue.href;
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -662,8 +663,8 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
       </div>
       <div class="host">
         <h3 class="serif">Dao</h3>
-        <p class="role">Host, Dao's Top Six</p>
-        <p>The voice of the weekly chart — Dao's Top Six, ranking the series everyone's watching. The rankings and the takes are Sterling's; the delivery is all Dao.</p>
+        <p class="role">Video Host</p>
+        <p>Dao joins Steph at the kitchen table to introduce the week’s stories and help readers find their next show.</p>
       </div>
       <div class="host">
         <h3 class="serif">Anna</h3>
