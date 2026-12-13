@@ -14,7 +14,13 @@ let shell=readFileSync(join(root,'src/tracker-workspace.html'),'utf8');
 const stamps=[...canonical.matchAll(/<span class="(?:ok|hint)">([^<]+)<\/span>/g)].map(match=>match[1]);
 if(stamps.length<2)throw new Error('Tracker update and schedule stamps missing');
 shell=shell.replace(/(<span id="status-review-date">)[^<]+/, '$1'+stamps[0]);
+shell=shell.replace(/(<span id="status-schedule-date"[^>]*>)[^<]+/, '$1'+stamps[1]);
 shell=shell.replace(/(<span id="mobile-status-summary">)[^<]+/, '$1'+stamps.join(' · '));
+for (const [id, expected] of [['status-review-date',stamps[0]],['status-schedule-date',stamps[1]],['mobile-status-summary',stamps.join(' · ')]]) {
+  if (shell.match(new RegExp('<span id="' + id + '"[^>]*>([^<]+)'))?.[1] !== expected) {
+    throw new Error('Missing or stale Tracker date on ' + id);
+  }
+}
 const social=canonical.match(/<!-- SOCIAL PREVIEW START -->[\s\S]*?<!-- SOCIAL PREVIEW END -->/)?.[0];
 if(social){
   shell=shell.replace(/<!-- SOCIAL PREVIEW START -->[\s\S]*?<!-- SOCIAL PREVIEW END -->/g,'').replace(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi,'');

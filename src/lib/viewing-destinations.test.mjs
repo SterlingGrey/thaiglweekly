@@ -24,3 +24,20 @@ test('editorial viewing links are title-specific, sourced and labelled for the r
     assert.match(link.link_label,/Ep\. 1/);
   }
 });
+
+test('season, edition and regional links distinguish the actual viewing destination', () => {
+  const route = id => series.find(s => s.id === id).platforms.find(p => p.preferred);
+  for (const id of ['play-park', 'fulfill', 'the-cheese-sisters']) {
+    assert.equal(new URL(route(id).url).hostname, 'www.netflix.com');
+    assert.match(route(id).link_label, /Thailand/);
+  }
+  for (const id of ['like-a-palette', 'b-friend', 'player']) {
+    assert.equal(route(id).uncut, true, id);
+  }
+  assert.match(route('i-am-devil').link_label, /Director’s cut/);
+  assert.match(route('i-am-devil-season-2').link_label, /Season 2/);
+  assert.notEqual(route('i-am-devil').url, route('i-am-devil-season-2').url);
+  assert.match(route('heart-code').link_label, /premiere event/);
+  const unlimited = series.find(s => s.id === 'unlimited-love');
+  assert.ok(!unlimited.platforms.some(p => p.url?.includes('/3seq6ij1s9yuzhd')), 'Different production with the same English title');
+});

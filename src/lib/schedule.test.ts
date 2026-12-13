@@ -390,7 +390,10 @@ test("Dangerous Queen Special Edition records official production activity", () 
   assert.ok(dangerousQueen);
   assert.equal(dangerousQueen.studio, "S.nur Entertainment");
   assert.equal(dangerousQueen.confidence, "announced");
-  assert.equal(dangerousQueen.trailer_youtube_id, "eztbhZDstn0");
+  assert.equal(dangerousQueen.trailer_youtube_id, "6zTkAcXZIxg");
+  assert.equal(dangerousQueen.trailer_kind, "trailer");
+  assert.ok(dangerousQueen.sources.some(s => s.url?.endsWith("v=eztbhZDstn0")), "Keep original teaser provenance");
+  assert.ok(dangerousQueen.sources.some(s => s.url?.endsWith("v=6zTkAcXZIxg")), "Link to the studio trailer");
   assert.match(dangerousQueen.wrap_note || "", /blessing ceremony on 23 Sep/);
   assert.match(dangerousQueen.wrap_note || "", /within 2026/);
 });
