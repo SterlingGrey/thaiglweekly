@@ -946,8 +946,8 @@ function buildTracker() {
   });
 }
 
-const confirmationAssets = `<link rel="stylesheet" href="/css/newsletter-confirmation.css?v=20261213">
-<script type="module" src="/js/newsletter-confirmation.js?v=20261213"></script>`;
+const confirmationAssets = `<link rel="stylesheet" href="/css/newsletter-confirmation.css?v=20261213b">
+<script type="module" src="/js/newsletter-confirmation.js?v=20261213b"></script>`;
 
 function buildSubscribe() {
   if (fullAccessReview) return buildFullAccessReview("subscribe", { header, footer, shell });
