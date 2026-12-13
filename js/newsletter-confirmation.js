@@ -61,10 +61,18 @@ function watchForm(embed) {
       <svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="2" width="22" height="16" rx="3"/><path d="m2 4 10 7L22 4"/></svg>
       One more step</div>
       <h2 id="inbox-title">Check your inbox</h2>
-      <p id="inbox-instructions">Open the email from Thai GL Weekly and click <strong>Confirm your email</strong> to start your free subscription.</p>
+      <p id="inbox-instructions">Open the email from Thai GL Weekly and tap <strong>Confirm your email</strong>.</p>
+      <video width="1280" height="720" controls muted playsinline preload="none"
+        poster="/assets/signup/dao-confirm.jpg" aria-label="A thank-you from Dao, 17 seconds, captioned"></video>
       <details><summary>No confirmation email?</summary>
         <p>Give it a few minutes, then check Promotions, Spam or Junk. Still missing? <a href="mailto:hello@thaiglweekly.com?subject=Newsletter%20confirmation%20help">Ask us for help</a>.</p>
       </details>`;
+    // No video download, poster request or playback before the provider accepts the form.
+    const video = status.querySelector('video');
+    video.muted = true;
+    video.autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    video.addEventListener('error', () => video.remove(), { once: true });
+    video.src = '/assets/signup/dao-confirm.mp4';
     (embed.closest('.embed') || embed).after(status);
     panel.setAttribute('data-check-inbox', '');
     if (panel.hasAttribute('aria-labelledby')) panel.setAttribute('aria-labelledby', 'inbox-title');
