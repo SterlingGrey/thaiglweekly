@@ -207,7 +207,7 @@ aside.feature-body .weekly-explore a {
 .weekly-explore a:focus-visible {outline:3px solid #f7d995; outline-offset:3px}
 .weekly-explore a:is(:hover,:focus-visible) strong {text-decoration:underline; text-underline-offset:4px}
 .weekly-explore a small {display:block; font:700 .72rem/1.4 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; color:#f4d287}
-.weekly-explore a strong {display:block; font:600 1.5rem/1.2 var(--headings,Georgia,serif); margin:.3rem 0}
+aside.feature-body .weekly-explore a strong {display:block;color:#fff5df; font:600 1.5rem/1.2 var(--headings,Georgia,serif); margin:.3rem 0}
 .weekly-explore a span {display:block; font:400 .91rem/1.45 system-ui,sans-serif; color:#efdeca}
 @media (max-width:560px){aside.feature-body .weekly-explore{grid-template-columns:minmax(0,1fr)}}
 @media print {aside.feature-body .weekly-explore{display:none}}
