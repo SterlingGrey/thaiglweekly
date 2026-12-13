@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T15:46:11.665Z",
+  "generated_at": "2026-12-13T17:24:35.352Z",
   "verified_at": "2026-10-22",
   "timezone": "Asia/Bangkok",
   "notes": [
@@ -3762,8 +3762,8 @@
       "director": "",
       "day_of_week": null,
       "air_time_ict": null,
-      "trailer_youtube_id": "eztbhZDstn0",
-      "trailer_kind": "teaser",
+      "trailer_youtube_id": "6zTkAcXZIxg",
+      "trailer_kind": "trailer",
       "pilot_youtube_id": null,
       "episodes": [],
       "sources": [
@@ -3776,6 +3776,11 @@
           "label": "Thairath report on S.nur's 23 Sep blessing ceremony and 2026 release window",
           "url": "https://www.thairath.co.th/entertain/series/2961549",
           "checked": "2026-09-27"
+        },
+        {
+          "label": "S.nur Entertainment · Official Special Edition trailer, December 9",
+          "url": "https://www.youtube.com/watch?v=6zTkAcXZIxg",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -3797,7 +3802,7 @@
         }
       ],
       "confidence": "announced",
-      "wrap_note": "Official teaser released 22 Mar 2026; the production held its formal blessing ceremony on 23 Sep and told Thai press it plans to release within 2026. Exact premiere date and episode count remain unannounced.",
+      "wrap_note": "At the blessing ceremony on 23 Sep, the studio said it aimed to release the special within 2026. S.nur released the trailer on December 9. The premiere date and episode count remain unconfirmed.",
       "image": {
         "url": "assets/series/dangerous-queen-special-official-poster.jpg",
         "kind": "poster",
@@ -3874,14 +3879,14 @@
           "checked": "2026-10-29"
         },
         {
-          "label": "The 30 October metadata capture identified full episode 6 from 22StyleEntertainment, uploaded 12 September. The title did not say finale. This is historical release evidence.",
+          "label": "22StyleEntertainment on YouTube · Ep. 6",
           "url": "https://www.youtube.com/watch?v=F-uhswwr-qA",
-          "checked": "2026-10-30"
+          "checked": "2026-12-13"
         },
         {
-          "label": "Two previously documented 22StyleEntertainment full uploads, episodes 1 and 6, returned video unavailable in the 9 November recheck. This check does not establish a global takedown.",
+          "label": "22StyleEntertainment on YouTube · Ep. 1",
           "url": "https://www.youtube.com/watch?v=K4E0ah7Qmbg",
-          "checked": "2026-11-09"
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -3900,7 +3905,10 @@
       "platforms": [
         {
           "name": "YouTube",
-          "note": "22StyleEntertainment previously uploaded numbered episodes. Direct episode links tested on 9 November were unavailable in this check."
+          "note": "22StyleEntertainment on YouTube. Availability varies by country.",
+          "url": "https://www.youtube.com/watch?v=K4E0ah7Qmbg",
+          "link_label": "Ep. 1",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -3927,7 +3935,7 @@
           "source": "https://www.youtube.com/watch?v=K4E0ah7Qmbg"
         }
       ],
-      "availability_note": "Studio uploads through episode 6 were documented on 30 October. Episode 1 and episode 6 did not load in the 9 November recheck. Total length, finale and current viewing route are unverified."
+      "availability_note": "The studio’s episode 1 and 6 listings were accessible again on December 13. The episode count and finale are unconfirmed."
     },
     {
       "title_th": "ลวงรักเกมเหนือเมฆ",
@@ -4869,6 +4877,11 @@
           "label": "MONOMAX on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=IpimtNleias",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "MONOMAX on YouTube · Ep. 1 premiere event",
+          "url": "https://www.youtube.com/watch?v=OIfEf_6RKI0",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -4886,6 +4899,13 @@
       "platforms": [
         {
           "name": "Monomax"
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=OIfEf_6RKI0",
+          "link_label": "Ep. 1 premiere event",
+          "note": "Monomax’s live premiere with the cast and director. The link opens the event replay. Availability varies by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -4895,7 +4915,8 @@
         "kind": "thumbnail",
         "source": "IpimtNleias",
         "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
-      }
+      },
+      "availability_note": "Monomax’s episode 1 premiere event includes the cast and director. See Monomax for the series."
     },
     {
       "title_th": "",
@@ -5108,6 +5129,11 @@
           "label": "Ch3Thailand on YouTube, official teaser",
           "url": "https://www.youtube.com/watch?v=GNIr1yjXiV8",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/82703335",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5125,6 +5151,13 @@
       "platforms": [
         {
           "name": "Channel 3"
+        },
+        {
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/82703335",
+          "link_label": "Thailand listing",
+          "note": "Opens the Thai catalogue. Availability in other countries varies.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5524,6 +5557,11 @@
           "label": "Ch3Thailand on YouTube, official teaser",
           "url": "https://www.youtube.com/watch?v=rqSLLAr6jxY",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/82703322",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5541,6 +5579,13 @@
       "platforms": [
         {
           "name": "Channel 3"
+        },
+        {
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/82703322",
+          "link_label": "Thailand listing",
+          "note": "Opens the Thai catalogue. Availability in other countries varies.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5634,6 +5679,11 @@
           "label": "CHANGE2561 on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=nVOlVrf2aa0",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "oneD · Ep. 1",
+          "url": "https://www.oned.net/video/6388869575112",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5650,7 +5700,11 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "oneD"
+          "name": "oneD",
+          "url": "https://www.oned.net/video/6388869575112",
+          "link_label": "Ep. 1",
+          "note": "Official oneD listing. Access, pricing and subtitles vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6733,6 +6787,11 @@
           "label": "Heart Pop Studio on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=YPHpN8RRKs0",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page (uncut)",
+          "url": "https://www.iq.com/album/player-uncut-2025-28cf465v2wt?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6750,6 +6809,14 @@
       "platforms": [
         {
           "name": "YouTube"
+        },
+        {
+          "name": "iQIYI",
+          "uncut": true,
+          "url": "https://www.iq.com/album/player-uncut-2025-28cf465v2wt?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6899,6 +6966,11 @@
           "label": "WonderLife Entertainment on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=_c1nRLiUaJU",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "WeTV · Ep. 1 (uncut)",
+          "url": "https://wetv.vip/en/play/h5goi1uvj52vsws/m41017wq4om",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6916,6 +6988,14 @@
       "platforms": [
         {
           "name": "YouTube"
+        },
+        {
+          "name": "WeTV",
+          "uncut": true,
+          "url": "https://wetv.vip/en/play/h5goi1uvj52vsws/m41017wq4om",
+          "link_label": "Ep. 1",
+          "note": "Official WeTV listing. Access, pricing and subtitles vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -7994,6 +8074,11 @@
           "label": "Content Thailand industry catalog",
           "url": "https://contentthailand.com/film/bfriend-%E0%B9%80%E0%B8%88%E0%B8%95%E0%B8%99%E0%B8%B2-%E0%B9%84%E0%B8%A1%E0%B9%88-%E0%B8%A5%E0%B8%B7%E0%B8%A1/",
           "checked": "2026-09-24"
+        },
+        {
+          "label": "WeTV · Ep. 1 (uncut)",
+          "url": "https://wetv.vip/en/play/1o1z21xk3ehu6j5/b4101vv5q20",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -8010,7 +8095,12 @@
           "name": "Channel 9 MCOT"
         },
         {
-          "name": "WeTV"
+          "name": "WeTV",
+          "uncut": true,
+          "url": "https://wetv.vip/en/play/1o1z21xk3ehu6j5/b4101vv5q20",
+          "link_label": "Ep. 1",
+          "note": "Official WeTV listing. Access, pricing and subtitles vary by country.",
+          "preferred": true
         },
         {
           "name": "YouTube"
@@ -8228,6 +8318,11 @@
           "label": "Maxlive Online TV on YouTube, official four-episode Season 2 playlist",
           "url": "https://www.youtube.com/playlist?list=PL-1RqLjXzliyYTmwUOBzhjoaCsevMaJ0E",
           "checked": "2026-09-28"
+        },
+        {
+          "label": "Maxlive Online TV on YouTube · Season 2 · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=bG0ZHGbN5yc",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -8242,7 +8337,11 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=bG0ZHGbN5yc",
+          "link_label": "Season 2 · Ep. 1 · Part 1",
+          "note": "Maxlive Online TV on YouTube. Availability varies by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -8277,9 +8376,9 @@
           "checked": "2026-09-28"
         },
         {
-          "label": "CHANGE2561 on YouTube, official segmented EP1 upload",
+          "label": "CHANGE2561 on YouTube · Ep. 1 · Part 1",
           "url": "https://www.youtube.com/watch?v=wEhJwsLs6xs",
-          "checked": "2026-09-28"
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -8301,7 +8400,10 @@
         },
         {
           "name": "YouTube",
-          "note": "Official segmented uploads; territorial availability may vary"
+          "note": "CHANGE2561 on YouTube. Availability varies by country.",
+          "url": "https://www.youtube.com/watch?v=wEhJwsLs6xs",
+          "link_label": "Ep. 1 · Part 1",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -8600,9 +8702,9 @@
           "checked": "2026-09-24"
         },
         {
-          "label": "Maxlive identifies its August 2025 episode as a Season 1 Director’s Cut and distinguishes it from an earlier YouTube version. This confirms separate release windows, with the first original full episode and combined count still unresolved.",
+          "label": "Maxlive Online TV on YouTube · Director’s cut · Ep. 1 · Part 1",
           "url": "https://www.youtube.com/watch?v=-dMEdB_9c8g",
-          "checked": "2026-11-09"
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [
@@ -8634,7 +8736,11 @@
       "year": 2024,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=-dMEdB_9c8g",
+          "link_label": "Director’s cut · Ep. 1 · Part 1",
+          "note": "Maxlive Online TV on YouTube. Availability varies by country.",
+          "preferred": true
         },
         {
           "name": "Channel 9 MCOT",
@@ -9303,6 +9409,11 @@
           "label": "Content Thailand official film directory",
           "url": "https://contentthailand.com/film/the-cheese-sisters/",
           "checked": "2026-09-24"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/81663409",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -9316,9 +9427,17 @@
       "total_episodes": null,
       "status": "library",
       "year": 2022,
-      "platforms": [],
+      "platforms": [
+        {
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/81663409",
+          "link_label": "Thailand listing",
+          "note": "Opens the Thai catalogue. Availability in other countries varies.",
+          "preferred": true
+        }
+      ],
       "confidence": "aired",
-      "availability_note": "No current North American streaming home was verified in this pass.",
+      "availability_note": "Listed on Netflix Thailand. North American availability remains unverified.",
       "image": {
         "url": "https://img.youtube.com/vi/mFj0tS30IyE/hqdefault.jpg",
         "kind": "thumbnail",
