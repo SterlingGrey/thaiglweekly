@@ -75,3 +75,20 @@ body[data-editorial="subscribe"] .law h3 {
 body[data-editorial="subscribe"] .law p { color:var(--text); line-height:1.6; margin:0 0 12px; }
 body[data-editorial="subscribe"] .law p:last-child { margin-bottom:0; }
 body[data-editorial="subscribe"] .law b { color:var(--wine); }
+
+/* Separate the web sample from the five parts of the inbox edition. */
+body[data-editorial="subscribe"] .gets h2 {
+  margin:0; font-size:clamp(26px,5vw,34px); letter-spacing:-.02em; line-height:1.15; color:var(--wine-deep);
+}
+body[data-editorial="subscribe"] .gets p { margin:4px 0 12px; }
+body[data-editorial="subscribe"] .gets a {
+  display:inline-block; padding:10px 0; font-size:16px; font-weight:600; text-underline-offset:4px;
+}
+body[data-editorial="subscribe"] .gets ul { margin:0; padding:0; gap:0; border-top:1px solid var(--edge); }
+body[data-editorial="subscribe"] .gets li {
+  margin:0; padding:15px 0; display:grid; grid-template-columns:22px 1fr; gap:3px 8px;
+  border:0; border-bottom:1px solid var(--edge); border-radius:0; background:none;
+}
+body[data-editorial="subscribe"] .gets li::before { margin:0; align-self:center; text-align:center; color:var(--gold-ink); }
+body[data-editorial="subscribe"] .gets li b { color:var(--wine-deep); font-size:18px; line-height:1.3; }
+body[data-editorial="subscribe"] .gets li span { grid-column:2; color:var(--muted-ink); font-size:16px; line-height:1.5; }
