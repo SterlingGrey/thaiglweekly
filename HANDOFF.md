@@ -11,7 +11,7 @@ Assistant: Grok 4 (Grok Build, xAI). Product: Thai GL Weekly tracker rebuild, no
 - Full tracker (`tracker.html`): airing, coming soon, wrapped, library, filters, source lines, conflict reports, watched pills (local only).
 - Video modal: official YouTube iframe, free, fallback link if embed is blocked.
 - Paid tier removed from every page this app serves.
-- Cookieless audience log: `data/analytics.txt` and `audience.html`.
+- Keep `data/analytics.txt` and `audience.html` limited to public methodology. Never include readership figures.
 - Daily GitHub Action: stamps `generated_at` and re-emits HTML.
 
 Tests in `src/lib/schedule.test.ts` encode the 4 Sep incident: The Fire finale of 29 Aug must not appear as upcoming.
@@ -115,7 +115,7 @@ Sterling's Cloudflare steps:
 3. Copy the token from the JS snippet.
 4. One line in `data/cloudflare-beacon.txt`.
 5. Rebuild.
-6. Next Monday, copy unique visitors / page views / paths / top referrer into `data/analytics.txt`.
+6. Keep all reports and readership figures private, outside this repository. Never publish totals or rankings. The Audience page and data/analytics.txt describe methodology only.
 
 No Google Analytics. No cookies. No consent banner.
 
