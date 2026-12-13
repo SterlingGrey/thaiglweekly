@@ -1047,7 +1047,9 @@ function buildPrivacy() {
     <p>Cloudflare hosts this comment service and stores submissions in a database controlled by Thai GL Weekly. Cloudflare processes request information to operate the service. To limit repeated submissions, we store a short-lived, keyed identifier derived from the connection’s IP address. The comment database does not keep the raw address. We remove optional contact emails after 90 days and rejected submissions after 30 days. To ask about or remove your submission, email <a href="mailto:hello@thaiglweekly.com">hello@thaiglweekly.com</a>. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
     <h2>Website analytics</h2>
     <p>We use Cloudflare Web Analytics to estimate visits and page views and measure page performance. We do not use Google Analytics. We do not set tracking cookies.</p>
-    <p>Our reports show aggregate counts by page, referring site and device type. They do not tell us which articles an individual finished. See <a href="/audience.html">how we measure readership</a>. Optional translation has its own language setting, described below.</p>
+    <p>Our readership reports are private. They show totals by page, referring site and device type. See <a href="/audience.html">how we measure readership</a>. Optional translation has its own language setting, described below.</p>
+    <p>Through December 19, 2026, Eastern time, we are testing how much of selected public articles comes into view. Your browser sends an article code, increments of time when the text is visible and indicators for reading milestones to a separate counter hosted by Cloudflare. The timer pauses in hidden tabs. The test skips browsers that signal Global Privacy Control or Do Not Track.</p>
+    <p>The counter keeps daily article totals for up to four weeks. It does not store IP addresses, create reader identifiers, set cookies or link activity to subscriptions. Cloudflare handles ordinary network information to deliver requests. We do not publish the figures.</p>
     <h2 id="translation">Optional page translation</h2>
     <p>The homepage, editorial pages, viewing guides and Tracker offer an optional automatic reading translation. The external translator loads only when you choose to enable it. Choosing it connects your browser to GTranslate and Google Translate: public page text is processed for translation, and those services receive normal connection information such as your IP address. Their own privacy policies apply.</p>
     <p>The translator uses a <code>googtrans</code> cookie to remember the selected language. This is separate from our cookieless site measurement. Signup forms and newsletter emails remain in English. Automatic translations can contain mistakes; original English is the reference. A translated page does not change a show's viewing rights in your country.</p>
@@ -1156,7 +1158,8 @@ function buildAudience() {
     <p>A page view counts a page load. A visit starts when someone arrives directly or follows a link from another site. One person can visit more than once, and one visit can include several page views.</p>
     <p>Counts are estimates. A repeat visit can raise them, and a browser that blocks analytics can leave a page view out. A quiet page in a report may also reflect a gap in coverage.</p>
     <h2>What stays private</h2>
-    <p>Our site analytics use no tracking cookies. We see aggregate traffic, referring sites and device types. We can see how quickly a page loads, but we can’t tell how long you read it or whether you finished it.</p>
+    <p>We keep our reports private. We use no tracking cookies.</p>
+    <p>Through December 19, 2026, Eastern time, we are testing a counter on selected public articles. It adds up the time article text is visible in a foreground tab and counts when parts of the story come into view, including its last paragraph. These totals cannot tell us who visited or whether someone read every word.</p>
     <p>Read our <a href="/privacy.html">privacy notice</a> for details about newsletter links, comments and optional translation.</p>
   </article>
   ${footer()}`;
@@ -1215,6 +1218,7 @@ const jsSrc = firstExisting([join(ROOT, "js/site.js"), join(ROOT, "site/js/site.
 copyIfDifferent(cssSrc, join(outDir, "css/site.css"));
 copyIfDifferent(jsSrc, join(outDir, "js/site.js"));
 copyIfDifferent(join(ROOT, "js/tracker-extras.js"), join(outDir, "js/tracker-extras.js"));
+copyIfDifferent(join(ROOT, "js/reading-pilot.js"), join(outDir, "js/reading-pilot.js"));
 copyIfDifferent(join(ROOT, "css/feature-echoes.css"), join(outDir, "css/feature-echoes.css"));
 copyIfDifferent(join(ROOT, "js/feature-echoes.js"), join(outDir, "js/feature-echoes.js"));
 

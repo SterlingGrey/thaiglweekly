@@ -10,3 +10,15 @@
   beacon.dataset.cfBeacon = JSON.stringify({ token });
   document.head.appendChild(beacon);
 })();
+
+// Limited to public essays and profiles. The trial ends at midnight Eastern on Dec 20.
+(() => {
+  if (location.origin !== 'https://thaiglweekly.com' ||
+      !/^\/(essays|fact-vs-fiction)\/[a-z0-9-]+\/(?:index\.html)?$/.test(location.pathname) ||
+      Date.now() >= Date.parse('2026-12-20T05:00:00Z') ||
+      navigator.globalPrivacyControl || navigator.doNotTrack === '1' ||
+      window.top !== window.self || document.querySelector('script[src="/js/reading-pilot.js"]')) return;
+  const pilot = document.createElement('script');
+  pilot.src = '/js/reading-pilot.js';
+  document.head.appendChild(pilot);
+})();
