@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:49:08.246Z",
+  "generated_at": "2026-12-13T15:46:11.665Z",
   "verified_at": "2026-10-22",
   "timezone": "Asia/Bangkok",
   "notes": [
@@ -421,6 +421,11 @@
           "label": "Ch3Thailand on YouTube, official teaser",
           "url": "https://www.youtube.com/watch?v=-m-afYbLgTA",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/82703346",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -445,7 +450,11 @@
           "name": "3Plus"
         },
         {
-          "name": "Netflix"
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/82703346",
+          "link_label": "Thailand listing",
+          "note": "This link opens the Thai catalogue. Availability in other countries varies.",
+          "preferred": true
         }
       ],
       "confidence": "confirmed",
@@ -545,6 +554,11 @@
           "label": "Kongthup's Channel on YouTube, EP 11 (15-minute special), watched by the editor",
           "url": "",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Kongthup's Channel on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=3QCTtz_y4JU",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [
@@ -585,7 +599,11 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=3QCTtz_y4JU",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "Kongthup's Channel on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "confirmed",
@@ -652,6 +670,11 @@
           "label": "NORTH STAR ENTERTAINMENT on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=U2ozG4r_HZw",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/the-fire-4-elements-2026-28ki6pjn81t?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -674,7 +697,11 @@
         },
         {
           "name": "iQIYI",
-          "uncut": true
+          "uncut": true,
+          "url": "https://www.iq.com/album/the-fire-4-elements-2026-28ki6pjn81t?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "confirmed",
@@ -3097,6 +3124,11 @@
           "label": "Official iQIYI full EP5 page and album; direct metadata order5/episodeType0/VIP_MARK confirmed.",
           "url": "https://www.iq.com/play/love-bound-episode-5-zppp3yji8g?lang=en_us",
           "checked": "2026-12-06"
+        },
+        {
+          "label": "iQIYI · Love Bound, full episode 6 (VIP, 56m 46s)",
+          "url": "https://www.iq.com/play/love-bound-episode-6-xgzhhvpvc4?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -3121,11 +3153,11 @@
           "name": "iQIYI",
           "url": "https://www.iq.com/album/love-bound-2026-24t2h7s82i5?lang=en_us",
           "preferred": true,
-          "note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP and a dedicated episode 5 page. Exact episode 3–5 release timestamps, country playback and subtitle rendering remain unverified."
+          "note": "iQIYI lists full episodes 1–6 of 8. Episode 6 is marked VIP. Exact release times for episodes 3–6, playback in your country and subtitle display are unverified."
         }
       ],
       "confidence": "confirmed",
-      "wrap_note": "Kongthup announced the 8 November premiere and Sundays at 22:30 ICT. iQIYI lists full episode 4 of 8, marked VIP. Later episode dates are pending.",
+      "wrap_note": "Kongthup announced the 8 November premiere and Sundays at 22:30 ICT. iQIYI lists full episode 6 of 8, marked VIP. Later episode dates are pending.",
       "image": {
         "url": "assets/series/love-bound-official-poster.jpg",
         "kind": "poster",
@@ -3164,7 +3196,7 @@
           "source": "https://www.iq.com/play/love-bound-episode-5-zppp3yji8g?lang=en_us"
         }
       ],
-      "availability_note": "iQIYI lists full episodes 1–5 of 8, with episode 5 marked VIP and a dedicated episode 5 page. Exact episode 3–5 release timestamps, country playback and subtitle rendering remain unverified."
+      "availability_note": "iQIYI lists full episodes 1–6 of 8. Episode 6 is marked VIP. Exact release times for episodes 3–6, playback in your country and subtitle display are unverified."
     },
     {
       "title_th": "ฮักนะ My Boss",
@@ -4713,6 +4745,11 @@
           "label": "iQIYI Unlabeled on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=BdlCKBKhzIo",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/ai-girl-2026-24kzqwa8351?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -4732,7 +4769,11 @@
           "name": "YouTube"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/ai-girl-2026-24kzqwa8351?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -4766,6 +4807,11 @@
           "label": "ช่อง one31 on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=YVECcuW7swA",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Netflix · Series page",
+          "url": "https://www.netflix.com/title/82761937",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -4785,7 +4831,11 @@
           "name": "oneD"
         },
         {
-          "name": "Netflix"
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/82761937",
+          "link_label": "Series page",
+          "note": "Official Netflix listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -4869,6 +4919,11 @@
           "label": "GMMTV OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=4K__c9385LE",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=0EPN_IlU2gU",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -4889,6 +4944,13 @@
         },
         {
           "name": "oneD"
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=0EPN_IlU2gU",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -4922,6 +4984,11 @@
           "label": "iQIYI Thailand on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=AauGg_EYXOY",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/the-air-4-elements-2026-z2cvnrjpt9?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -4941,7 +5008,11 @@
           "name": "Ch7HD"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/the-air-4-elements-2026-z2cvnrjpt9?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -4975,6 +5046,11 @@
           "label": "MeMindY Official on YouTube, official pilot",
           "url": "https://www.youtube.com/watch?v=_icAFOe_Rrg",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/love-beyond-dreams-2026-q65t1dl2u9?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -4994,7 +5070,11 @@
           "name": "YouTube"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/love-beyond-dreams-2026-q65t1dl2u9?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5078,6 +5158,11 @@
           "label": "GMMTV OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=lDUD3omAlHA",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/girl-rules-2026-bq3bb5fj2h?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5097,7 +5182,11 @@
           "name": "GMM25"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/girl-rules-2026-bq3bb5fj2h?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5131,6 +5220,11 @@
           "label": "ช่อง one31 on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=gBnadwBRmeY",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "CHANGE2561 on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=CVoR2bZSwJI",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5150,7 +5244,11 @@
           "name": "oneD"
         },
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=CVoR2bZSwJI",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "CHANGE2561 on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5184,6 +5282,11 @@
           "label": "Fabel Entertainment on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=ILVAJdF1gVU",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Fabel Entertainment on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=T6h6tDomGQM",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5200,7 +5303,11 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=T6h6tDomGQM",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "Fabel Entertainment on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5234,6 +5341,11 @@
           "label": "NORTH STAR ENTERTAINMENT on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=rDNsXiN9S74",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/the-water-4-elements-2026-2fxxh4am0kx?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5253,7 +5365,11 @@
           "name": "Ch7HD"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/the-water-4-elements-2026-2fxxh4am0kx?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5287,6 +5403,11 @@
           "label": "Kongthup's Channel on YouTube, official teaser",
           "url": "https://www.youtube.com/watch?v=Bu1KwZJ2Ux0",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Kongthup's Channel on YouTube · Ep. 1",
+          "url": "https://www.youtube.com/watch?v=vEBQvJxuIDo",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5303,7 +5424,11 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=vEBQvJxuIDo",
+          "link_label": "Ep. 1",
+          "note": "Kongthup's Channel on YouTube · Ep. 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5337,6 +5462,11 @@
           "label": "Star Hunter Entertainment on YouTube, official pilot",
           "url": "https://www.youtube.com/watch?v=yLQDBsGOvb0",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/my-only-sunshine-2026-1e2grren3yh?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5356,7 +5486,11 @@
           "name": "GMM25"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/my-only-sunshine-2026-1e2grren3yh?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5440,6 +5574,11 @@
           "label": "COPY A BANGKOK on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=46z_PSE0-S8",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "WeTV · Ep. 1",
+          "url": "https://wetv.vip/en/play/me58s2kxqbv0z13",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5456,7 +5595,12 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "WeTV"
+          "name": "WeTV",
+          "uncut": true,
+          "url": "https://wetv.vip/en/play/me58s2kxqbv0z13",
+          "link_label": "Ep. 1",
+          "note": "Official WeTV listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5540,6 +5684,11 @@
           "label": "PENNYY STUDIO on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=jNmEsiEekHA",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/be-my-angel-2026-1bxzjxt4kql?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5556,7 +5705,11 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/be-my-angel-2026-1bxzjxt4kql?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5590,6 +5743,11 @@
           "label": "NORTH STAR ENTERTAINMENT on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=8ZEzEJQ3yqU",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/the-earth-4-elements-2026-16vh6ho38tl?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5609,7 +5767,11 @@
           "name": "Ch7HD"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/the-earth-4-elements-2026-16vh6ho38tl?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5643,6 +5805,11 @@
           "label": "COPY A BANGKOK on YouTube, official trailer (uploader is Copy A Bangkok, not the Kongthup named as studio; confirm the relationship)",
           "url": "https://www.youtube.com/watch?v=vj2j5CwGB6o",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "WeTV · Ep. 1",
+          "url": "https://wetv.vip/en/play/id8bar46usc9oj4",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5659,7 +5826,11 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "WeTV"
+          "name": "WeTV",
+          "url": "https://wetv.vip/en/play/id8bar46usc9oj4",
+          "link_label": "Ep. 1",
+          "note": "Official WeTV listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5693,6 +5864,11 @@
           "label": "K11D HOUSE on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=NFG46a_EMVU",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "K11D HOUSE on YouTube · Ep. 1",
+          "url": "https://www.youtube.com/watch?v=DH6b3St6DVU",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5709,7 +5885,11 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=DH6b3St6DVU",
+          "link_label": "Ep. 1",
+          "note": "K11D HOUSE on YouTube · Ep. 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5743,6 +5923,11 @@
           "label": "FRT Entertainment on YouTube, official teaser",
           "url": "https://www.youtube.com/watch?v=NhK6U0NrjD8",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "FRT Entertainment on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=tE7YucrtS94",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5759,7 +5944,11 @@
       "year": 2026,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=tE7YucrtS94",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "FRT Entertainment on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5798,6 +5987,11 @@
           "label": "GMMTV OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=E2KFC2etiWc",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=1EauB0mRMGo",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5817,7 +6011,11 @@
           "name": "GMM25"
         },
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=1EauB0mRMGo",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5850,6 +6048,11 @@
           "label": "Mine Media Production on YouTube, official teaser",
           "url": "https://www.youtube.com/watch?v=F4FdHMqyKD0",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Mine Media Production on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=4JA-UdAJFns",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5866,7 +6069,11 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=4JA-UdAJFns",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "Mine Media Production on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -5899,6 +6106,11 @@
           "label": "VelCurve Studio Official on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=EtnRGdLsgOU",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "WeTV · Ep. 1",
+          "url": "https://wetv.vip/en/play/7oylb1l52637d6e",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5915,7 +6127,12 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "WeTV"
+          "name": "WeTV",
+          "uncut": true,
+          "url": "https://wetv.vip/en/play/7oylb1l52637d6e",
+          "link_label": "Ep. 1",
+          "note": "Official WeTV listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         },
         {
           "name": "Netflix"
@@ -5951,6 +6168,11 @@
           "label": "CHANGE2561 on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=RNRfseA4SKQ",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/harmony-secret-2025-1kvqlgzlawd?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -5970,7 +6192,11 @@
           "name": "one31"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/harmony-secret-2025-1kvqlgzlawd?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         },
         {
           "name": "Netflix"
@@ -6006,6 +6232,11 @@
           "label": "NORTH STAR ENTERTAINMENT on YouTube, official teaser",
           "url": "https://www.youtube.com/watch?v=0x4DayIIpDM",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "NORTH STAR ENTERTAINMENT on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=6CO8mBhPrv8",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6025,7 +6256,12 @@
           "name": "one31"
         },
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "uncut": true,
+          "url": "https://www.youtube.com/watch?v=6CO8mBhPrv8",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "NORTH STAR ENTERTAINMENT on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6058,6 +6294,16 @@
           "label": "WeTV Original on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=_s14syADEbA",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "WeTV Original on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=OeZCpIYcDfU",
+          "checked": "2026-12-13"
+        },
+        {
+          "label": "WeTV · Ep. 1",
+          "url": "https://wetv.vip/en/play/7l74coxequnt8hl",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6074,7 +6320,18 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=OeZCpIYcDfU",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "WeTV Original on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
+        },
+        {
+          "name": "WeTV",
+          "uncut": true,
+          "url": "https://wetv.vip/en/play/7l74coxequnt8hl",
+          "link_label": "Ep. 1",
+          "note": "Official WeTV listing. Access, pricing and subtitles can vary by country."
         }
       ],
       "confidence": "aired",
@@ -6167,6 +6424,11 @@
           "label": "IDOLFACTORY OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=ZUotNR6SSsM",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "IDOLFACTORY OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=3RPB-fiDm1Q",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6183,7 +6445,12 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "uncut": true,
+          "url": "https://www.youtube.com/watch?v=3RPB-fiDm1Q",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "IDOLFACTORY OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6216,6 +6483,16 @@
           "label": "GMMTV OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=P2YZ7d1aI6k",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=w8x8AedJzbY",
+          "checked": "2026-12-13"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/82056570",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6232,10 +6509,17 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "Netflix"
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/82056570",
+          "link_label": "Thailand listing",
+          "note": "This link opens the Thai catalogue. Availability in other countries varies."
         },
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=w8x8AedJzbY",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6268,6 +6552,11 @@
           "label": "Ch3Thailand on YouTube, official teaser",
           "url": "https://www.youtube.com/watch?v=AcnOc-PX0XA",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/82126918",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6285,6 +6574,13 @@
       "platforms": [
         {
           "name": "Channel 3"
+        },
+        {
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/82126918",
+          "link_label": "Thailand listing",
+          "note": "This link opens the Thai catalogue. Availability in other countries varies.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6317,6 +6613,11 @@
           "label": "SiamSi Studio on YouTube, official trailer (uploader is the production company, not the Channel 3 named as studio)",
           "url": "https://www.youtube.com/watch?v=agi2-o6wXdw",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/reverse-with-me-2025-24lp7m293hd?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6336,7 +6637,11 @@
           "name": "Channel 3"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/reverse-with-me-2025-24lp7m293hd?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6369,6 +6674,11 @@
           "label": "COPY A BANGKOK on YouTube, official trailer (uploader is Copy A Bangkok, not the Kongthup named as studio; confirm the relationship)",
           "url": "https://www.youtube.com/watch?v=UfWTgpA3JEM",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "WeTV · Ep. 1",
+          "url": "https://wetv.vip/en/play/wzl47su0dwgdwm9",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6385,7 +6695,12 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "WeTV"
+          "name": "WeTV",
+          "uncut": true,
+          "url": "https://wetv.vip/en/play/wzl47su0dwgdwm9",
+          "link_label": "Ep. 1",
+          "note": "Official WeTV listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6467,6 +6782,11 @@
           "label": "GROW Entertainment on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=m1usc-r-4AE",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "GROW Entertainment on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=Nb0BVxyQaN0",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6483,7 +6803,11 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=Nb0BVxyQaN0",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "GROW Entertainment on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6516,6 +6840,11 @@
           "label": "Snur Entertainment on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=x6IqPR45ugo",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Snur Entertainment on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=bOazhToD33A",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6532,7 +6861,12 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "uncut": true,
+          "url": "https://www.youtube.com/watch?v=bOazhToD33A",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "Snur Entertainment on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6614,6 +6948,11 @@
           "label": "Ch3Thailand on YouTube, official pilot",
           "url": "https://www.youtube.com/watch?v=lYoA6jBl4Vk",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/82050978",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6630,7 +6969,11 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "Netflix"
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/82050978",
+          "link_label": "Thailand listing",
+          "note": "This link opens the Thai catalogue. Availability in other countries varies.",
+          "preferred": true
         },
         {
           "name": "Channel 3"
@@ -6668,7 +7011,7 @@
         {
           "label": "GMMTV OFFICIAL on YouTube, English-subtitled Zero Photography Part 1",
           "url": "https://www.youtube.com/watch?v=Cw8bKydjDzQ",
-          "checked": "2026-09-29"
+          "checked": "2026-12-13"
         },
         {
           "label": "GMMTV official episode page, Magic of Zero three-story anthology",
@@ -6689,7 +7032,10 @@
       "platforms": [
         {
           "name": "YouTube",
-          "note": "Official GMMTV English-subtitled upload"
+          "note": "Official GMMTV English-subtitled upload. GMMTV OFFICIAL on YouTube · Part 1. Availability may vary by country.",
+          "url": "https://www.youtube.com/watch?v=Cw8bKydjDzQ",
+          "link_label": "Part 1",
+          "preferred": true
         },
         {
           "name": "GMM25"
@@ -6737,6 +7083,11 @@
           "label": "IDOLFACTORY OFFICIAL on YouTube, English-subtitled EP12 finale upload",
           "url": "https://www.youtube.com/watch?v=KnC4qzv4jno",
           "checked": "2026-09-25"
+        },
+        {
+          "label": "IDOLFACTORY OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=o3gZsuz8w8o",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6753,7 +7104,11 @@
       "year": 2022,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=o3gZsuz8w8o",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "IDOLFACTORY OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         },
         {
           "name": "Channel 3"
@@ -6867,7 +7222,7 @@
         {
           "label": "GMMTV OFFICIAL English-subtitled episode 1, part 1",
           "url": "https://www.youtube.com/watch?v=_toQEOXChBM",
-          "checked": "2026-10-04"
+          "checked": "2026-12-13"
         },
         {
           "label": "GMMTV official episode index through the 12-episode finale",
@@ -6893,7 +7248,10 @@
         },
         {
           "name": "YouTube",
-          "note": "Official GMMTV English-subtitled release"
+          "note": "Official GMMTV English-subtitled release. GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "url": "https://www.youtube.com/watch?v=_toQEOXChBM",
+          "link_label": "Ep. 1 · Part 1",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -6928,6 +7286,11 @@
           "label": "Ch3Thailand on YouTube, official pilot",
           "url": "https://www.youtube.com/watch?v=UvIsfte-G-4",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/81756585",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -6950,7 +7313,11 @@
           "name": "3Plus"
         },
         {
-          "name": "Netflix"
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/81756585",
+          "link_label": "Thailand listing",
+          "note": "This link opens the Thai catalogue. Availability in other countries varies.",
+          "preferred": true
         },
         {
           "name": "YouTube"
@@ -6987,6 +7354,16 @@
           "label": "GMMTV OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=mdOlxH11WnQ",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=KQHxmOA3Yd4",
+          "checked": "2026-12-13"
+        },
+        {
+          "label": "Netflix Thailand · Thailand listing",
+          "url": "https://www.netflix.com/th-en/title/81760051",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7003,13 +7380,20 @@
       "year": 2024,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=KQHxmOA3Yd4",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         },
         {
           "name": "GMM25"
         },
         {
-          "name": "Netflix"
+          "name": "Netflix",
+          "url": "https://www.netflix.com/th-en/title/81760051",
+          "link_label": "Thailand listing",
+          "note": "This link opens the Thai catalogue. Availability in other countries varies."
         }
       ],
       "confidence": "aired",
@@ -7102,6 +7486,11 @@
           "label": "GMMTV OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=cBq6p5lMxvg",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=dObc3WRi6TU",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7121,7 +7510,11 @@
           "name": "GMM25"
         },
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=dObc3WRi6TU",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         },
         {
           "name": "Viu"
@@ -7157,6 +7550,11 @@
           "label": "Kongthup's Channel on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=Xg2DxxEfZ80",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "GagaOOLala · Series page",
+          "url": "https://www.gagaoolala.com/en/videos/4811/apple-my-love-2024",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7181,6 +7579,13 @@
         },
         {
           "name": "YouTube"
+        },
+        {
+          "name": "GagaOOLala",
+          "url": "https://www.gagaoolala.com/en/videos/4811/apple-my-love-2024",
+          "link_label": "Series page",
+          "note": "Official GagaOOLala listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -7213,6 +7618,11 @@
           "label": "IDOLFACTORY OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=gZt1RphRmW0",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "IDOLFACTORY OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=dSQeuHmdPsE",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7229,7 +7639,12 @@
       "year": 2024,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "uncut": true,
+          "url": "https://www.youtube.com/watch?v=dSQeuHmdPsE",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "IDOLFACTORY OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         },
         {
           "name": "Workpoint"
@@ -7265,6 +7680,11 @@
           "label": "IDOLFACTORY OFFICIAL on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=v8iVDopd7B0",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "IDOLFACTORY OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=g7F6i0ganRU",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7285,7 +7705,11 @@
         },
         {
           "name": "YouTube",
-          "uncut": true
+          "uncut": true,
+          "url": "https://www.youtube.com/watch?v=g7F6i0ganRU",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "IDOLFACTORY OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -7318,6 +7742,11 @@
           "label": "ThaiPR release carried by RYT9, Amarin TV and WeTV premiere details",
           "url": "https://www.ryt9.com/s/prg/3565262",
           "checked": "2026-09-24"
+        },
+        {
+          "label": "WeTV · Ep. 1",
+          "url": "https://wetv.vip/en/play/5otuxjhuyyf07zc",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7338,7 +7767,11 @@
         },
         {
           "name": "WeTV",
-          "uncut": true
+          "uncut": true,
+          "url": "https://wetv.vip/en/play/5otuxjhuyyf07zc",
+          "link_label": "Ep. 1",
+          "note": "Official WeTV listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -7371,6 +7804,11 @@
           "label": "Kantana Motion Pictures on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=ThWo_Kf41DQ",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "Netflix · Series page",
+          "url": "https://www.netflix.com/title/81925635",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7390,7 +7828,11 @@
           "name": "Channel 3"
         },
         {
-          "name": "Netflix"
+          "name": "Netflix",
+          "url": "https://www.netflix.com/title/81925635",
+          "link_label": "Series page",
+          "note": "Official Netflix listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         },
         {
           "name": "YouTube"
@@ -7427,6 +7869,11 @@
           "label": "iQIYI Thailand on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=8_2YiYGvkR8",
           "checked": "2026-09-04"
+        },
+        {
+          "label": "iQIYI · Series page",
+          "url": "https://www.iq.com/album/petrichor-2024-ar002mup45?lang=en_us",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7443,7 +7890,11 @@
       "year": 2024,
       "platforms": [
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/petrichor-2024-ar002mup45?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         },
         {
           "name": "one31"
@@ -7482,7 +7933,7 @@
         {
           "label": "iQIYI official series page",
           "url": "https://www.iq.com/album/i-m-your-moon-2025-x1y0b7cfb1?lang=en_us",
-          "checked": "2026-09-24"
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7496,7 +7947,11 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/i-m-your-moon-2025-x1y0b7cfb1?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         },
         {
           "name": "YouTube"
@@ -7646,6 +8101,11 @@
           "label": "GMMTV official episode page",
           "url": "https://www.gmm-tv.com/contents/episode/6w8a2/",
           "checked": "2026-09-24"
+        },
+        {
+          "label": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=NQw1egNBxjY",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7666,7 +8126,11 @@
           "name": "TrueVisions NOW"
         },
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=NQw1egNBxjY",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "GMMTV OFFICIAL on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -7703,6 +8167,11 @@
           "label": "Naewna report on the official trailer, lead cast, and October 2025 release",
           "url": "https://www.naewna.com/entertain/915872",
           "checked": "2026-09-28"
+        },
+        {
+          "label": "vibeberry studio on YouTube · Ep. 1 · Part 1",
+          "url": "https://www.youtube.com/watch?v=2h1aVzDmJOA",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7717,7 +8186,11 @@
       "year": 2025,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=2h1aVzDmJOA",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "vibeberry studio on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -7866,6 +8339,11 @@
           "label": "Web Asia Press series guide with official episode links",
           "url": "https://webasiapress.com/shows/blank-the-series/",
           "checked": "2026-09-24"
+        },
+        {
+          "label": "NineStarStudios on YouTube · Ep. 1",
+          "url": "https://www.youtube.com/watch?v=iZ0uHlR7muw",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -7880,7 +8358,11 @@
       "year": 2024,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=iZ0uHlR7muw",
+          "link_label": "Ep. 1",
+          "note": "NineStarStudios on YouTube · Ep. 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -7981,6 +8463,11 @@
           "label": "GagaOOLala official series page",
           "url": "https://www.gagaoolala.com/en/videos/4735/unlock-your-love-2024",
           "checked": "2026-09-24"
+        },
+        {
+          "label": "GagaOOLala · Ep. 1",
+          "url": "https://www.gagaoolala.com/en/videos/4721/unlock-your-love-2024-e01",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -8003,7 +8490,11 @@
           "name": "YouTube"
         },
         {
-          "name": "GagaOOLala"
+          "name": "GagaOOLala",
+          "url": "https://www.gagaoolala.com/en/videos/4721/unlock-your-love-2024-e01",
+          "link_label": "Ep. 1",
+          "note": "Official GagaOOLala listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -8040,6 +8531,11 @@
           "label": "Thai PBS on YouTube, official trailer",
           "url": "https://www.youtube.com/watch?v=muKtGRxxlw0",
           "checked": "2026-09-24"
+        },
+        {
+          "label": "Thai PBS · Ep. 1",
+          "url": "https://www.thaipbs.or.th/program/MhomPedSawan/episodes/104782",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -8053,7 +8549,11 @@
       "year": 2024,
       "platforms": [
         {
-          "name": "Thai PBS"
+          "name": "Thai PBS",
+          "url": "https://www.thaipbs.or.th/program/MhomPedSawan/episodes/104782",
+          "link_label": "Ep. 1",
+          "note": "Official Thai PBS listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         },
         {
           "name": "VIPA"
@@ -8183,7 +8683,7 @@
         {
           "label": "GrandTV on YouTube, EP.1 premiere upload",
           "url": "https://www.youtube.com/watch?v=jVAEF51dosk",
-          "checked": "2026-09-24"
+          "checked": "2026-12-13"
         },
         {
           "label": "GrandTV on YouTube, EP.9 Special Episode finale",
@@ -8221,7 +8721,11 @@
       "year": 2023,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=jVAEF51dosk",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "GrandTV on YouTube · Ep. 1 · Part 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",
@@ -8269,7 +8773,7 @@
         {
           "label": "iQIYI official series page",
           "url": "https://www.iq.com/album/love-senior-2023-1uc9mua86i5?lang=en_us",
-          "checked": "2026-09-24"
+          "checked": "2026-12-13"
         },
         {
           "label": "WeTV official series page",
@@ -8279,7 +8783,7 @@
         {
           "label": "GagaOOLala official series page",
           "url": "https://www.gagaoolala.com/en/videos/4430/love-senior-2023",
-          "checked": "2026-09-24"
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -8296,10 +8800,17 @@
           "name": "GMM25"
         },
         {
-          "name": "iQIYI"
+          "name": "iQIYI",
+          "url": "https://www.iq.com/album/love-senior-2023-1uc9mua86i5?lang=en_us",
+          "link_label": "Series page",
+          "note": "Official iQIYI listing. Access, pricing and subtitles can vary by country.",
+          "preferred": true
         },
         {
-          "name": "GagaOOLala"
+          "name": "GagaOOLala",
+          "url": "https://www.gagaoolala.com/en/videos/4430/love-senior-2023",
+          "link_label": "Series page",
+          "note": "Official GagaOOLala listing. Access, pricing and subtitles can vary by country."
         },
         {
           "name": "WeTV"
@@ -8343,6 +8854,11 @@
           "label": "Official production-channel series playlist",
           "url": "https://www.youtube.com/playlist?list=PLoJv9whGRZ89C8A-RCRzG1LVc3wji4Alv",
           "checked": "2026-09-24"
+        },
+        {
+          "label": "Lucky my love series on YouTube · Ep. 1",
+          "url": "https://www.youtube.com/watch?v=M7l0AYoSKk0",
+          "checked": "2026-12-13"
         }
       ],
       "conflicts": [],
@@ -8357,7 +8873,11 @@
       "year": 2023,
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=M7l0AYoSKk0",
+          "link_label": "Ep. 1",
+          "note": "Lucky my love series on YouTube · Ep. 1. Availability may vary by country.",
+          "preferred": true
         }
       ],
       "confidence": "aired",

@@ -259,7 +259,7 @@ function platPills(platforms, series) {
       const mark = cls === "p-yt" ? YT_MARK : "";
       const href = p.url || platformRecord(p.name)?.url;
       const isHome = Boolean(href) && (!p.url || /^https?:\/\/[^/]+\/?(?:[a-z]{2}(?:_[a-z]{2})?|home)?\/?(?:\?.*)?$/i.test(href));
-      const actionLabel = isHome ? `${label} · platform homepage ↗` : p.preferred ? `${series?.derivedStatus === "upcoming" ? "Show page on" : "Watch on"} ${label} ↗` : label;
+      const actionLabel = isHome ? `${label} · platform homepage ↗` : p.url && p.link_label ? `${label} · ${p.link_label} ↗` : p.preferred ? `${series?.derivedStatus === "upcoming" ? "Show page on" : "Watch on"} ${label} ↗` : label;
       const inner = `${mark}${esc(actionLabel)}`;
       return href
         ? `<a href="${esc(href)}" target="_blank" rel="noreferrer" class="plat ${cls}${p.preferred ? " is-direct-watch" : ""}" aria-label="${esc(actionLabel)} (opens in a new tab)" title="${esc(p.note || (isHome ? "Platform homepage; title-specific viewing link not yet verified" : "Official viewing destination"))}">${inner}</a>`
@@ -964,7 +964,12 @@ ml('account', '2598833');
       <h2>Subscribe free</h2>
       <p class="sub">No cost, no app, no spam. Unsubscribe in one click.</p>
       <div class="embed"><div class="ml-embedded" data-form="mO4Dhh"></div></div>
-      <p id="signup-confirmation-note" class="confirmation-note" style="margin:14px 0;text-align:center;font-size:1rem;line-height:1.6;color:var(--text)"><strong>Then check your inbox and click the confirmation link.</strong><br>Check spam if you don’t see it. You need to confirm your email to receive the newsletter.</p>
+      <p id="signup-confirmation-note" class="confirmation-note" style="margin:14px 0;text-align:center;font-size:1rem;line-height:1.6;color:var(--text)"><strong>Then check your inbox and click the confirmation link.</strong><br>That’s when your subscription to Thai GL Weekly starts.</p>
+      <details class="signup-rescue" style="margin:16px auto;padding:14px 18px;border:1px solid #b89c67;border-radius:12px;text-align:left;line-height:1.55">
+        <summary style="cursor:pointer;font-weight:700">No confirmation email?</summary>
+        <p>Look in Spam, Junk or Promotions for Thai GL Weekly. If you still can’t find it, enter the same email address above and submit the form again for a fresh link.</p>
+        <a style="color:inherit;text-decoration:underline" href="mailto:hello@thaiglweekly.com?subject=Newsletter%20confirmation%20help">Ask us for help</a>
+      </details>
       <p class="fineprint">One free newsletter a week. We never sell your email address or add you to unrelated mailing lists. Unsubscribe whenever you like.</p>
     </div>
     <div class="gets">

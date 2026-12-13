@@ -79,3 +79,43 @@
   // A reader may already have opened the menu while a slow video loads.
   window.addEventListener('pageshow', e => { if (e.persisted) show(false); });
 })();
+
+// Enhance the navigation at the end of a full cover story. A teaser has no reading rail.
+(() => {
+  const rail = document.querySelector('main > aside.feature-body[aria-labelledby]');
+  const heading = rail?.querySelector('h2');
+  if (!heading || rail.querySelector('.weekly-explore')) return;
+  const slug = location.pathname.split('/')[2];
+  const freen = slug === 'freen-on-her-own-terms';
+  const becky = slug === 'becky-in-command-of-the-frame' && document.getElementById('year-2026');
+  if (!freen && !becky) return;
+
+  const picks = [
+    ['Watch', 'GAP', 'Episode 1 · IDOLFACTORY', 'https://www.youtube.com/watch?v=o3gZsuz8w8o'],
+    ['Watch', 'The Loyal Pin', 'Episode 1 · IDOLFACTORY', 'https://www.youtube.com/watch?v=dSQeuHmdPsE'],
+    becky
+      ? ['Read', 'Freen Sarocha', 'On Her Own Terms', '/essays/freen-on-her-own-terms/']
+      : ['On stage', 'Becky in Manila', 'UNSPOKEN tour coverage', '/unspoken/#manila'],
+    becky
+      ? ['On stage', 'Becky in Manila', 'UNSPOKEN tour coverage', '/unspoken/#manila']
+      : ['Monday mornings', 'Join free', 'Get the next issue by email', '/subscribe.html'],
+  ];
+  const nav = document.createElement('nav');
+  nav.className = 'weekly-explore';
+  nav.setAttribute('aria-label', 'Explore Thai GL Weekly');
+  const title = document.createElement('h2');
+  title.textContent = 'Explore Thai GL Weekly';
+  nav.append(title);
+  for (const [category, story, detail, href] of picks) {
+    const link = document.createElement('a');
+    link.href = href;
+    if (href.startsWith('https://')) link.rel = 'noreferrer';
+    for (const [tag, value] of [['small',category], ['strong',story], ['span',detail]]) {
+      const line = document.createElement(tag);
+      line.textContent = value;
+      link.append(line);
+    }
+    nav.append(link);
+  }
+  rail.prepend(nav);
+})();
