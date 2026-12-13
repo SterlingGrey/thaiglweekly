@@ -946,9 +946,13 @@ function buildTracker() {
   });
 }
 
+const confirmationAssets = `<link rel="stylesheet" href="/css/newsletter-confirmation.css?v=20261213">
+<script type="module" src="/js/newsletter-confirmation.js?v=20261213"></script>`;
+
 function buildSubscribe() {
   if (fullAccessReview) return buildFullAccessReview("subscribe", { header, footer, shell });
-  const extraHead = `<script>
+  const extraHead = `${confirmationAssets}
+<script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
 (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
 ml('account', '2598833');
@@ -1179,18 +1183,26 @@ function buildAudience() {
 
 function buildWelcome() {
   if (fullAccessReview) return buildFullAccessReview("welcome", { header, footer, shell });
-  const body = `${header("subscribe", "Welcome")}
-  <article class="prose">
-    <p style="text-align:center;margin-bottom:22px">${wordmark("hero")}</p>
-    <h1>You are on the list</h1>
-    <p>The Monday brief lands once a week. Every fact sourced, every rumor labeled. Free. Nothing else to sign up for.</p>
-    <p style="margin-top:24px;text-align:center"><a class="tgw-cta" href="tracker.html">Open the tracker while you wait</a></p>
-  </article>
+  const body = `<main class="reader-welcome">
+    <p class="welcome-kicker">Welcome to Thai GL Weekly</p>
+    <h1>You’re subscribed.</h1>
+    <p>Thank you for confirming your email. Your free newsletter arrives every Monday morning.</p>
+    <section class="welcome-edition" aria-labelledby="next-edition">
+      <h2 id="next-edition">Next issue</h2>
+      <p><time data-next-issue>This coming Monday</time> <span>at 6:30 a.m. Eastern</span></p>
+      <a class="read-edition" data-current-issue href="/newsletter/">Read the current issue <span aria-hidden="true">→</span></a>
+    </section>
+    <p class="welcome-tip">Add <a href="mailto:hello@thaiglweekly.com">hello@thaiglweekly.com</a> to your contacts. If you don’t see the newsletter, check Promotions, Spam or Junk.</p>
+    <a class="welcome-tracker" href="/tracker.html">Explore the free Tracker <span aria-hidden="true">→</span></a>
+  </main>
   ${footer()}`;
   return shell({
-    title: "Welcome — Thai GL Weekly",
-    desc: "You are on the list.",
+    title: "You’re subscribed · Thai GL Weekly",
+    desc: "Welcome to Thai GL Weekly. Read the current issue and see when your next Monday edition arrives.",
     current: "subscribe",
+    extraHead: confirmationAssets,
+    showStamp: false,
+    showVideoModal: false,
     body,
   });
 }
@@ -1222,6 +1234,8 @@ const cssSrc = firstExisting([join(ROOT, "css/site.css"), join(ROOT, "site/css/s
 const jsSrc = firstExisting([join(ROOT, "js/site.js"), join(ROOT, "site/js/site.js")]);
 copyIfDifferent(cssSrc, join(outDir, "css/site.css"));
 copyIfDifferent(jsSrc, join(outDir, "js/site.js"));
+copyIfDifferent(join(ROOT, "js/newsletter-confirmation.js"), join(outDir, "js/newsletter-confirmation.js"));
+copyIfDifferent(join(ROOT, "welcome"), join(outDir, "welcome"));
 copyIfDifferent(join(ROOT, "js/tracker-extras.js"), join(outDir, "js/tracker-extras.js"));
 copyIfDifferent(join(ROOT, "js/reading-pilot.js"), join(outDir, "js/reading-pilot.js"));
 copyIfDifferent(join(ROOT, "css/feature-echoes.css"), join(outDir, "css/feature-echoes.css"));

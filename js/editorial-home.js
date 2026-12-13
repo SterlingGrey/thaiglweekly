@@ -25,6 +25,7 @@
   });
 
   const embed = document.querySelector('.home-signup .ml-embedded');
+  if (embed) import('./newsletter-confirmation.js?v=20261213');
   const help = document.getElementById('home-confirmation');
   if (help && embed) {
     const note = document.createElement('p');

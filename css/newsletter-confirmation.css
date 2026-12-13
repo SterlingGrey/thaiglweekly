@@ -1,9 +1,63 @@
-/* MailerLite success text must remain readable on the three dark signup panels. */
-.ml-form-successBody, .ml-form-successContent,
-.ml-form-successBody h4, .ml-form-successBody p,
-.ml-form-successBody span, .ml-form-successBody strong {
-  color: #f6f2e8 !important;
+/* Fallback for the provider's own message if the enhancement cannot run. */
+.ml-embedded .ml-form-embedContainer[id] .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent :is(h4,p,span,strong) {
+  color:#fff3dd !important;
 }
-.ml-form-successBody h4 { font-size: 1.25rem !important; line-height: 1.4 !important; }
-.ml-form-successBody p { font-size: 1rem !important; line-height: 1.6 !important; }
-.ml-form-successBody a { color: #f3cf79 !important; text-decoration: underline !important; }
+.ml-embedded .ml-form-embedContainer[id] .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent a { color:#f5d285 !important; }
+.ml-embedded .ml-form-successBody .ml-form-successContent { background:#43151a; padding:1rem; border-radius:12px; }
+
+/* Only replace the form and repeated directions after MailerLite accepts it. */
+body [data-check-inbox] > :is(.embed,.ml-embedded,.phone-only,.confirmation-note,.signup-rescue,
+  #signup-title,#signup-consent,#confirm-next-step,#home-confirmation,#signup-confirmation-note),
+body .signup[data-check-inbox]:not(#email-unlock) > :is(h2,.sub),
+body #email-unlock[data-check-inbox] > h3,
+body [data-check-inbox] > .confirmation-note + p,
+body [data-check-inbox] > #signup-confirmation-note + .small,
+body [data-check-inbox] > #signup-confirmation-note + .small + .small,
+body .signup-box[data-check-inbox] ~ section .steps { display:none !important; }
+
+body [data-check-inbox] .newsletter-status {
+  background:#43151a; color:#fff3dd; text-align:left; border-radius:14px;
+  box-sizing:border-box; width:100%; max-width:560px; margin:0;
+  padding:clamp(20px,4vw,30px); font:normal 17px/1.55 var(--body-copy,system-ui,sans-serif);
+}
+body[data-editorial="subscribe"] .signup[data-check-inbox] .newsletter-status {
+  padding:0; max-width:none; border-radius:0;
+}
+body [data-check-inbox] .newsletter-status:focus { outline:none; }
+body [data-check-inbox] .newsletter-status :is(summary,a):focus-visible { outline:2px solid #f5d285; outline-offset:3px; }
+body .newsletter-status .inbox-step, body .reader-welcome .welcome-kicker,
+body .reader-welcome .welcome-edition h2 {
+  display:flex; align-items:center; gap:10px; margin:0 0 12px;
+  color:#f5d285; font:700 12px/1.5 var(--body-copy,system-ui,sans-serif);
+  text-transform:uppercase; letter-spacing:.15em;
+}
+body .newsletter-status #inbox-title {
+  color:#fff3dd; margin:0 0 10px; font:600 clamp(30px,5vw,42px)/1.08 var(--headings,'Cormorant Garamond',Georgia,serif);
+  letter-spacing:-.025em; text-transform:none; text-wrap:balance;
+}
+body [data-check-inbox] .newsletter-status p, body [data-check-inbox] .newsletter-status strong {
+  margin:0; color:#fff3dd; font-size:inherit; line-height:1.55; text-align:left;
+}
+body [data-check-inbox] .newsletter-status details { border-top:1px solid #895251; margin:18px 0 0; padding-top:5px; font-size:16px; }
+body [data-check-inbox] .newsletter-status summary { padding:10px 0; cursor:pointer; font-weight:650; color:#f5d285; }
+body [data-check-inbox] .newsletter-status a { color:#f5d285 !important; text-decoration:underline; text-underline-offset:3px; }
+
+body .reader-welcome {
+  box-sizing:border-box; max-width:690px; padding:clamp(36px,6vw,80px) clamp(20px,4vw,40px);
+  margin:auto; font:18px/1.6 var(--body-copy); color:var(--text);
+}
+body .reader-welcome .welcome-kicker { color:var(--gold-ink); }
+body .reader-welcome h1 { margin:0 0 14px; font:600 clamp(32px,9vw,68px)/1 var(--headings); color:var(--wine-deep); letter-spacing:-.035em; }
+body .reader-welcome p { margin:0; }
+body .reader-welcome a { color:var(--wine); font-weight:650; text-underline-offset:4px; overflow-wrap:anywhere; }
+body .reader-welcome .welcome-edition {
+  padding:clamp(22px,4vw,34px); margin:24px 0; border-radius:16px; color:#fff3dd; background:var(--wine-deep);
+}
+body .reader-welcome time { display:block; text-wrap:balance; font:600 clamp(23px,6.4vw,42px)/1.1 var(--headings); letter-spacing:-.02em; margin-bottom:6px; }
+body .reader-welcome .read-edition {
+  display:inline-block; margin-top:20px; background:#f5d285; color:#381215;
+  padding:13px 20px; border-radius:40px; font-size:16px; text-decoration:none;
+}
+body .reader-welcome .read-edition:hover { background:#ffe4ac; }
+body .reader-welcome .welcome-tip { color:var(--muted-ink); font-size:16px; }
+body .reader-welcome .welcome-tracker { display:inline-block; margin-top:10px; padding:10px 0; font-size:16px; }
