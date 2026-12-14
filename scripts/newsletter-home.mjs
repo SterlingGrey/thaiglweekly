@@ -609,7 +609,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     <div class="section-head">
       <div>
         <p class="kicker">Sterling Grey · Books</p>
-        <h2 class="serif">Thai GL Weekly Originals</h2>
+        <h2 class="serif">Thai GL Weekly Originals</h2><p style="margin:0 0 24px"><a href="/listen/" style="color:inherit;font-weight:600">Listen to Steph read the openings →</a></p>
       </div>
       <a class="more" href="originals.html">All books &amp; free chapters →</a>
     </div>

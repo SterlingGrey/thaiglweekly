@@ -7,7 +7,7 @@ import { readBeaconToken } from './beacon-token.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const loader = 'js/site-analytics.js';
 const script = /<script\b[^>]*\bsrc\s*=\s*["'](?:https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js|\/js\/site-analytics\.js)(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi;
-const directories = ['essays', 'fact-vs-fiction', 'newsletter', 'originals', 'shop', 'shows', 'unspoken'];
+const directories = ['essays', 'fact-vs-fiction', 'newsletter', 'originals', 'listen', 'shop', 'shows', 'unspoken'];
 const rootPages = /^(?:index|audience|corrections|next-watch|one-in-a-hundred|originals|privacy|refund|subscribe|terms(?:-of-surrender(?:-opening)?)?|the-ledger-and-the-rose|tide-and-shadow(?:-echoes)?|tracker(?:-classic|2)?|welcome)\.html$/;
 
 export function normalize(html, path, token) {

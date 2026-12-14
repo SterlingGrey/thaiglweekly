@@ -32,7 +32,7 @@ const rootPages = [
   'tide-and-shadow-echoes.html', 'tide-and-shadow.html', 'welcome.html',
 ];
 const publicDirectories = [
-  'essays', 'fact-vs-fiction', 'newsletter', 'originals', 'shop', 'shows', 'unspoken',
+  'essays', 'fact-vs-fiction', 'newsletter', 'originals', 'listen', 'shop', 'shows', 'unspoken',
 ];
 const stylesheet = 'css/site-navigation.css';
 const mobileAssets = '<link rel="stylesheet" href="/css/compact-menu.css">\n<script defer src="/js/compact-menu.js"></script>';
