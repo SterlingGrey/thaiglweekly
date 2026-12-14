@@ -274,6 +274,13 @@ export function newsletterHome(beacon = "", catalog) {
   .story.lead a.read{color:var(--gold-bright)}
 
   /* ---------- Books ---------- */
+  .paper-pack{margin-top:24px;display:flex;align-items:center;gap:24px;padding:18px clamp(18px,3vw,36px);background:#38151e;color:#fff3db;text-decoration:none;border-radius:var(--radius)}
+  .paper-pack img{width:58px;height:96px;object-fit:cover;border:1px solid #d3ad76;border-radius:6px}
+  .paper-pack strong{display:block;font:normal clamp(23px,2.4vw,35px)/1.16 Georgia,serif;letter-spacing:-.035em;color:#fff3db}
+  .paper-pack span{color:#f4d3a0;font-size:15px}
+  .paper-pack b{margin-left:auto;color:#ffdfa5;white-space:nowrap}
+  .paper-pack:hover b{text-decoration:underline}
+  @media(max-width:720px){.paper-pack{display:grid;grid-template-columns:auto 1fr;gap:6px 15px}.paper-pack img{grid-row:span 2}.paper-pack b{margin:0;font-size:14px}.paper-pack span{font-size:13px}}
   .book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
   .book{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
   .book .cover{background:#191013;display:flex;justify-content:center;padding:28px 28px 0}
@@ -652,6 +659,11 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
         </div>
       </article>
     </div>
+    <a class="paper-pack" href="/shop/wallpapers/">
+      <img src="/shop/wallpapers/art/03.webp" alt="" loading="lazy" width="58" height="96">
+      <span><strong>The Ledger and the Rose wallpapers</strong>Ten designs for your phone and tablet · $5 USD</span>
+      <b>Preview the pack →</b>
+    </a>
   </div>
 </section>
 
