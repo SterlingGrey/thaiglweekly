@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-13T19:18:19.066591+00:00",
-  "scope": "Sunday afternoon focused official-source review after Bangkok late-evening slot. Main/live catalog matched. Direct iQIYI album metadata confirms full Love Bound EP6/8, order6/episodeType0/VIP_MARK and dedicated URL; generic web extraction still EP5. Publish confirmed EP6 independently of pending titles; retain existing dated rows.",
+  "checkedAt": "2026-12-14T13:24:59.302736+00:00",
+  "scope": "Monday morning focused official-source review. Pending Sunday Pages49152465743 confirmed successful; live mainJSON/classic matched and Love Bound dedicatedEP6 reconfirmed. Direct WeTV Love on Hire playlist now fullEP10Express/EP2–9VIP with separateEP10teaser. Publish confirmed Express addition; existing dated rows retained.",
   "open": [
-    "Love Bound EP6 full/VIP confirmed; exact episode3–6 timestamps, country playback/subtitles untested. Generic extraction staleEP5 does not establish removal.",
-    "Other airing titles/near premieres/archive outside pass; prior Built in Love edition-count conflict retained. Catalog-wide verified_at remains 2026-10-22."
+    "Love on Hire EP10 Express does not establish regular VIP release or broadcast finale timestamp; teaser separate. Country playback/subtitles untested.",
+    "Love Bound EP6 live correction closed; other titles/near premieres/archive outside pass. Prior Built in Love edition-count conflict retained. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
