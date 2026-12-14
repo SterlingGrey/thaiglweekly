@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-14T13:24:59.302736+00:00",
-  "scope": "Monday morning focused official-source review. Pending Sunday Pages49152465743 confirmed successful; live mainJSON/classic matched and Love Bound dedicatedEP6 reconfirmed. Direct WeTV Love on Hire playlist now fullEP10Express/EP2–9VIP with separateEP10teaser. Publish confirmed Express addition; existing dated rows retained.",
+  "checkedAt": "2026-12-14T19:25:55.500829+00:00",
+  "scope": "Monday afternoon partial official-source review. Main/live catalog matched. Direct WeTV reconfirms Love on Hire fullEP10Express/EP2–9VIP and Built in Love fullEP9Express/EP2–8VIP. Love Bound dedicated fullEP6 page reconfirmed. Morning correction already live; no new confirmed catalog change.",
   "open": [
-    "Love on Hire EP10 Express does not establish regular VIP release or broadcast finale timestamp; teaser separate. Country playback/subtitles untested.",
-    "Love Bound EP6 live correction closed; other titles/near premieres/archive outside pass. Prior Built in Love edition-count conflict retained. Catalog-wide verified_at remains 2026-10-22."
+    "Express access does not establish regular VIP release or exact finale timestamp. Full episodes and separate teasers remain distinct; country playback/subtitles untested.",
+    "Built in Love nine-versus-ten edition/broadcast count conflict retained; other airing titles/near premieres/archive outside partial pass. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
