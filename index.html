@@ -171,7 +171,7 @@
   .hero-figure .frame{
     border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);
     border:1px solid rgba(247,235,217,.25);
-    aspect-ratio:2160/2700;background:#101418;
+    aspect-ratio:1280/1600;background:#101418;
   }
   .hero-figure .frame a{display:block;width:100%;height:100%;outline-offset:-5px}
   .hero-figure img{width:100%;height:100%;object-fit:cover}
@@ -197,6 +197,18 @@
   .story p{margin:0;color:var(--ink-soft);font-size:16px}
   .story a.read{margin-top:auto;padding-top:8px;font-weight:700;font-size:15.5px;text-decoration:none}
   .story a.read:hover{text-decoration:underline}
+  .story .film-link{display:block;text-decoration:none;color:inherit}
+  .film-still{display:block;position:relative;margin:-26px -26px 16px}
+  .film-still img{width:100%;display:block;border-radius:var(--radius) var(--radius) 0 0;aspect-ratio:16/9;height:auto}
+  .film-still::after{content:"";position:absolute;inset:auto auto 10px 12px;width:36px;height:36px;border-radius:50%;background:#43151aed;border:1px solid #f8e2ad}
+  .film-still::before{content:"";position:absolute;bottom:22px;left:27px;border:7px solid transparent;border-left:11px solid #fff4df;z-index:1}
+  .story .film-link:hover .film-label{text-decoration:underline}
+  .issue-player{width:min(900px,96vw);box-sizing:border-box;border:1px solid #ac845c;border-radius:14px;color:#fff4df;background:#351016;padding:0}
+  .issue-player::backdrop{background:rgb(18 7 10 / .8)}
+  .issue-player .player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+  .issue-player button{font:inherit;border:1px solid #b68963;border-radius:26px;min-height:44px;padding:0 16px;color:#fff4df;cursor:pointer;background:transparent}
+  .issue-player video{display:block;width:100%;aspect-ratio:16/9;max-height:68dvh;background:#100a0b}
+  .issue-player a{display:inline-flex;align-items:center;color:#f9d688;min-height:48px;margin:0 16px}
   .story.lead{grid-column:span 2;background:var(--maroon);color:var(--maroon-ink);border-color:var(--maroon)}
   .story.lead .meta{color:var(--gold-bright)}
   .story.lead h3{font-size:clamp(30px,3vw,40px)}
@@ -453,27 +465,27 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
 
 <main id="main-content" tabindex="-1">
 <!-- Weekly editorial lead and newsletter signup -->
-<section class="hero" id="subscribe" aria-labelledby="home-title">
+<section class="hero" id="subscribe" aria-labelledby="home-title" style="--focus:4%;--second:.74em">
   <div class="wrap">
     <div>
       <p class="kicker">
         <span class="wide-only">Thai GL Weekly · Featured</span>
-        <span class="phone-only">The Monday feature <time datetime="2026-12-07">7 Dec 2026</time></span>
+        <span class="phone-only">The Monday feature <time datetime="2026-12-14">14 Dec 2026</time></span>
       </p>
-      <h1 id="home-title">Freen Sarocha, <span class="subline">on Her Own Terms</span></h1>
-      <p class="lede">From Gap: The Series and The Loyal Pin to Valentino and her own company, Freen Sarocha is taking charge of what comes next.</p>
+      <h1 id="home-title">Becky Armstrong, <span class="subline">in Command of the Frame</span></h1>
+      <p class="lede">From Thai GL and Nanno to her debut EP and first world tour, Becky Armstrong has widened the frame around her work.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="/essays/freen-on-her-own-terms/">
-          <span class="wide-only">Read the Freen feature</span>
+        <a class="btn btn-gold" href="/essays/becky-in-command-of-the-frame/">
+          <span class="wide-only">Read the Becky feature</span>
           <span class="phone-only">Read the feature</span>
           <svg class="phone-only" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
         </a>
         <span class="phone-only read-time"><svg class="phone-only" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 11-20 0 10 10 0 0120 0M12 6v6l4 2"/></svg>7 min read</span>
         <div class="issue-row">
-          <a class="hero-issue" href="newsletter/issue-014/">
-            <span class="wide-only">Read Issue 014</span>
+          <a class="hero-issue" href="newsletter/issue-015/">
+            <span class="wide-only">Read Issue 015</span>
             <svg class="phone-only" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0-3-1.5-6-1.5-9 0zM12 4.5v15"/></svg>
-            <span class="phone-only">Issue 014</span>
+            <span class="phone-only">Issue 015</span>
           </a>
           <a class="hero-issue" href="/tracker.html">
             <span class="wide-only">Open the free Tracker</span>
@@ -500,9 +512,9 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     </div>
     <figure class="hero-figure">
       <div class="frame">
-        <a href="/essays/freen-on-her-own-terms/"><img src="assets/homepage/freen-vogue.jpg" alt="Portrait of Freen Sarocha resting her chin on her hands beneath the Vogue masthead" width="2160" height="2700" fetchpriority="high"></a>
+        <a href="/essays/becky-in-command-of-the-frame/"><img src="assets/becky-feature/becky-vogue-thailand.jpg" alt="Becky Armstrong in a red dress beside a ship’s wheel" width="1280" height="1600" fetchpriority="high"></a>
       </div>
-      <figcaption>Freen Sarocha in a Vogue portrait.</figcaption>
+      <figcaption>Becky Armstrong, photographed by @keny___v for Vogue Thailand.</figcaption>
     </figure>
   </div>
 </section>
@@ -512,26 +524,37 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     <div class="section-head">
       <div>
         <p class="kicker">This week</p>
-        <h2 class="serif" id="issue-title">Issue 014 · Monday 7 December</h2>
+        <h2 class="serif" id="issue-title">Issue 015 · Monday 14 December</h2>
       </div>
       <a class="more" href="newsletter/">Browse all issues →</a>
     </div>
     <div class="story-grid">
       <article class="story lead">
         <p class="meta">The newsletter</p>
-        <h3 class="serif">Thai GL to watch. Stories to come back to.</h3>
-        <p>Steph opens the issue with a look at what’s coming up, including the December 9 release of Terms of Surrender and the launch giveaway.</p>
-        <a class="read" href="newsletter/issue-014/">Read Issue 014 →</a>
+        <h3 class="serif">Becky Armstrong, in command of the frame</h3>
+        <p>The full Becky feature, Steph’s opening note and the week’s viewing diary.</p>
+        <a class="read" href="newsletter/issue-015/">Read Issue 015 →</a>
       </article><article class="story">
         <p class="meta">The viewing guide</p>
-        <h3 class="serif">Choose your kind of tension</h3>
-        <p>Six shows to explore, from Buy My Boss to Love Bound, plus the week ahead.</p>
-        <a class="read" href="newsletter/issue-014/#viewing-guide">See the weekly guide →</a>
+        <h3 class="serif">This week’s viewing diary</h3>
+        <p>Official viewing links for Buy My Boss, Built in Love and Under Her Rules.</p>
+        <a class="read" href="newsletter/issue-015/#viewing-guide">See the weekly guide →</a>
       </article><article class="story">
-        <p class="meta">This week on video</p>
-        <h3 class="serif">A welcome from Steph</h3>
-        <p>A 40-second look at release week, the giveaway, and where to meet Anin and Lin.</p>
-        <a class="read" href="newsletter/issue-014/welcome/">Watch Steph’s welcome →</a>
+        <a class="film-link" data-welcome href="newsletter/issue-015/welcome/" aria-label="Watch the welcome">
+          <span class="film-still"><img loading="lazy" src="/assets/newsletter/issue-015/kitchen.jpg" width="1200" height="675" alt=""></span>
+          <span class="meta film-label">Video · 1:02</span>
+        </a>
+        <h3 class="serif">A welcome from Steph and Dao</h3>
+        <p>Join us in the kitchen for Becky’s cover story and a first look at the free site updates.</p>
+        <a class="read" data-welcome href="newsletter/issue-015/welcome/">Watch the welcome →</a>
+        <dialog class="issue-player" aria-label="A welcome from Steph and Dao">
+          <form class="player-top" method="dialog"><strong>A welcome from Steph and Dao</strong><button autofocus>Close</button></form>
+          <video controls playsinline preload="none" poster="/assets/newsletter/issue-015/kitchen.jpg" aria-label="A welcome from Steph and Dao">
+            <source src="/assets/newsletter/issue-015/welcome.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="/assets/newsletter/issue-015/welcome.en.vtt">
+          </video>
+          <a href="newsletter/issue-015/welcome/">Full player and transcript →</a>
+        </dialog>
       </article>
     </div>
     <nav class="week-links" aria-label="This week’s schedule and events">

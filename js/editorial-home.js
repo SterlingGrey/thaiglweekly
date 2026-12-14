@@ -1,4 +1,24 @@
 (() => {
+  // The link remains a complete viewing page without dialog support.
+  for (const panel of document.querySelectorAll('.issue-player')) {
+    if (typeof panel.showModal !== 'function') continue;
+    const player = panel.querySelector('video');
+    let opener;
+    for (const link of panel.closest('article').querySelectorAll('a[data-welcome]')) {
+      link.addEventListener('click', event => {
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        opener = link;
+        panel.showModal();
+        event.preventDefault();
+        player.play().catch(() => { /* Native controls remain available. */ });
+      });
+    }
+    panel.addEventListener('close', () => {
+      player.pause();
+      opener?.focus({ preventScroll: true });
+    });
+  }
+
   const language = document.getElementById('language-menu');
   const languagePanel = document.getElementById('translatePanel');
 
