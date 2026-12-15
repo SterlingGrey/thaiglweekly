@@ -7498,10 +7498,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/mdOlxH11WnQ/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "mdOlxH11WnQ",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/twenty-three-five-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://en.wikipedia.org/wiki/23.5",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       },
       "availability_note": "Official GMMTV YouTube episodes carry English subtitles. Netflix availability was announced for eleven Southeast Asian countries."
     },
@@ -7690,10 +7690,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/Xg2DxxEfZ80/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "Xg2DxxEfZ80",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/apple-my-love-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.imdb.com/title/tt33255388/",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Kongthup Production."
       }
     },
     {
@@ -8947,10 +8947,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/pRwnrbPJFRU/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "pRwnrbPJFRU",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/love-senior-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://pt.wikipedia.org/wiki/Ficheiro:Love_Senior_poster.jpg",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Star Hunter Entertainment and GMM25/WeTV."
       },
       "wrap_note": "Premiered 8 Nov 2023; finale aired 10 Jan 2024."
     },
