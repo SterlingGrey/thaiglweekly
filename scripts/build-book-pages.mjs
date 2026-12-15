@@ -10,7 +10,7 @@ const files = ['originals.html', 'the-ledger-and-the-rose.html', 'tide-and-shado
   'terms-of-surrender-opening.html', 'one-in-a-hundred.html',
   'book-pages.css', 'book-pages.js', 'css/originals.css', 'css/newsletter-confirmation.css',
   'css/art-blocks.css', 'js/free-tracker-access.js'];
-for (const file of [...files, 'originals', 'downloads']) {
+for (const file of [...files, 'originals', 'downloads', 'listen']) {
   const source = join(root, file), target = join(out, file);
   if (!existsSync(source)) throw new Error(`Missing book-page source: ${file}`);
   if (source === target) continue;
