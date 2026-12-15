@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UNSPOKEN · Becky Armstrong’s World Tour | Thai GL Weekly</title>
-  <meta name="description" content="Becky Armstrong opened UNSPOKEN in Manila. Read our report from opening night, find the next tour dates and download the free Runaway magazine.">
+  <meta name="description" content="Download the free 15-page Manila magazine from Becky Armstrong’s UNSPOKEN opening night, read the concert report and follow the tour city by city.">
   <link rel="canonical" href="https://thaiglweekly.com/unspoken/">
   <link rel="icon" href="/assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UNSPOKEN · Becky Armstrong’s World Tour">
   <meta property="og:url" content="https://thaiglweekly.com/unspoken/">
-  <meta property="og:description" content="Becky Armstrong opened UNSPOKEN in Manila. Read our report from opening night and find the next tour dates.">
+  <meta property="og:description" content="Download Thai GL Weekly’s free 15-page magazine from Becky Armstrong’s opening night in Manila. Read the dispatch and find the next tour dates.">
   <meta property="og:image" content="https://thaiglweekly.com/assets/social/home-v1.png">
   <meta property="og:image:alt" content="Thai GL Weekly, free Monday newsletter and Tracker">
   <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,7 @@
     .nav,.actions{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
     .nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
     .hero{background:radial-gradient(ellipse at 80% 85%,#6e2940 0,transparent 60%),#240f19;color:var(--paper)}
-    .hero .wrap{display:grid;grid-template-columns:1.3fr minmax(0,1fr);gap:clamp(26px,7vw,96px);align-items:center;padding-block:clamp(32px,6vw,76px)}
+    .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(26px,7vw,96px);align-items:end;padding-block:clamp(32px,6vw,76px)}
     .eyebrow{margin:0 0 14px;text-transform:uppercase;font-size:12px;letter-spacing:.19em;font-weight:750}
     .hero .eyebrow{color:var(--gold)}
     .hero h1{font-weight:400;font-size:clamp(38px,7.2vw,98px);letter-spacing:-.045em}
@@ -40,11 +40,22 @@
     .intro{max-width:42ch;margin:0 0 26px;color:#f0dce0;font-size:clamp(16px,2vw,19px)}
     .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;border-radius:8px;background:var(--wine);color:#fff7e9;text-decoration:none;font-weight:750}
     .hero a{color:var(--gold)}
-    .hero .button{background:var(--gold);color:#29121c}
-    figure{margin:0}
-    .hero img{border-radius:14px;border:1px solid #f2ca8466;box-shadow:0 18px 50px #14070e88}
-    figcaption{margin-top:9px;font-size:13px}
-    .hero figcaption{color:#f1d1c7}
+    .hero .actions{align-self:start}
+    .hero .actions a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+    .hero .actions a:focus-visible{outline-color:var(--gold)}
+    .issue{grid-column:2;grid-row:1/3;align-self:center;min-width:0;scroll-margin-top:5rem;background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 18px 50px #14070e66;text-align:center}
+    .issue-head,.issue-body{padding:clamp(22px,3vw,34px)}
+    .issue .eyebrow{color:#773045;margin-bottom:10px}
+    .issue h2{font-size:clamp(54px,7vw,88px);font-weight:400;letter-spacing:-.055em;color:var(--wine)}
+    .issue-head p:last-child{margin:10px 0 0;font-size:15px}
+    .issue-body{border-top:1px dashed #b79a83;padding-block:22px}
+    .issue .button{width:100%;gap:10px;background:var(--wine);color:var(--light);line-height:1.35;min-height:50px}
+    .issue .button:hover,.report .button:hover{background:#742c40}
+    .issue .button svg{flex:none}
+    .issue-body p{margin:10px 0 0;color:#68414c;font-size:14px}
+    .issue-body p a{color:#6b2334;font-weight:650;display:inline-block;padding:4px}
+    .report .button{line-height:1.4;text-align:center}
+    .dispatch .button{margin-top:16px}
     .section{padding:clamp(38px,6vw,72px) 0}
     .section .eyebrow{color:#773045}
     .schedule{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--edge)}
@@ -65,7 +76,7 @@
     .dispatch p:last-child{margin-bottom:0}
     .dispatch a{font-weight:650}
     .foot .wrap{padding-block:24px}
-    @media(max-width:740px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero figure{width:100%;max-width:430px}.stop{grid-template-columns:minmax(95px,.6fr) 1fr}.stop a{justify-self:start;grid-column:2}.report{grid-template-columns:1fr}.report img{max-width:220px}}
+    @media(max-width:740px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:26px}.hero .intro{margin-bottom:0}.hero .actions{gap:0 16px}.issue{grid-area:auto;width:100%;max-width:480px;justify-self:center}.stop{grid-template-columns:minmax(95px,.6fr) 1fr}.stop a{justify-self:start;grid-column:2}.report{grid-template-columns:1fr}.report img{max-width:220px}}
   </style>
 <link rel="stylesheet" href="/css/site-navigation.css">
 <link rel="stylesheet" href="/css/compact-menu.css">
@@ -98,21 +109,31 @@
       <div>
         <p class="eyebrow">Becky Armstrong · First World Tour</p>
         <h1 id="tour-title">UNSPOKEN</h1>
-        <p class="subtitle">From Manila, onwards.</p>
-        <p class="intro">Follow Becky Armstrong’s first world tour city by city. Read our opening-night dispatch from Manila, find the next stop and download our free Runaway magazine.</p>
-        <div class="actions"><a class="button" href="#manila-report">Read the Manila dispatch</a><a href="#schedule">See the tour dates</a><a href="#runaway">Read our Runaway coverage</a></div>
+        <p class="subtitle">Opening night in Manila</p>
+        <p class="intro">From the airport welcome to the last song among her Angels, relive Becky Armstrong’s first night on tour in our free Manila magazine.</p>
       </div>
-      <figure>
-        <img src="/assets/homepage/runaway-bangkok-stage.webp" alt="Becky Armstrong makes a heart with her hands at the end of the white runway at ICONSIAM Hall." width="720" height="900" fetchpriority="high">
-        <figcaption>From our Runaway coverage · Bangkok, 29 November 2026</figcaption>
-      </figure>
+      <article class="issue" id="manila-magazine" aria-labelledby="manila-magazine-title">
+        <div class="issue-head">
+          <p class="eyebrow">Thai GL Weekly · Tour magazine</p>
+          <h2 id="manila-magazine-title">Manila</h2>
+          <p>Samsung Hall · <time datetime="2026-12-13">13 December 2026</time></p>
+        </div>
+        <div class="issue-body">
+          <a class="button" href="/downloads/unspoken-manila-2026-12-13.pdf" aria-label="Download the free PDF of the Manila magazine" download>
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            Download the free PDF
+          </a>
+          <p>15 pages · 21.3 MB · <a href="/downloads/unspoken-manila-2026-12-13.pdf" aria-label="Open the Manila PDF in your browser">Open PDF</a></p>
+        </div>
+      </article>
+      <div class="actions"><a href="#manila-report">Read the dispatch</a><a href="#schedule">Tour dates</a><a href="#runaway">Runaway magazine</a></div>
     </div></section>
     <section class="section wrap" id="schedule" aria-labelledby="schedule-title">
       <p class="eyebrow">December 2026 – January 2027</p>
       <h2 id="schedule-title">Tour dates</h2>
       <p>After Manila, the next stop is Mexico City on January 15, 2027. Check the <a href="https://beckyunspokentour.com/">official tour site</a> for changes and additional cities.</p>
       <ol class="schedule">
-        <li class="stop" id="manila"><time datetime="2026-12-13">13 Dec 2026</time><div><strong>Manila, Philippines</strong>Samsung Hall, SM Aura Premier</div><a href="#manila-report">Opening-night report ↓</a></li>
+        <li class="stop" id="manila"><time datetime="2026-12-13">13 Dec 2026</time><div><strong>Manila, Philippines</strong>Samsung Hall, SM Aura Premier</div><a href="#manila-report">Report &amp; free PDF ↓</a></li>
         <li class="stop"><time datetime="2027-01-15">15 Jan 2027</time><div><strong>Mexico City, Mexico</strong>Auditorio BB</div><a aria-label="Mexico City event details on Boletia" href="https://becky-unspoken-first-tour-cdmx.boletia.com/">Event details ↗</a></li>
         <li class="stop"><time datetime="2027-01-17">17 Jan 2027</time><div><strong>Guadalajara, Mexico</strong>Teatro Moncayo, Zapopan</div><a aria-label="Guadalajara event details on Ticketmania" href="https://www.ticketmania.mx/events/rebecca-armstrong-en-zapopan">Event details ↗</a></li>
         <li class="stop"><time datetime="2027-01-20">20 Jan 2027</time><div><strong>Lima, Peru</strong>Auditorio del Pentagonito</div><a aria-label="Lima event details via the official tour site" href="https://beckyunspokentour.com/">Tour listing ↗</a></li>
@@ -130,6 +151,7 @@
           <p class="eyebrow">Manila · Opening night<br>Filed <time datetime="2026-12-14">14 December 2026</time></p>
           <h3 id="manila-title">A little bit of home for Becky in Manila</h3>
           <p class="credit">Reporting by Rocky<br>Additional reporting by Scout</p>
+          <a class="button" href="/downloads/unspoken-manila-2026-12-13.pdf" download>Download the free Manila PDF</a>
         </div>
         <div>
           <p>For the first song of her first world tour, Becky Armstrong brought along a little living room. A reading lamp stood at one end of the sofa, a guitar at the other. Behind her, roses framed the title of the song, <a href="https://x.com/lunariglobal/status/2132039866204774768">“Skin.”</a></p>
@@ -146,7 +168,10 @@
           <p class="eyebrow">Before the tour · Bangkok · 29 November 2026</p>
           <h3>Runaway: One night in Bangkok</h3>
           <p>Becky’s birthday concert at ICONSIAM Hall gave Bangkok an early listen to songs from <em>UNSPOKEN</em>. Our eight-page special takes you down the white runway and through the 14-song set, with photographs from the night.</p>
-          <a class="button" href="/downloads/runaway-bangkok-2026-11-29.pdf" download>Download the free Runaway PDF</a>
+          <div class="actions">
+            <a class="button" href="/downloads/runaway-bangkok-2026-11-29.pdf" download>Download the free Runaway PDF</a>
+            <a href="/assets/homepage/runaway-bangkok-stage.webp">View the Bangkok stage photo</a>
+          </div>
         </div>
       </article>
     </div></section>
