@@ -8,7 +8,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const books = ['the-ledger-and-the-rose', 'terms-of-surrender', 'material-breach'];
+const books = ['the-ledger-and-the-rose', 'terms-of-surrender', 'material-breach', 'tide-and-shadow'];
 
 function imageTags(html, slug) {
   const tags = {};
@@ -20,9 +20,9 @@ function imageTags(html, slug) {
   return tags;
 }
 
-test('Ledger titles share distinct full-size covers, including after a metadata rebuild', t => {
+test('Book pages share distinct full-size covers, including after a metadata rebuild', t => {
   // Standalone pages are checked in and also processed in place during root builds.
-  const out = mkdtempSync(join(tmpdir(), 'ledger-previews-'));
+  const out = mkdtempSync(join(tmpdir(), 'book-previews-'));
   t.after(() => rmSync(out, { recursive: true, force: true }));
   const cards = new Set();
   for (const slug of books) {
@@ -37,7 +37,8 @@ test('Ledger titles share distinct full-size covers, including after a metadata 
     assert.equal(tags['og:image'], 'https://thaiglweekly.com/' + asset);
     assert.equal(tags['twitter:image'], tags['og:image']);
     assert.equal(tags['twitter:image:alt'], tags['og:image:alt']);
-    assert.ok(tags['og:image:alt'].toLowerCase().startsWith(slug.replaceAll('-', ' ')));
+    const title = slug === 'tide-and-shadow' ? 'Tide &amp; Shadow' : slug.replaceAll('-', ' ');
+    assert.ok(tags['og:image:alt'].toLowerCase().startsWith(title.toLowerCase()));
     writeFileSync(join(out, file), html.replace(/<!-- SOCIAL PREVIEW START -->[\s\S]*?<!-- SOCIAL PREVIEW END -->/, ''));
   }
   assert.equal(cards.size, books.length);

@@ -15,6 +15,7 @@ const descriptions={
  newsletter:'Read a complete Thai GL Weekly issue before you join the free Monday email.',
  essays:'Essays by Sterling Grey on Thai GL, the performances and the stories that stay with us.'};
 const bookCovers = {
+  "tide-and-shadow.html": "Tide & Shadow by Sterling Grey. An offshore research station glows blue and gold in a storm.",
   "the-ledger-and-the-rose.html": "The Ledger and the Rose by Sterling Grey. A red rose and a fountain pen lie across a dark ledger.",
   "terms-of-surrender.html": "Terms of Surrender by Sterling Grey. A thorny red rose curls over a redacted ledger and a signature.",
   "material-breach.html": "Material Breach by Sterling Grey. A dark red rose crosses a torn ledger revealing Phang Nga Bay.",
