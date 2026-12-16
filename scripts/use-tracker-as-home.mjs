@@ -46,7 +46,7 @@ const catalog = JSON.parse(readFileSync(join(ROOT, "data/series.json"), "utf8"))
 const beacon = readFileSync(join(OUT, "tracker.html"), "utf8").match(/<script defer src="https:\/\/static\.cloudflareinsights\.com[\s\S]*?<\/script>/)?.[0] || "";
 writeFileSync(join(OUT, "index.html"), newsletterHome(beacon, catalog));
 if (OUT !== ROOT) {
-  for (const asset of ["js/editorial-home.js", "css/mobile-cover.css"]) {
+  for (const asset of ["js/editorial-home.js", "css/mobile-cover.css", "css/home-books.css"]) {
     copyFileSync(join(ROOT, asset), join(OUT, asset));
   }
 }

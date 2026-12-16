@@ -1,0 +1,60 @@
+/* The series and its reading links share one shelf. */
+.book-grid.series-row {
+  grid-template-columns: repeat(auto-fit, minmax(min(226px, 100%), 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+.series-row .book { min-width: 0; }
+.series-row .cover { padding: 0; }
+.series-row .cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 25 / 37;
+  object-fit: cover;
+  border-radius: 0;
+}
+.series-row .body { padding: clamp(16px, 1.6vw, 24px); }
+.series-row .links { gap: 7px; padding-top: 8px; }
+.series-row .links a { justify-content: center; padding: 7px 12px; }
+.sample-links.series-samples { align-items: center; gap: 0 22px; margin: 12px 0 16px; }
+.series-samples span { margin-left: auto; color: var(--ink-soft); font-size: 13px; }
+.book-strip {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.book-strip img { width: 76px; height: auto; border-radius: 4px; }
+.book-strip h3 { font-size: 26px; line-height: 1.14; margin: 0 0 4px; }
+.book-strip p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+.book-strip .links { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 14px; font-weight: 700; }
+.book-strip .links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 780px) {
+  .book-grid.series-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .series-row .body { padding: 12px; }
+  .series-row .status { font-size: 11px; letter-spacing: .07em; }
+  .series-row .book h3 { font-size: clamp(20px, 4.5vw, 26px); }
+  .series-row .book p:not(.status) { font-size: 14px; line-height: 1.45; }
+  .series-row .links a { width: 100%; font-size: 14px; padding: 7px 4px; }
+  .series-row .book:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .series-row .book:last-child:nth-child(odd) .cover { background: transparent; }
+  .series-samples span { width: 100%; margin: 6px 0 2px; }
+  .book-strip { padding: 12px; align-items: start; gap: 14px; }
+  .book-strip img { width: 64px; }
+}
+@media (max-width: 365px) {
+  .book-grid.series-row { gap: 8px; }
+  .series-row .body { padding: 10px 8px; }
+  .series-row .book h3 { font-size: 19px; }
+  .series-row .links a { font-size: 13px; }
+}
+@media (max-width: 620px) {
+  #books a { scroll-margin-bottom: 96px; }
+}

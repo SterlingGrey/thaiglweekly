@@ -444,6 +444,7 @@ export function newsletterHome(beacon = "", catalog) {
   }
 </style>
 <link rel="stylesheet" href="/css/mobile-cover.css">
+<link rel="stylesheet" href="/css/home-books.css">
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2598833');
 if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-week','#runaway','#books','#tracker','#hosts','#footer','#tonight'].includes(location.hash)) {
@@ -613,52 +614,51 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
       </div>
       <a class="more" href="originals.html">All books &amp; free chapters →</a>
     </div>
-    <div class="book-grid">
+    <div class="book-grid series-row">
       <article class="book">
         <div class="cover"><img src="assets/homepage/ledger-and-the-rose.webp" alt="Cover of The Ledger and the Rose by Sterling Grey" width="640" height="947" loading="lazy" /></div>
         <div class="body">
-          <p class="status">Out now</p>
+          <p class="status">Book One · Out now</p>
           <h3 class="serif"><a href="the-ledger-and-the-rose.html">The Ledger and the Rose</a></h3>
-          <p>Rival attorneys Anin and Lin, a financial-fraud case, and a slow burn neither of them billed for. Book One of the series.</p>
-          <p class="price">Kindle $2.99 · Paperback $9.99</p>
-          <div class="links">
-            <a href="https://www.amazon.com/dp/B0HR9TVZK7">Kindle</a>
-            <a href="https://www.amazon.com/dp/B0HRB4PT9Q">Paperback</a>
-            <a href="https://books.apple.com/us/book/the-ledger-and-the-rose/id6833503045">Apple Books</a>
-          </div>
+          <p>Two rival lawyers. One case. An attraction neither can afford.</p>
+          <p class="price">Ebook $2.99 · Paperback $9.99</p>
+          <div class="links"><a href="https://www.amazon.com/dp/B0HR9TVZK7">Kindle</a><a href="https://books.apple.com/us/book/the-ledger-and-the-rose/id6833503045">Apple Books</a><a href="https://www.amazon.com/dp/B0HRB4PT9Q">Paperback</a></div>
         </div>
       </article>
       <article class="book">
         <div class="cover"><img src="assets/homepage/terms-of-surrender.webp" alt="Cover of Terms of Surrender by Sterling Grey" width="640" height="947" loading="lazy" /></div>
         <div class="body">
-          <p class="status">Out now</p>
+          <p class="status">Book Two · Out now</p>
           <h3 class="serif"><a href="terms-of-surrender.html">Terms of Surrender</a></h3>
-          <p>Book Two of The Ledger and the Rose. Anin and Lin return to court, and to each other.</p>
-          <div class="links">
-            <a href="https://www.amazon.com/dp/B0HSSKMZW4">Buy Now on Kindle</a>
-            <a href="https://books.apple.com/us/book/terms-of-surrender/id6838766002">Buy Now on Apple Books</a>
-          </div>
-          <div class="sample-links">
-            <a href="https://thaiglweekly.com/one-in-a-hundred.html">Read the Christmas chapter</a>
-            <a href="https://thaiglweekly.com/terms-of-surrender-opening.html">Read the prologue</a>
-          </div>
+          <p>Anin and Lin return to court, and to each other.</p>
+          <p class="price">Ebook $2.99 · Paperback $9.99</p>
+          <div class="links"><a href="https://www.amazon.com/dp/B0HSSKMZW4">Kindle</a><a href="https://books.apple.com/us/book/terms-of-surrender/id6838766002">Apple Books</a><a href="https://www.amazon.com/dp/B0HSSDR36W">Paperback</a></div>
         </div>
       </article>
       <article class="book">
-        <div class="cover"><img src="assets/homepage/tide-and-shadow.webp" alt="Cover of Tide &amp; Shadow by Sterling Grey" width="720" height="900" loading="lazy" /></div>
+        <div class="cover"><img src="assets/homepage/material-breach.webp" alt="Cover of Material Breach by Sterling Grey" width="1000" height="1480" loading="lazy" /></div>
         <div class="body">
-          <p class="status">Out now · Chapter 1 free</p>
-          <h3 class="serif"><a href="tide-and-shadow.html">Tide &amp; Shadow</a></h3>
-          <p>A Thai GL romantic thriller set at an offshore research station. Read Chapter 1 free or unlock Chapter 2 with a confirmed newsletter subscription.</p>
-          <p class="price">Kindle $2.99 · Paperback $7.99</p>
-          <div class="links">
-            <a href="https://www.amazon.com/dp/B0HR9MV7MT">Kindle</a>
-            <a href="https://www.amazon.com/dp/B0HR7C648P">Paperback</a>
-            <a href="https://thaiglweekly.com/originals/tide-and-shadow-ch1.html">Read Chapter 1 free</a>
-          </div>
+          <p class="status">Book Three · Jan 26, 2027</p>
+          <h3 class="serif"><a href="material-breach.html">Material Breach</a></h3>
+          <p>Twenty-four villas. One forged signature. Twelve days.</p>
+          <p class="price">First full-length novel · Pre-order $4.99</p>
+          <div class="links"><a href="https://www.amazon.com/dp/B0H7LGF3H9">Kindle</a><a href="https://books.apple.com/us/book/material-breach/id6841059778">Apple Books</a></div>
         </div>
       </article>
     </div>
+    <div class="sample-links series-samples">
+      <a href="https://thaiglweekly.com/one-in-a-hundred.html">Read the Christmas chapter</a>
+      <a href="https://thaiglweekly.com/terms-of-surrender-opening.html">Read the prologue to Book Two</a>
+      <span>US prices. Other countries may differ.</span>
+    </div>
+    <article class="book-strip">
+      <img src="assets/homepage/tide-and-shadow.webp" alt="Cover of Tide &amp; Shadow by Sterling Grey" width="720" height="900" loading="lazy" />
+      <div>
+        <h3 class="serif"><a href="tide-and-shadow.html">Tide &amp; Shadow</a></h3>
+        <p>A stand-alone Thai GL romantic thriller. Kindle $2.99 · Paperback $7.99</p>
+        <div class="links"><a href="https://www.amazon.com/dp/B0HR9MV7MT">Kindle</a><a href="https://www.amazon.com/dp/B0HR7C648P">Paperback</a><a href="https://thaiglweekly.com/originals/tide-and-shadow-ch1.html">Read Chapter 1 free</a></div>
+      </div>
+    </article>
     <a class="paper-pack" href="/shop/wallpapers/">
       <img src="/shop/wallpapers/art/03.webp" alt="" loading="lazy" width="58" height="96">
       <span><strong>The Ledger and the Rose wallpapers</strong>Ten designs for your phone and tablet · $5 USD</span>
