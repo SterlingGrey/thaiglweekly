@@ -25,7 +25,7 @@ const links = [
 // These are reading and editorial routes. Tracker versions have their own
 // navigation, with links and controls specific to browsing the catalog.
 const rootPages = [
-  'index.html', 'audience.html', 'corrections.html', 'next-watch.html',
+  'index.html', 'material-breach.html', 'audience.html', 'corrections.html', 'next-watch.html',
   'next-watch-join.html', 'one-in-a-hundred.html', 'originals.html',
   'privacy.html', 'refund.html', 'subscribe.html', 'terms-of-surrender-opening.html',
   'terms-of-surrender.html', 'terms.html', 'the-ledger-and-the-rose.html',
