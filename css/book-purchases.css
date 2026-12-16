@@ -1,0 +1,83 @@
+/* Loaded only on the four book pages, on screens up to 580px wide.
+   Keep each store link in one place, including when the device rotates. */
+.hero .intro,
+.book-intro,
+.originals-book-copy {
+  display: flex;
+  flex-direction: column;
+  reading-flow: flex-visual;
+}
+
+.hero .intro > :is(.eyebrow, h1, .byline, .buy, .price-note, .sample),
+.book-intro > :is(.eyebrow, h1, .byline, .buttons, .buttons + .fine, .text-link),
+.originals-book-copy > :is(.originals-kicker, h2, .originals-buy-row, .originals-buy-row + .originals-access, .originals-buy-row + .originals-access + p) {
+  order: -1;
+}
+
+.hero .cover,
+.book-art,
+.originals-cover {
+  width: 130px;
+  margin-inline: auto;
+}
+
+/* The Ledger and the Rose */
+header.shell { padding-block: 16px 12px; }
+main.shell { padding-top: 20px; }
+.hero .intro .eyebrow { margin: 0 0 6px; }
+.hero .buy { margin-top: 14px; gap: 8px; }
+.hero .buy-button { padding-inline: 12px; min-height: 44px; }
+.hero .sample { margin-top: 12px; }
+
+/* Terms of Surrender and Material Breach */
+.mast { padding: 10px 16px; gap: 8px; }
+.mast nav { gap: 6px 12px; }
+.mast .brand img { width: 36px; height: 36px; }
+.book-hero { padding: 16px 16px 48px; gap: 16px; }
+.book-art { padding: 0; }
+.book-art img { width: 100%; transform: none; }
+.book-intro .eyebrow { line-height: 1.45; margin-bottom: 6px; }
+/* Keep the two-tone title together where it fits. */
+.book-intro h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .22em;
+  font-size: clamp(29px, 9.2vw, 44px);
+  margin-bottom: 6px;
+}
+.book-intro h1 br { display: none; }
+.book-intro .byline { margin: 0; }
+.book-intro .buttons {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+.book-intro .button { padding: 8px 6px; gap: 4px; line-height: 1.4; min-height: 46px; text-wrap: balance; }
+.book-intro .button:nth-child(3) { grid-column: 1 / -1; }
+.book-intro .buttons + .fine { margin: 0; }
+.book-intro .text-link { margin: 10px 0 0; align-self: flex-start; }
+.book-intro .hook { margin: 22px 0 0; }
+.book-intro > p:not(.fine, .byline, .eyebrow) { margin-bottom: 0; }
+
+/* Tide & Shadow. Keep the optional time-zone message in normal text flow. */
+body[data-page="originals"] .tz-bar { display: block; margin: 0; line-height: 1.4; }
+body[data-page="originals"] .tz-toggle { margin-left: 6px; padding: 3px 8px; }
+body[data-page="originals"] > header { padding-top: 10px !important; }
+main.prose { padding-top: 12px !important; padding-inline: 16px; }
+.prose > h1 { font-size: min(1.6rem, 7vw); margin-bottom: 6px; line-height: 1.2; }
+.prose > .original-card { margin-top: 14px !important; }
+.originals-book { gap: 12px; }
+.originals-book h2 { margin: 0; }
+.originals-book .originals-buy-row { margin: 10px 0 6px; gap: 6px; }
+.originals-book .originals-buy { min-height: 44px; padding-inline: 11px; }
+.originals-book .originals-buy-row + .originals-access { margin: 0; }
+.originals-book .originals-excerpt { margin-top: 20px; }
+
+@media (max-width: 359px) {
+  .book-hero { padding-top: 12px; gap: 12px; }
+  .mast nav { column-gap: 10px; }
+  .book-intro .eyebrow, .originals-book .originals-kicker { letter-spacing: .08em; }
+  .hero .buy-button { padding-inline: 8px; font-size: .9rem; }
+}
