@@ -95,3 +95,40 @@ body[data-editorial] .series-hero .article-photo figcaption a { color: #f2ca84; 
   .series-grid, .article-heading--illustrated { grid-template-columns: 1fr; }
   .article-photo--lead { width: min(100%, 320px); }
 }
+
+/* Portraits in the series index */
+.story-portrait {
+  display: grid;
+  grid-template-columns: min(32vw, 180px) 1fr;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+.story-portrait figure { margin: 0; }
+.story-portrait img { display: block; width: 100%; height: auto; }
+.story-portrait figcaption { color: var(--muted-ink); font-size: .75rem; line-height: 1.4; margin-top: .5rem; }
+.story-portrait p { max-width: 65ch; }
+@media (max-width: 520px) {
+  .story-portrait { align-items: start; }
+  .story-portrait h2 { font-size: clamp(1.45rem, 6vw, 1.8rem); }
+  .story-portrait p { font-size: .925rem; }
+}
+
+/* Preserve each portrait's full frame and credit at every screen width. */
+.pair-profile .article-heading {
+  grid-template-columns: 1.4fr 1fr;
+  padding-block: clamp(1.8rem, 4vw, 3.5rem);
+}
+.pair-profile .article-heading h1 { text-wrap: balance; overflow-wrap: anywhere; }
+.pair-profile .pair-sub { display: block; font-style: italic; font-size: .72em; font-weight: 500; margin-top: .14em; }
+.pair-profile .article-heading .dek { max-width: 42ch; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+.pair-profile .article-heading time { display: block; font-size: .9rem; margin-top: 1rem; }
+.pair-profile .article-photo--lead { width: min(100%, 430px); justify-self: center; }
+.pair-profile .article-photo--portrait { max-width: 480px; }
+.pair-profile .read-column h3 { line-height: 1.18; text-wrap: pretty; }
+.profile-points { padding-inline-start: 1.08em; margin: 1.04em 0 1.35em; }
+.profile-points > li { padding-inline-start: .2em; margin-bottom: 1em; }
+.profile-points > li::marker { color: var(--gold-ink); font-size: .82em; }
+@media (max-width: 760px) {
+  .pair-profile .article-heading { grid-template-columns: minmax(0, 1fr); }
+  .pair-profile .article-photo--lead { width: min(100%, 390px); }
+}
