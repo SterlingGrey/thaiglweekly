@@ -32,7 +32,8 @@ assert.match(read("index.html"), /newsletter\/issue-012\//, "Homepage must offer
 const home = read("index.html");
 assert.equal((home.match(/id="this-week"/g) || []).length, 1, "Homepage must have one current-issue section");
 assert.doesNotMatch(home, /Paperback available December 9/, "Homepage must omit the dated paperback announcement");
-assert.doesNotMatch(home, /B0HSSDR36W|signupForm|Preview only/, "Production homepage must avoid unverified paperback links and demo controls");
+assert.ok(home.includes('href="https://www.amazon.com/dp/B0HSSDR36W">Paperback</a>'), "Include the released Book Two paperback");
+assert.doesNotMatch(home, /signupForm|Preview only/, "Production homepage must avoid demo controls");
 assert.match(home, /id="language-menu"[^>]*aria-expanded="false"/);
 assert.match(home, /id="mobile-subscribe" hidden/);
 const airings = JSON.parse(home.match(/id="homepage-airings">([^<]*)<\/script>/)[1]);
