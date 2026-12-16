@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-15T19:20:43.688428+00:00",
-  "scope": "Tuesday afternoon partial review: main/live catalog match. Official WeTV listings retain Built in Love EP9 Express / EP2–8 VIP and Love on Hire EP10 Express / EP2–9 VIP. Official iQIYI Buy My Boss album now extracts normally and confirms updated to 2 of 8. No newly confirmed catalog changes. Wednesday Bangkok slots remain ahead.",
+  "checkedAt": "2026-12-16T13:18:09.668021+00:00",
+  "scope": "Wednesday morning partial review after 19:00 Bangkok slot. Official iQIYI album updated to 3/8; full EP3 order3/episodeType0/VIP_MARK confirmed. Publish Buy My Boss availability update. WeTV Built in Love EP9 Express and Love on Hire EP10 Express unchanged.",
   "open": [
-    "Buy My Boss country playback and subtitles remain untested; earlier regional extraction limitation did not establish removal.",
-    "Built in Love nine-versus-ten edition/broadcast count conflict remains open. Express availability does not establish regular VIP release. Exact release times unverified.",
-    "Other airing titles and near premieres outside this partial pass. Preserve catalog-wide verified_at 2026-10-22."
+    "Built in Love nine-versus-ten platform/broadcast count conflict retained; Express is distinct from regular VIP release.",
+    "Buy My Boss EP3 exact release timestamp and country playback/subtitles untested. Future cadence dates remain provisional.",
+    "Other airing titles and near premieres outside this partial pass. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
