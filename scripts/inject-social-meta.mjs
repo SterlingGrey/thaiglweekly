@@ -14,6 +14,11 @@ const descriptions={
  tracker:'Search Thai GL series, check episode dates and find official viewing links with country notes. Free, with no signup required.',
  newsletter:'Read a complete Thai GL Weekly issue before you join the free Monday email.',
  essays:'Essays by Sterling Grey on Thai GL, the performances and the stories that stay with us.'};
+const bookCovers = {
+  "the-ledger-and-the-rose.html": "The Ledger and the Rose by Sterling Grey. A red rose and a fountain pen lie across a dark ledger.",
+  "terms-of-surrender.html": "Terms of Surrender by Sterling Grey. A thorny red rose curls over a redacted ledger and a signature.",
+  "material-breach.html": "Material Breach by Sterling Grey. A dark red rose crosses a torn ledger revealing Phang Nga Bay.",
+};
 function walk(dir){for(const f of readdirSync(dir,{withFileTypes:true})){
  if(['assets','brand','launch-source','node_modules','site','tmp'].includes(f.name)||f.name.startsWith('.'))continue;
  const path=join(dir,f.name);
@@ -36,8 +41,15 @@ function patch(path){
  const showId=file.match(/^shows\/([^/]+)\/index\.html$/)?.[1];
  const essayId=file.match(/^essays\/(what-a-studio-owes-its-artists|how-to-love-thai-gl-without-overspending|becky-in-command-of-the-frame)\/index\.html$/)?.[1];
  const wallpaper=file==='shop/wallpapers/index.html';
- const image=origin+'/assets/social/'+(wallpaper?'wallpapers':file==='newsletter/issue-013/index.html'?'issue-013':essayId||showId||kind)+'-v1.png'+(kind==='subscribe'?'?v=20261213':'');
- const imageAlt=wallpaper ? 'The Ledger and the Rose wallpaper pack. Three phone screens show the rain window, the bay at dusk and a gold-framed rose.' : essayId==='becky-in-command-of-the-frame' ? 'Becky Armstrong for Thai GL Weekly: In Command of the Frame.' : 'Thai GL Weekly: '+descriptions[kind];
+ const bookAlt=bookCovers[file];
+ const card = bookAlt ? file.replace(/\.html$/, '') :
+   wallpaper ? 'wallpapers' :
+   file==='newsletter/issue-013/index.html' ? 'issue-013' : essayId || showId || kind;
+ const image=origin+'/assets/social/'+card+'-v1.png'+(kind==='subscribe'?'?v=20261213':'');
+ const imageAlt = bookAlt || (wallpaper ?
+   'The Ledger and the Rose wallpaper pack. Three phone screens show the rain window, the bay at dusk and a gold-framed rose.' :
+   essayId==='becky-in-command-of-the-frame' ? 'Becky Armstrong for Thai GL Weekly: In Command of the Frame.' :
+   'Thai GL Weekly: '+descriptions[kind]);
  const article=kind==='essays'&&file!=='essays/index.html';
  const meta=`<!-- SOCIAL PREVIEW START -->
 <link rel="canonical" href="${escape(url)}">
