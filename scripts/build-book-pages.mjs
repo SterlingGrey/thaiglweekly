@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 const root = process.cwd();
 const out = resolve(root, process.env.SITE_OUT || 'site');
 const files = ['originals.html', 'the-ledger-and-the-rose.html', 'tide-and-shadow.html',
-  'tide-and-shadow-echoes.html', 'terms-of-surrender.html',
+  'tide-and-shadow-echoes.html', 'terms-of-surrender.html', 'material-breach.html',
   'terms-of-surrender-opening.html', 'one-in-a-hundred.html',
   'book-pages.css', 'book-pages.js', 'css/originals.css', 'css/newsletter-confirmation.css',
   'css/art-blocks.css', 'js/free-tracker-access.js'];
