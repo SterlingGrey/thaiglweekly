@@ -1,4 +1,4 @@
-// Rebuild the committed PNGs from the same covers as the three landing pages.
+// Rebuild the committed PNGs from the same covers as the book landing pages.
 // From the repo root, run CHROME=/path/to/chrome node scripts/render-book-previews.mjs
 // The deployment build only needs the resulting files.
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 
 if (!process.env.CHROME) throw new Error('Set CHROME to the Chromium executable path');
 const covers = [
+  ['tide-and-shadow', 'assets/originals/tide-and-shadow-cover.jpg', '40%'],
   ['the-ledger-and-the-rose', 'assets/originals/ledger-and-the-rose/cover.webp', '67%'],
   ['terms-of-surrender', 'assets/originals/december-2026/terms-cover.png', '67%'],
   ['material-breach', 'assets/homepage/material-breach.webp', '63%'],
