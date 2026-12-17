@@ -49,10 +49,12 @@ for (const show of series) {
   recap[show.id] = globalThis.NextWatch.rank(show, series, { now, withLinks: true })
     .slice(0, 12).map(match => [match.s.id, match.reasons[0]]);
 }
+const trendingClient = readFileSync(join(root, '_trending/client.js'), 'utf8');
 const recapData = JSON.stringify(recap).replace(/</g, '\\u003c');
 shell = shell.replace('</body>', () => trackerExtrasData(catalog) +
   '\n<script>window.tgwRecap2026=' + recapData + ';</script>' +
-  '\n<script src="js/tracker-extras.js?v=recap-20261217"></script>\n</body>');
+  '\n<script src="js/tracker-extras.js?v=recap-20261217"></script>\n' +
+  '<script>' + trendingClient + '</script>\n</body>');
 shell=shell.replace(/[ \t]+$/gm,'');
 writeFileSync(join(out,'tracker.html'),shell);
 writeFileSync(join(out,'tracker2.html'),shell);

@@ -1,0 +1,12 @@
+{
+  "name": "thaiglweekly-trending",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-10",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "TOTALS", "class_name": "TitleTotals" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TitleTotals"] }]
+}
