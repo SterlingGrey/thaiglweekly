@@ -4577,6 +4577,11 @@
           "label": "Direct official WeTV playlist fullEP10 Express, EP2–9 VIP; EP10 teaser separate.",
           "url": "https://wetv.vip/en/play/4w64qxojf3p58dw/y4103nena7m",
           "checked": "2026-12-14"
+        },
+        {
+          "label": "Official WeTV playlist now lists full EP10 VIP rather than Express; separate EP10 teaser retained.",
+          "url": "https://wetv.vip/en/play/4w64qxojf3p58dw",
+          "checked": "2026-12-17"
         }
       ],
       "conflicts": [],
@@ -4592,13 +4597,13 @@
         {
           "name": "WeTV",
           "uncut": true,
-          "note": "WeTV lists full episodes 1–9 in the uncut edition, with episodes 2–9 marked VIP. Full episode 10 is listed separately as Express access; this does not confirm its regular VIP release. Episode 10 also has a separate teaser. Exact release timestamps, country playback and subtitle rendering remain unverified.",
+          "note": "WeTV lists full episodes 1–10 in the uncut edition, with episodes 2–10 marked VIP. Episode 10 also has a separate teaser. Exact release timestamps, country playback and subtitle rendering remain unverified.",
           "url": "https://wetv.vip/en/album/4w64qxojf3p58dw",
           "preferred": true
         }
       ],
       "confidence": "aired",
-      "availability_note": "WeTV lists full episodes 1–9 in the uncut edition, with episodes 2–9 marked VIP. Full episode 10 is listed separately as Express access; this does not confirm its regular VIP release. Episode 10 also has a separate teaser. Exact release timestamps, country playback and subtitle rendering remain unverified.",
+      "availability_note": "WeTV lists full episodes 1–10 in the uncut edition, with episodes 2–10 marked VIP. Episode 10 also has a separate teaser. Exact release timestamps, country playback and subtitle rendering remain unverified.",
       "wrap_note": "Official Thursday slot: 20:00 ICT on WeTV, with the uncut version exclusive to WeTV. Episodes 3, 4, 5 and 6 were released on 29 October, 5 November, 12 November and 19 November. WeTV lists 10 episodes in total. Episode 2 is listed, but its exact release date is not verified. Later episode dates are not inferred from the weekly slot.",
       "image": {
         "url": "assets/series/love-on-hire-official-poster.jpg",
@@ -4651,6 +4656,11 @@
           "checked": "2026-12-14",
           "note": "WeTV lists full episodes 1–9 in the uncut edition, with episodes 2–9 marked VIP. Full episode 10 is listed separately as Express access; this does not confirm its regular VIP release. Episode 10 also has a separate teaser. Exact release timestamps, country playback and subtitle rendering remain unverified.",
           "source": "https://wetv.vip/en/play/4w64qxojf3p58dw/y4103nena7m"
+        },
+        {
+          "checked": "2026-12-17",
+          "note": "WeTV lists full episodes 1–10 in the uncut edition, with episodes 2–10 marked VIP. Episode 10 also has a separate teaser. Exact release timestamps, country playback and subtitle rendering remain unverified.",
+          "source": "https://wetv.vip/en/play/4w64qxojf3p58dw"
         }
       ]
     },
