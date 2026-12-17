@@ -117,6 +117,10 @@
       .hero { grid-template-columns: minmax(0, 1fr); }
       .hero .cover { width: min(60%, 15rem); margin-inline: auto; }
     }
+    .book-review { order: -1; margin: .9rem 0 .25rem; }
+    .book-review blockquote { margin: 0; }
+    .book-review figcaption { margin: .25rem 0 0 calc(.75rem + 2px); font-size: .86rem; }
+    .book-review a { color: var(--gold); text-underline-offset: .2em; }
   </style>
 <style id="week-blocks">.week-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}.week-list .compact-card,.week-list .week-ep{height:100%;margin:0}.week-ep.is-premiere{border-left:3px solid var(--green)}.week-ep.is-tonight{border-left:3px solid var(--gold)}.week-ep.is-finale{border-left:3px solid var(--red)}.week-ep.is-penult{border-left:3px solid var(--amber)}@media (max-width:720px){.week-list{grid-template-columns:1fr}}</style>
 <!-- SOCIAL PREVIEW START -->
@@ -181,6 +185,10 @@
           <a class="buy-button" href="https://www.amazon.com/dp/B0HR9TVZK7" rel="noopener">Kindle · $2.99</a>
           <a class="buy-button" href="https://books.apple.com/us/book/the-ledger-and-the-rose/id6833503045" rel="noopener">Apple Books · $2.99</a>
           <a class="buy-button" href="https://www.amazon.com/dp/B0HRB4PT9Q" rel="noopener">Paperback · $9.99</a></p>
+        <figure class="book-review">
+          <blockquote>"A courtroom rivalry with real bite."</blockquote>
+          <figcaption><a href="https://blglflix.com/titles/the-ledger-and-the-rose-novel/">Editor's review, BL &amp; GL Flix</a></figcaption>
+        </figure>
         <p class="price-note">US prices. Other countries may differ.</p>
         <p class="sample"><a href="originals/the-ledger-and-the-rose-cold-open.html">Read the opening free, no signup →</a></p>
       </div>
