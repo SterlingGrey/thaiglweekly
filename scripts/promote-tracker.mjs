@@ -3,6 +3,7 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import '../js/next-watch-engine.js';
 import {trackerExtrasData} from './tracker-extras-data.mjs';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const out=join(root,process.env.SITE_OUT||'site');mkdirSync(out,{recursive:true});
@@ -37,7 +38,21 @@ shell=shell.replace('</head>',translationHead+'\n</head>').replace('</body>',tra
 for(const id of ['enable-translation','translation-selector','translation-status','translation-names']) {
   if((shell.match(new RegExp('id="'+id+'"','g'))||[]).length!==1)throw new Error('Responsive Tracker translation control missing or duplicated: '+id);
 }
-shell=shell.replace('</body>', trackerExtrasData(JSON.parse(readFileSync(join(root,'data/series.json'),'utf8'))) + '\n<script src="js/tracker-extras.js?v=rewatch-20261106"></script>\n</body>');
+// Build a small lookup from public catalog data. Reader choices stay in the browser.
+const profiles = JSON.parse(readFileSync(join(root, 'data/next-watch-profiles.json'), 'utf8')).profiles;
+const catalog = JSON.parse(readFileSync(join(root, 'data/series.json'), 'utf8'));
+const series = catalog.series.map(show => ({ ...show, matchProfile: profiles[show.id] }));
+const now = Date.parse(process.env.BUILD_NOW || new Date().toISOString());
+const recap = {};
+for (const show of series) {
+  if (show.year !== 2026) continue;
+  recap[show.id] = globalThis.NextWatch.rank(show, series, { now, withLinks: true })
+    .slice(0, 12).map(match => [match.s.id, match.reasons[0]]);
+}
+const recapData = JSON.stringify(recap).replace(/</g, '\\u003c');
+shell = shell.replace('</body>', () => trackerExtrasData(catalog) +
+  '\n<script>window.tgwRecap2026=' + recapData + ';</script>' +
+  '\n<script src="js/tracker-extras.js?v=recap-20261217"></script>\n</body>');
 shell=shell.replace(/[ \t]+$/gm,'');
 writeFileSync(join(out,'tracker.html'),shell);
 writeFileSync(join(out,'tracker2.html'),shell);
