@@ -35,7 +35,7 @@
       const row = document.createElement('li');
       const link = document.createElement('button');
       link.className = 'py-3 text-left text-gold-400 underline';
-      link.innerHTML = show.title;
+      link.textContent = show.title;
       link.onclick = () => viewMyTrackerShow(show.id);
       row.append(link);
       list.append(row);
