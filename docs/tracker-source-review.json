@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-17T19:18:37.176752+00:00",
-  "scope": "Thursday afternoon partial official-source review. Main/live catalog and classic Tracker match. Love on Hire full EP10 remains regular VIP after AM correction; Built in Love EP9 remains Express with separate teaser; Buy My Boss remains updated to3/8. No newly confirmed catalog changes.",
+  "checkedAt": "2026-12-18T13:24:07.937700+00:00",
+  "scope": "Friday morning partial review ahead of Friday broadcast/streaming slots. Main/live catalog match. Love Me to Hurt Me direct iQIYI album metadata lists full EP1–6, EP2–6 VIP; no EP7 full entry yet, before advertised 20:30 broadcast/22:00 streaming slots. Love on Hire EP10 remains VIP. Built in Love lists nine full entries, but web extraction uses image badges rather than readable tiers this pass; retain last confirmed EP9 Express row. No newly confirmed catalog changes.",
   "open": [
-    "Built in Love nine-versus-ten edition/broadcast count conflict retained; EP1 access labels vary by extraction and country playback is untested.",
-    "Exact release timestamps, country playback and subtitle rendering remain unverified.",
-    "Other airing titles and near premieres outside partial scope. Catalog-wide verified_at remains 2026-10-22."
+    "Recheck Love Me to Hurt Me after Friday slots; cadence alone does not confirm EP7.",
+    "Built in Love badge-only extraction does not establish a tier change. Nine-versus-ten edition/broadcast count conflict and regional EP1 label caveat remain.",
+    "Other airing titles/near premieres outside partial scope. Exact release times, country playback and subtitles untested. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
