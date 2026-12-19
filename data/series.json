@@ -2994,7 +2994,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "unset",
+      "heat": "bold",
       "tags": [
         "Delayed to 2 Dec 2026",
         "Workplace",
@@ -3056,7 +3056,22 @@
           "source": "https://www.iq.com/play/buy-my-boss-episode-3-2dfkqz5q5xk?lang=en_us"
         }
       ],
-      "availability_note": "iQIYI lists full episodes 1–3 of 8, with episode 3 marked VIP. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Episode 3 exact release timestamp, country playback and subtitle rendering have not been tested."
+      "availability_note": "iQIYI lists full episodes 1–3 of 8, with episode 3 marked VIP. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Episode 3 exact release timestamp, country playback and subtitle rendering have not been tested.",
+      "heat_review": {
+        "decision": "bold",
+        "checked": "2026-12-19",
+        "basis": "In episodes 1 and 2, the camera stays with the couple as their intimacy goes beyond kissing. Based on reviews of the iQIYI release so far.",
+        "evidence": [
+          {
+            "episode": 1,
+            "url": "https://www.herinfocus.com/post/buy-my-boss-ep1-review-a-promising-premise-but-are-we-sold"
+          },
+          {
+            "episode": 2,
+            "url": "https://www.herinfocus.com/post/buy-my-boss-ep2-review-manfan-makes-her-move-and-all-bets-are-off"
+          }
+        ]
+      }
     },
     {
       "title_th": "รักนี้ตีตรา",
@@ -3162,7 +3177,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "unset",
+      "heat": "bold",
       "tags": [
         "Premieres 8 Nov 2026",
         "Follow-up"
@@ -3231,7 +3246,19 @@
           "source": "https://www.iq.com/play/love-bound-episode-6-xgzhhvpvc4?lang=en_us"
         }
       ],
-      "availability_note": "iQIYI lists full episodes 1–6 of 8, with episode 6 marked VIP and a dedicated episode 6 page. Exact episode 3–6 release timestamps, country playback and subtitle rendering remain unverified."
+      "availability_note": "iQIYI lists full episodes 1–6 of 8, with episode 6 marked VIP and a dedicated episode 6 page. Exact episode 3–6 release timestamps, country playback and subtitle rendering remain unverified.",
+      "heat_review": {
+        "decision": "bold",
+        "checked": "2026-12-19",
+        "basis": "The bath scene in episode 4 shows sustained kissing and undressing. This assessment covers the scene shown in Kongthup’s official clip.",
+        "evidence": [
+          {
+            "episode": 4,
+            "url": "https://www.youtube.com/watch?v=7qCbCaGIkzc",
+            "kind": "clip"
+          }
+        ]
+      }
     },
     {
       "title_th": "ฮักนะ My Boss",
