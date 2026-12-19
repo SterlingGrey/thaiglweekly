@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-18T19:24:35.032520+00:00",
-  "scope": "Friday afternoon partial review after Friday broadcast/streaming slots. Main/live catalog matched before update. Direct official iQIYI album confirms Love Me to Hurt Me full EP7 order7/episodeType0/VIP_MARK; publish independently of other pending titles.",
+  "checkedAt": "2026-12-19T13:16:37.431226+00:00",
+  "scope": "Saturday morning partial review ahead of Saturday Bangkok slots. Current main/live JSON and classic Tracker match after PR228. Official iQIYI Under Her Rules remains updated to6/8; WeTV My Boss I Love You lists full EP1–3, EP2–3 VIP; Netflix Oxytoxin exposes full EP1–6 with runtimes/synopses, not ten released episodes. No new full episodes confirmed before slots.",
   "open": [
-    "Exact EP7 release timestamp, country playback and subtitle rendering untested. Future cadence dates remain provisional.",
-    "Built in Love nine-versus-ten edition/broadcast count conflict and prior badge/region access caveat retained; not rechecked this pass.",
-    "Other airing titles and near premieres outside partial scope. Catalog-wide verified_at remains 2026-10-22."
+    "Recheck Saturday titles after their release slots; no EP7/EP4 inferred from cadence or total episode headers.",
+    "Exact release timestamps, country playback and subtitles untested. Other airing titles and near premieres outside partial scope.",
+    "Built in Love count/access conflict retained without recheck this pass. Catalog-wide verified_at remains 2026-10-22."
   ]
 }
