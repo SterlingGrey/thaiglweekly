@@ -300,7 +300,7 @@
           <!-- Center: Canonical Audit Status Bar (role="status") -->
           <div role="status" class="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-obsidian-900/90 border border-white/10 text-xs text-purple-200/90 font-mono">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="status-review-date">Last updated 18 Dec 2026</span>
+            <span id="status-review-date">Last updated 19 Dec 2026</span>
             <span class="text-white/25">·</span>
             <span id="status-schedule-date" class="text-gold-400">Schedule recalculated 18 Dec 2026 · air dates use Asia/Bangkok</span>
           </div>
@@ -323,7 +323,7 @@
 
         <!-- Mobile/Tablet Sub-bar for Audit Timestamp -->
         <div class="xl:hidden mt-2 pt-2 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-purple-200/75">
-          <span id="mobile-status-summary">Last updated 18 Dec 2026 · Schedule recalculated 18 Dec 2026 · air dates use Asia/Bangkok</span>
+          <span id="mobile-status-summary">Last updated 19 Dec 2026 · Schedule recalculated 18 Dec 2026 · air dates use Asia/Bangkok</span>
           <span id="mobile-active-timezone-label" class="text-cyan-300">Timezone: Asia/Bangkok (ICT)</span>
         </div>
       </div>
@@ -371,10 +371,10 @@
               <option value="ALL">All studios</option>
             </select>
 
-            <select id="heat-filter" onchange="handleFilterChange()" aria-label="Filter by Content style" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950/90 border border-white/15 text-xs sm:text-sm text-purple-100 focus:outline-none focus:border-gold-500">
-              <option value="ALL">🔥/❄ All content styles</option>
-              <option value="Bold">🔥 Bold (Uncut / Mature)</option>
-              <option value="Mainstream">❄ Mainstream (Broadcast)</option>
+            <select id="heat-filter" onchange="handleFilterChange()" aria-label="Filter by on-screen intimacy" class="w-full px-3 py-2.5 rounded-xl bg-obsidian-950/90 border border-white/15 text-xs sm:text-sm text-purple-100 focus:outline-none focus:border-gold-500">
+              <option value="ALL">All intimacy levels</option>
+              <option value="Bold">🔥 Bold</option>
+              <option value="Mainstream">❄ Mainstream</option>
             </select>
             <button type="button" onclick="resetAllFilters()" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm border border-white/15 text-purple-100 hover:bg-white/10">Reset filters</button>
           </div>
@@ -829,18 +829,20 @@
 
               <!-- Content style (Exact wording from tracker.html) -->
               <div class="lg:col-span-5 space-y-2">
-                <div class="font-display font-bold text-purple-200 uppercase tracking-wider">Content style</div>
+                <div class="font-display font-bold text-purple-200 uppercase tracking-wider">On-screen intimacy</div>
                 <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10 space-y-3">
                   <div>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-display font-bold heat-bold">🔥 Bold</span>
                     <p class="mt-1.5 text-purple-200/85 leading-relaxed">
-                      assessed PER SERIES from observable evidence — UNCUT episode releases and reported content — with studio track record as supporting context, never studio self-labels
+                      Extended or more explicit intimate scenes are shown on screen.
                     </p>
                   </div>
                   <div class="pt-2.5 border-t border-white/10">
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-display font-bold heat-mainstream">❄ Mainstream</span>
                     <p class="mt-1.5 text-purple-200/85 leading-relaxed">
-                      network GL that stays tame by design
+                      Affection and kissing, with further intimacy brief or implied.
+                    </p>
+                    <p class="mt-1.5 text-purple-200/85 leading-relaxed">These labels describe intimacy in the episodes reviewed. A missing badge means we haven’t rated the title. Check the platform for age guidance and other content warnings.
                     </p>
                   </div>
                 </div>
@@ -948,9 +950,6 @@
                     <span class="px-2 py-0.5 rounded text-[10px] font-display font-bold uppercase bg-emerald-500 text-obsidian-950">
                       TONIGHT · DOUBLE WEEK
                     </span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold heat-bold">
-                      🔥 Bold
-                    </span>
                   </div>
                   <h3 class="font-display font-bold text-base text-white truncate">Built in Love</h3>
                   <div class="text-xs text-orchid-400 font-medium truncate">Pimji &amp; Pineare · <span class="text-purple-200/70">WeTV / GMM25</span></div>
@@ -1005,9 +1004,6 @@
                     <span class="px-2 py-0.5 rounded text-[10px] font-display font-bold uppercase bg-gold-500 text-obsidian-950">
                       PREMIERE · SAT 7 NOV
                     </span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold heat-bold">
-                      🔥 Bold
-                    </span>
                   </div>
                   <h3 class="font-display font-bold text-base text-white truncate">Under Her Rules PREMIERE</h3>
                   <div class="text-xs text-orchid-400 font-medium truncate">Aoom &amp; Meena · <span class="text-purple-200/70">iQIYI</span></div>
@@ -1054,9 +1050,6 @@
                   <div class="flex flex-wrap items-center gap-1.5 mb-1">
                     <span class="px-2 py-0.5 rounded text-[10px] font-display font-bold uppercase bg-gold-500 text-obsidian-950">
                       PREMIERE · SAT 7 NOV
-                    </span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold heat-mainstream">
-                      ❄ Mainstream
                     </span>
                   </div>
                   <h3 class="font-display font-bold text-base text-white truncate">Oxytoxin PREMIERE</h3>
@@ -1107,9 +1100,6 @@
                     <span class="px-2 py-0.5 rounded text-[10px] font-display font-bold uppercase bg-rose-500 text-white">
                       PENULTIMATE · SAT 7 NOV
                     </span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold heat-bold">
-                      🔥 Bold
-                    </span>
                   </div>
                   <h3 class="font-display font-bold text-base text-white truncate">Third Person · penultimate</h3>
                   <div class="text-xs text-orchid-400 font-medium truncate">Garn &amp; Mimie · <span class="text-purple-200/70">YouTube / Channel 3</span></div>
@@ -1159,9 +1149,6 @@
                     <span class="px-2 py-0.5 rounded text-[10px] font-display font-bold uppercase bg-purple-400 text-obsidian-950">
                       SUN 8 NOV
                     </span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold heat-bold">
-                      🔥 Bold
-                    </span>
                   </div>
                   <h3 class="font-display font-bold text-base text-white truncate">Love Bound</h3>
                   <div class="text-xs text-orchid-400 font-medium truncate">Featured GL Pair · <span class="text-purple-200/70">YouTube</span></div>
@@ -1208,9 +1195,6 @@
                   <div class="flex flex-wrap items-center gap-1.5 mb-1">
                     <span class="px-2 py-0.5 rounded text-[10px] font-display font-bold uppercase bg-cyan-400 text-obsidian-950">
                       WE-TV SCHEDULE
-                    </span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold heat-bold">
-                      🔥 Bold
                     </span>
                   </div>
                   <h3 class="font-display font-bold text-base text-white truncate">Love on Hire</h3>
@@ -1453,9 +1437,6 @@
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-display font-bold backdrop-blur-md conf-pill-aired">
                     Aired / released
                   </span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold backdrop-blur-md heat-bold">
-                    🔥 Bold
-                  </span>
                 </div>
               </figure>
 
@@ -1542,9 +1523,6 @@
                 <div class="poster-overlay-badges absolute top-2 inset-x-2 flex items-center justify-between gap-1">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-display font-bold backdrop-blur-md conf-pill-aired">
                     Aired / released
-                  </span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold backdrop-blur-md heat-bold">
-                    🔥 Bold
                   </span>
                 </div>
               </figure>
@@ -1633,9 +1611,6 @@
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-display font-bold backdrop-blur-md conf-pill-aired">
                     Aired / released
                   </span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold backdrop-blur-md heat-bold">
-                    🔥 Bold
-                  </span>
                 </div>
               </figure>
 
@@ -1720,9 +1695,6 @@
                 <div class="poster-overlay-badges absolute top-2 inset-x-2 flex items-center justify-between gap-1">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-display font-bold backdrop-blur-md conf-pill-aired">
                     Aired / released
-                  </span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold backdrop-blur-md heat-bold">
-                    🔥 Bold
                   </span>
                 </div>
               </figure>
@@ -1991,6 +1963,17 @@
     //    when tracker2.html is placed in the same directory as tracker.html!
     // -------------------------------------------------------------------------
     const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function contentStyleOf(node) {
+      const bold = !!node.querySelector('.tag-heat');
+      const mild = !!node.querySelector('.tag-tame');
+      if (bold === mild) return null;
+      return bold ? 'Bold' : 'Mainstream';
+    }
+    function contentBadge(style) {
+      if (style !== 'Bold' && style !== 'Mainstream') return '';
+      const bold = style === 'Bold';
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold backdrop-blur-md ${bold ? 'heat-bold' : 'heat-mainstream'}">${bold ? '🔥 Bold' : '❄ Mainstream'}</span>`;
+    }
     async function syncFromLiveTrackerHTML() {
       const response = await fetch('./tracker-classic.html', {cache:'no-cache'});
       if (!response.ok) throw new Error('Tracker HTTP ' + response.status);
@@ -2001,14 +1984,14 @@
         el?.querySelectorAll('.th,.conf,.badge').forEach(n => n.remove());
         return el?.textContent.trim() || '';
       };
-      const linksOf = node => [...node.querySelectorAll('a[href]')].map(a => ({label:escapeHTML(a.textContent.trim()),url:escapeHTML(a.getAttribute('href')),primary:!!a.closest('.platform-row') && !/homepage|TBA|not.*verified/i.test(a.textContent+' '+a.title),viewing:!!a.closest('.platform-row')}));
+      const linksOf = node => [...node.querySelectorAll('a[href]')].map(a => ({label:escapeHTML(a.textContent.trim()),url:escapeHTML(a.getAttribute('href')),primary:!!a.closest('.platform-row') && !/homepage|TBA|not.*verified/i.test(a.textContent+' '+a.title),viewing:!!a.closest('.platform-row'),styleReview:!!a.closest('.style-review')}));
       const confidenceOf = node => ({confirmed:'Confirmed',announced:'Announced','fan-sourced':'Fan-sourced',unverified:'Unverified',aired:'Aired / released',released:'Aired / released'})[node.dataset.confidence] || read(node,'.conf') || 'Unverified';
       const entry = (node,shelf) => {
         const title = titleOf(node);
         const track = node.querySelector('.ep-track');
         const id = node.dataset.seriesId || track?.dataset.show;
         if (!title || !id) throw new Error('Unrecognised Tracker card in '+shelf);
-        return {id,shelf,title:escapeHTML(title),thaiTitle:escapeHTML(read(node,'.th')),pair:escapeHTML(read(node,'.show-pairing, .cc-pairing')),studio:escapeHTML(node.dataset.studio || read(node,'.show-studio').split(' · ')[0] || read(node,'.cc-meta').split(' · ')[0]),studios:studioNames(node.dataset.studio || ''),platforms:[...STREAMING_PLATFORMS,...THAI_BROADCASTERS].filter(p=>read(node,'.platform-row').toLowerCase().includes(p.id.toLowerCase())).map(p=>p.id),confidence:confidenceOf(node),heat:node.querySelector('.tag-heat')?'Bold':'Mainstream',scheduleText:escapeHTML(read(node,'.schedule-box, .cc-meta')),totalEpisodes:Number(track?.dataset.total)||0,nextAt:node.querySelector('.sch-next [data-air-at]')?.dataset.airAt,allowedEpisodes:[...node.querySelectorAll('.ep-pill:not(.ep-future)')].map(p=>Number(p.dataset.ep)),defaultWatched:0,image:escapeHTML(node.querySelector('img')?.getAttribute('src') || 'assets/favicon.png'),synopsis:escapeHTML(read(node,'.show-facts, .show-studio')),sourcedNote:escapeHTML([...node.querySelectorAll('.avail-line,.card-evidence')].map(n=>n.textContent.trim()).join(' · ')),noteStatus:'caveat',links:linksOf(node)};
+        return {id,shelf,title:escapeHTML(title),thaiTitle:escapeHTML(read(node,'.th')),pair:escapeHTML(read(node,'.show-pairing, .cc-pairing')),studio:escapeHTML(node.dataset.studio || read(node,'.show-studio').split(' · ')[0] || read(node,'.cc-meta').split(' · ')[0]),studios:studioNames(node.dataset.studio || ''),platforms:[...STREAMING_PLATFORMS,...THAI_BROADCASTERS].filter(p=>read(node,'.platform-row').toLowerCase().includes(p.id.toLowerCase())).map(p=>p.id),confidence:confidenceOf(node),heat:contentStyleOf(node),scheduleText:escapeHTML(read(node,'.schedule-box, .cc-meta')),totalEpisodes:Number(track?.dataset.total)||0,nextAt:node.querySelector('.sch-next [data-air-at]')?.dataset.airAt,allowedEpisodes:[...node.querySelectorAll('.ep-pill:not(.ep-future)')].map(p=>Number(p.dataset.ep)),defaultWatched:0,image:escapeHTML(node.querySelector('img')?.getAttribute('src') || 'assets/favicon.png'),synopsis:escapeHTML(read(node,'.show-facts, .show-studio')),sourcedNote:escapeHTML([...node.querySelectorAll('.avail-line,.card-evidence')].map(n=>n.textContent.trim()).join(' · ')),noteStatus:'caveat',links:linksOf(node)};
       };
       const catalog=[];
       for (const shelf of SHELVES_META) {
@@ -2025,7 +2008,7 @@
       THIS_WEEK_RADAR=[...doc.querySelectorAll('.week-ep')].map(node=>{
         const item=entry(node,'this-week');
         const canonical=catalog.find(c=>c.id===item.id);
-        return {...item,heat:canonical?.heat||item.heat,studio:canonical?.studio||'',studios:canonical?.studios||item.studios,urgency:escapeHTML(read(node,'.card-banner')||'THIS WEEK'),urgencyColor:'bg-gold-500/20 text-gold-300',episodesThisWeek:[...node.querySelectorAll('.cc-meta')].map(row=>({label:escapeHTML(row.firstElementChild?.textContent||''),ictDisplay:escapeHTML(row.querySelector('[data-air-at]')?.textContent||row.textContent),airAt:row.querySelector('[data-air-at]')?.dataset.airAt})).filter(ep=>ep.label),sourcedNote:item.sourcedNote||canonical?.sourcedNote||''};
+        return {...item,heat:canonical ? canonical.heat : item.heat,studio:canonical?.studio||'',studios:canonical?.studios||item.studios,urgency:escapeHTML(read(node,'.card-banner')||'THIS WEEK'),urgencyColor:'bg-gold-500/20 text-gold-300',episodesThisWeek:[...node.querySelectorAll('.cc-meta')].map(row=>({label:escapeHTML(row.firstElementChild?.textContent||''),ictDisplay:escapeHTML(row.querySelector('[data-air-at]')?.textContent||row.textContent),airAt:row.querySelector('[data-air-at]')?.dataset.airAt})).filter(ep=>ep.label),sourcedNote:canonical?.sourcedNote||item.sourcedNote||'',links:canonical?.heat ? [...item.links,...canonical.links.filter(l=>l.styleReview)] : item.links};
       });
       const status=[...doc.querySelectorAll('[role="status"] span')];
       const verification=doc.querySelector('.stamp + details');if(verification){document.getElementById('status-review-date').closest('div').insertAdjacentHTML('afterend',verification.outerHTML);}
@@ -2166,12 +2149,10 @@
     // -------------------------------------------------------------------------
     function renderThisWeekRadar() {
       const grid = document.getElementById('this-week-grid');
-      const visibleWeek=THIS_WEEK_RADAR.filter(item=>state.studioFilter==='ALL'||item.studios.includes(state.studioFilter));
+      const visibleWeek=THIS_WEEK_RADAR.filter(item=>(state.studioFilter==='ALL'||item.studios.includes(state.studioFilter)) && (state.heatFilter==='ALL'||item.heat===state.heatFilter));
       document.getElementById('this-week-subtitle').textContent='Rolling schedule from the current Tracker · '+visibleWeek.length+' series'+(state.studioFilter==='ALL'?'':' · '+state.studioFilter)+' · Asia/Bangkok';
       grid.innerHTML = visibleWeek.length ? visibleWeek.map(item => {
         const confStyle = getConfidenceClasses(item.confidence);
-        const heatClass = item.heat === 'Bold' ? 'heat-bold' : 'heat-mainstream';
-        const heatIcon = item.heat === 'Bold' ? '🔥 Bold' : '❄ Mainstream';
         const isNoteOpen = state.expandAllNotes || state.openCardNotes['radar-' + item.id];
 
         const epBadges = item.episodesThisWeek.map(ep => {
@@ -2219,9 +2200,7 @@
                     <span class="px-2 py-0.5 rounded text-[10px] font-display font-bold uppercase ${item.urgencyColor}">
                       ${item.urgency}
                     </span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold ${heatClass}">
-                      ${heatIcon}
-                    </span>
+                    ${contentBadge(item.heat)}
                   </div>
                   <h3 translate="no" class="notranslate font-display font-bold text-base text-white truncate">${item.title}</h3>
                   <div class="text-xs text-orchid-400 font-medium truncate">${item.pair} · <span class="text-purple-200/70">${item.studio}</span></div>
@@ -2255,7 +2234,7 @@
             </div>
           </article>
         `;
-      }).join('') : '<p class="text-purple-200 text-sm p-4">No dated episodes this week for this studio. Browse its catalog titles below.</p>';
+      }).join('') : '<p class="text-purple-200 text-sm p-4">No dated episodes match these filters this week.</p>';
     }
 
     // -------------------------------------------------------------------------
@@ -2427,8 +2406,6 @@
 
     function buildSeriesCardHTML(item) {
       const confStyle = getConfidenceClasses(item.confidence);
-      const heatClass = item.heat === 'Bold' ? 'heat-bold' : 'heat-mainstream';
-      const heatLabel = item.heat === 'Bold' ? '🔥 Bold' : '❄ Mainstream';
       const watched = state.watchedMap[item.id] ?? item.defaultWatched ?? 0;
       const pct = Math.min(100, Math.round((watched / (item.totalEpisodes || 1)) * 100));
       const isDrawerOpen = state.expandAllNotes || state.openCardNotes[item.id];
@@ -2472,9 +2449,7 @@
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-display font-bold backdrop-blur-md ${confStyle.pill}">
                     ${item.confidence}
                   </span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold backdrop-blur-md ${heatClass}">
-                    ${heatLabel}
-                  </span>
+                  ${contentBadge(item.heat)}
                 </div>
               </figure>
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { contentStyle, heatTag } from "./content-style.mjs";
 import { readBeaconToken } from './beacon-token.mjs';
 import { trackerExtrasData } from './tracker-extras-data.mjs';
 import { latestIssueHref } from './newsletter-home.mjs';
@@ -38,6 +39,8 @@ function studioColour(studio) {
 }
 
 const now = process.env.BUILD_NOW ? Date.parse(process.env.BUILD_NOW) : Date.now();
+// Validate every decision before rendering any badges, including the classic fallback.
+for (const show of catalog.series) contentStyle(show);
 const view = computeCatalog(catalog, now);
 // Track published source changes, including artwork, separately from research acceptance.
 // Rebuilding the same revision alone does not advance this date.
@@ -281,18 +284,8 @@ function confBadge(c) {
   return `<span class="conf ${cls}">${label}</span>`;
 }
 
-function heatTag(series) {
-  if (series.heat === "bold") {
-    return `<span class="tag tag-heat">🔥 Bold · ${esc(series.studio)}</span>`;
-  }
-  if (series.heat === "mainstream") {
-    return `<span class="tag tag-tame">❄ Mainstream</span>`;
-  }
-  return "";
-}
-
 function tagRow(series) {
-  const bits = [heatTag(series)];
+  const bits = [heatTag(series)].filter(Boolean);
   if (series.platforms.some((p) => p.uncut)) bits.push(`<span class="tag tag-uncut">UNCUT</span>`);
   for (const t of series.tags || []) bits.push(`<span class="tag">${esc(t)}</span>`);
   return bits.length ? `<div class="tag-row">${bits.join("")}</div>` : "";
@@ -432,9 +425,11 @@ function evidencePanel(series) {
   const versions = versionHistory(series);
   const conflicts = conflictBox(series);
   const sources = sourceLine(series);
-  if (!availabilityDetail && !versions && !conflicts && !sources) return "";
+  const review = series.heat_review;
+  const styleNote = review ? `<p class="style-review"><strong>On-screen intimacy</strong> · ${esc(review.basis)} Reviewed ${esc(review.checked)}. ${review.evidence.map(({episode,url}) => `<a href="${esc(url)}" target="_blank" rel="noreferrer">${episode === 'film' ? 'Film review' : 'Episode ' + episode + ' review'}</a>`).join(' · ')}</p>` : "";
+  if (!availabilityDetail && !versions && !conflicts && !sources && !styleNote) return "";
   const summaryLabel = versions ? "Version history, sources, and notes" : "Sources and detailed notes";
-  return `<details class="card-evidence"><summary>${summaryLabel}</summary><div class="card-evidence-body">${versions}${availabilityDetail}${conflicts}${sources}</div></details>`;
+  return `<details class="card-evidence"><summary>${summaryLabel}</summary><div class="card-evidence-body">${styleNote}${versions}${availabilityDetail}${conflicts}${sources}</div></details>`;
 }
 
 /**
@@ -534,7 +529,7 @@ function seriesCard(series, { compact = false } = {}) {
       ${videoBtn(series)}
     ${verifiedUpdates(series)}
       ${isReleasedLibrary && availabilitySummary(series) ? `<p class="avail-line">${esc(availabilitySummary(series))}</p>` : ""}
-      ${isReleasedLibrary ? evidencePanel(series) : ""}
+      ${isReleasedLibrary || series.heat_review ? evidencePanel(series) : ""}
     </div>`;
   }
 
@@ -658,9 +653,10 @@ function legend() {
   <span class="conf conf-fan">Fan-sourced</span> <span>fan accounts only, no studio statement</span>
   <span class="conf conf-unverified">Unverified</span> <span>contradictory or unsourced, do not rely on</span>
   <span style="width:100%"></span>
-  <span class="legend-title">Studio Heat</span>
-  <span class="tag tag-heat">🔥 Bold</span> <span>assessed PER SERIES from observable evidence — UNCUT episode releases and reported content — with studio track record as supporting context, never studio self-labels</span>
-  <span class="tag tag-tame">❄ Mainstream</span> <span>network GL that stays tame by design</span>
+  <span class="legend-title">On-screen intimacy</span>
+  <span class="tag tag-heat">🔥 Bold</span> <span>Extended or more explicit intimate scenes are shown on screen.</span>
+  <span class="tag tag-tame">❄ Mainstream</span> <span>Affection and kissing, with further intimacy brief or implied.</span>
+  <span>These labels describe intimacy in the episodes reviewed. A missing badge means we haven’t rated the title. Check the platform for age guidance and other content warnings.</span>
 </div></div></details>`;
 }
 

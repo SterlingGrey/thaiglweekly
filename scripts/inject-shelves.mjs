@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { heatTag } from "./content-style.mjs";
 import { computeCatalog, formatIct } from "../src/lib/schedule.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -185,6 +186,7 @@ function episodeCard(episodes) {
     ${art(ep.series)}
     <div class="cc-title" style="color:${titleColor}">${esc(ep.series.title)}${esc(kicker)}</div>
     <div class="cc-pairing">${esc(ep.series.pairing || "")}</div>
+    ${heatTag(ep.series)}
     ${episodeLines}
     ${isFinale ? `<p class="card-banner finale">Series Finale</p>` : ""}
     ${isPenult ? `<p class="card-banner penult">Penultimate episode</p>` : ""}

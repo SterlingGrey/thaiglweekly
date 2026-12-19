@@ -135,7 +135,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Love triangle",
         "Ex comes back",
@@ -429,7 +429,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "Marriage",
         "Second chance",
@@ -584,7 +584,7 @@
           "resolved": true
         }
       ],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Bodyguard",
         "Hidden identity",
@@ -678,7 +678,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Childhood rivals",
         "Enemies to lovers",
@@ -1929,7 +1929,7 @@
           "resolved": true
         }
       ],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "Class",
         "Club",
@@ -2308,7 +2308,7 @@
           "resolved": true
         }
       ],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Amnesia",
         "Drama"
@@ -2607,7 +2607,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "unset",
+      "heat": "bold",
       "tags": [
         "Workplace",
         "Boss/assistant"
@@ -2687,7 +2687,22 @@
           "note": "iQIYI lists full episodes 1–6 of 8, with episode 6 marked VIP and previews listed separately. Episode 6 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/play/under-her-rules-episode-6-28zgfdypjts?lang=en_us"
         }
-      ]
+      ],
+      "heat_review": {
+        "decision": "bold",
+        "checked": "2026-12-19",
+        "basis": "The extended intimate scene in episode 1 and further physical intimacy in episode 5 go beyond brief kisses. Based on coverage of the iQIYI release so far.",
+        "evidence": [
+          {
+            "episode": 1,
+            "url": "https://www.herinfocus.com/post/under-her-rules-ep1-review-chemistry-without-conviction"
+          },
+          {
+            "episode": 5,
+            "url": "https://www.herinfocus.com/post/under-her-rules-ep5-review-all-the-ingredients-no-recipe"
+          }
+        ]
+      }
     },
     {
       "id": "built-in-love",
@@ -2814,7 +2829,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "21 Oct 2026",
         "Workplace",
@@ -2979,7 +2994,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Delayed to 2 Dec 2026",
         "Workplace",
@@ -3147,7 +3162,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Premieres 8 Nov 2026",
         "Follow-up"
@@ -3344,7 +3359,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Official pilot",
         "Bakery",
@@ -3446,7 +3461,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Workplace",
         "TBA 2026"
@@ -3509,7 +3524,7 @@
           "resolved": false
         }
       ],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Year disputed"
       ],
@@ -3611,7 +3626,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "School",
         "Ensemble",
@@ -3697,7 +3712,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Recast",
         "TBA 2026"
@@ -3744,7 +3759,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Undated",
         "S2 early 2027"
@@ -3850,7 +3865,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Time travel",
         "TBA 2026"
@@ -4585,7 +4600,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "WeTV Original",
         "Casting change"
@@ -4801,7 +4816,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-07-01 – 2026-08-12"
       ],
@@ -4863,7 +4878,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-05-29 – 2026-07-17"
       ],
@@ -4988,7 +5003,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-05-03 – 2026-07-06"
       ],
@@ -5053,7 +5068,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-05-16 – 2026-07-04"
       ],
@@ -5115,7 +5130,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-05-06 – 2026-06-17"
       ],
@@ -5177,7 +5192,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "2026-04-24 – 2026-06-12"
       ],
@@ -5239,7 +5254,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-03-09 – 2026-06-01"
       ],
@@ -5301,7 +5316,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-04-03 – 2026-05-22"
       ],
@@ -5363,7 +5378,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-03-28 – 2026-05-16"
       ],
@@ -5422,7 +5437,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-03-21 – 2026-05-09"
       ],
@@ -5484,7 +5499,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-03-24 – 2026-05-12"
       ],
@@ -5605,7 +5620,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "Premiered 2026-02-20"
       ],
@@ -5727,7 +5742,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Premiered 2026-02-06"
       ],
@@ -5845,7 +5860,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-01-24 – 2026-03-14"
       ],
@@ -5907,7 +5922,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-01-29 – 2026-01-29"
       ],
@@ -6025,7 +6040,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2026-04-18 – 2026-07-11"
       ],
@@ -6089,7 +6104,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -6270,7 +6285,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -6334,7 +6349,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -6466,7 +6481,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -6526,7 +6541,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -6590,7 +6605,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "mainstream",
       "tags": [
         "2025"
       ],
@@ -6622,6 +6637,21 @@
         "kind": "thumbnail",
         "source": "P2YZ7d1aI6k",
         "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+      },
+      "heat_review": {
+        "decision": "mainstream",
+        "checked": "2026-12-19",
+        "basis": "Episodes 6 and 9 show brief affection and leave most intimacy implied.",
+        "evidence": [
+          {
+            "episode": 6,
+            "url": "https://www.herinfocus.com/post/whale-store-ep6-review-sleepovers-strap-pulls-and-a-dinner-date-her-mom-definitely-clocked"
+          },
+          {
+            "episode": 9,
+            "url": "https://www.herinfocus.com/post/whale-store-ep9-flashbacks-feels-the-noey-manmuk-showdown"
+          }
+        ]
       }
     },
     {
@@ -6654,7 +6684,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -6715,7 +6745,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -6776,7 +6806,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -7076,7 +7106,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "2025"
       ],
@@ -7140,7 +7170,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "Special",
         "Anthology segment",
@@ -7211,7 +7241,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2022"
       ],
@@ -7287,7 +7317,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "GL-related drama",
         "Possessive obsession",
@@ -7351,7 +7381,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "GL supporting story",
         "Ensemble",
@@ -7414,7 +7444,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2024"
       ],
@@ -7487,7 +7517,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2024"
       ],
@@ -7550,7 +7580,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2024"
       ],
@@ -7614,7 +7644,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2024"
       ],
@@ -7746,7 +7776,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2024"
       ],
@@ -8489,7 +8519,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2024",
         "Two seasons",
@@ -8549,7 +8579,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2024",
         "Club Friday",
@@ -8681,7 +8711,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2024",
         "Historical drama"
@@ -8857,7 +8887,7 @@
           "resolved": false
         }
       ],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "2023",
         "Pageant romance"
@@ -9071,7 +9101,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "GL supporting story",
         "BL-led ensemble",
@@ -9140,7 +9170,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "GL supporting story",
         "BL-led ensemble",
@@ -9214,7 +9244,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "GL supporting story",
         "BL-led ensemble",
@@ -9335,7 +9365,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Film",
         "2024",
@@ -9396,7 +9426,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "mainstream",
+      "heat": "unset",
       "tags": [
         "Film",
         "2025",
@@ -9526,7 +9556,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Film",
         "2024",
@@ -9604,7 +9634,7 @@
           "weight": "Do not list as GraceOaey. Title survived the recast."
         }
       ],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Amnesia",
         "Workplace",

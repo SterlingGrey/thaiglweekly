@@ -68,9 +68,10 @@ function add(rec) {
     episodes: [],
     sources: [],
     conflicts: [],
-    heat: "unset",
     tags: [],
     ...rec,
+    // Imported rows lack episode reviews. Never infer a label from their studio.
+    heat: "unset",
   };
   if (!merged.image) {
     merged.image = youtubeImage(merged.trailer_youtube_id);
@@ -810,9 +811,6 @@ const wrapped2026 = [
   ["shades-s1", "Shades (EP 1–6)", "", "FRT Entertainment", "Elite girls' school ensemble", 6, "YouTube", "S2 arc announced separately", "2026-04-18", "2026-07-11"],
 ];
 
-const heatStudios = new Set(["GMMTV", "NorthStar", "Kongthup", "Fabel Entertainment", "Change 2561", "FRT Entertainment", "IdolFactory", "MeMindY"]);
-const tameStudios = new Set(["Channel 3"]);
-
 for (const [id, title, title_th, studio, pairing, eps, plats, logline, start, end] of wrapped2026) {
   const platforms = plats.split("+").map((name) => ({ name }));
   add({
@@ -828,7 +826,6 @@ for (const [id, title, title_th, studio, pairing, eps, plats, logline, start, en
     platforms,
     episodes: [],
     confidence: "aired",
-    heat: heatStudios.has(studio) ? "bold" : tameStudios.has(studio) ? "mainstream" : "unset",
     tags: [end ? `${start} – ${end}` : `Premiered ${start}`],
     wrap_note: end ? `Aired ${start} to ${end}` : `Premiered ${start}`,
     sources: [src("Existing tracker wrapped shelf", "", "2026-08-26")],
@@ -846,7 +843,7 @@ const lib2025 = [
   ["queendom", "Queendom", "", "", "Ensemble", 12, "YouTube", "", "unset"],
   ["roller-coaster", "Roller Coaster", "", "Channel 3", "ShellyPundao (Shelly Phetsai & Aom Pundao)", 8, "Channel 3", "", "mainstream"],
   ["somewhere-somehow", "Somewhere Somehow", "รักปากแข็ง", "IdolFactory", "FayMay (Fay Kanyaphat & May Yada)", 13, "YouTube", "Aug 8 – Oct 31 2025. Corrected Aug 25: previously miscredited to FreenBecky.", "bold"],
-  ["whale-store-xoxo", "Whale Store XOXO", "", "GMMTV", "MilkLove", 10, "Netflix+YouTube", "Spawned EWB and Girl Rules universe", "bold"],
+  ["whale-store-xoxo", "Whale Store XOXO", "", "GMMTV", "MilkLove", 10, "Netflix+YouTube", "Spawned EWB and Girl Rules universe", "unset"],
   ["my-safe-zone", "My Safe Zone", "", "Channel 3", "LenaMiu", 8, "Channel 3", "Oct 24 – Dec 12 2025", "mainstream"],
   ["reverse-with-me", "Reverse with Me", "", "Channel 3", "Channel 3 ensemble", 8, "Ch3+iQIYI", "Zezeho time-travel universe", "mainstream"],
   ["denied-love", "Denied Love", "", "Kongthup", "JuneEnjoy", 10, "WeTV", "Arranged marriage", "bold"],
