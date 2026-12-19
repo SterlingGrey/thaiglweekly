@@ -115,6 +115,154 @@ window.tgwProgressKey = function (id) {
     panel.querySelector(':scope > ul').before(details);
   }
 
+  // Official GMMTV uploads, checked 19 Dec 2026. Each row is an episode in
+  // broadcast order. Never infer a video URL or map a part to another cut.
+  const splitReleases = {
+    'pluto': [
+      ["dObc3WRi6TU", "R917TJeA-c4", "kNgQ_BdQovQ", "8vc0dR-RzzM"],
+      ["vTyujSvkj-U", "YHIlgMAROUo", "KRv6_ERKxQ0", "ySm3SWfgVxQ"],
+      ["gRJ0Sta8a7M", "y48VBVL9WCg", "GlfTc0zptuw", "_g-irx8fNIQ"],
+      ["-oaTxC9wY6A", "ZEzr6RE7QK0", "wvEaAqQ_YY4", "oujCbMwDkW8"],
+      ["Ae_0oz7jxVc", "Ej4siaZz9t8", "64tKe5JbM4s", "ct98x2A1szg"],
+      ["cpoStplMTsY", "OFoFQOFqVXw", "AoCYvUdPpbw", "8LNJlT8maCA"],
+      ["D1MJSvbKZBc", "KSdCQaQzb18", "RCAXPJmuvuU", "LyjElHtHdpA"],
+      ["Yq0fM6JhAHw", "mU8hthsa2j0", "ASGBRtv6TGI", "n6PlV7Wi0lM"],
+      ["VXm8zPxC67I", "bl4cDPzp4Xg", "nE-nFeplq1c", "NuyBNTu6ZgY"],
+      ["avVjQtZecEs", "UqrvgCN6DU8", "RIwgZHTZtaw", "r7r6siKq5R0"],
+      ["zRlp_ZAFQZU", "lrjXhDzziJc", "cwaLsG_ngyU", "Ala-dlpnxTY"],
+      ["B9AeWzwZnsA", "y0x-k7nKuGM", "lX5cSFWasbU", "YTCxPAR5yiQ"]
+    ],
+    'whale-store-xoxo': [
+      ["w8x8AedJzbY", "lyP_TRwudAc", "X1qFfbj0dBk", "Gh-_z09fwGc"],
+      ["HXX4Nk80gRo", "fEny3900wZA", "zNIREX1AFko", "pUU6OTLhcQ8"],
+      ["7RZJAXIbC84", "LCdVeVYpwE0", "91J7dLe5Skg", "nLQwb1TAdNw"],
+      ["PSZXYUHDGhA", "jWL-NTwFVhg", "-isr_QafQeU", "YtZzbcDbrjs"],
+      ["H2a-NVekvUA", "Cj7a5d1crTM", "uJJciTUGLK4", "_NHrMcXPvE8"],
+      ["o76b07_LM9c", "f9ERkHCwQFU", "gMJXBK_2mmY", "J2hD3noN-b4"],
+      ["1ucz2V052bo", "lR_Kig3CslQ", "h9ku2enQ3oI", "9UN2F2eMH3k"],
+      ["lHKS6-S4C4k", "bdVKlZ8oLME", "gRYCE2tua08", "HMne7QiOoYk"],
+      ["ganuPt7riZk", "gOl3-whF_Pw", "CpBgTjDJtqc", "mzQRQ-MxSgA"],
+      ["fLv1tVe6o00", "HOY6TELMuak", "UUFx41-rc-I", "etMeunLF-s8"]
+    ],
+    'muteluv-hello-is-this-luck': [
+      ["NQw1egNBxjY", "APT5K3LcZmY", "vb_SOyWNsvM", "93AsnR2Ul84"],
+      ["pHL2No0oi_Q", "6f6ihbBorXs", "I66N2sM6E4E", "qjwN7Vf64sM"],
+      ["gewkqDqYffY", "SOJzXMtptZU", "pxuR1wQKK48", "mVCdT7GyJcU"],
+      ["S6EzC829L6I", "VxJJICBM1Uw", "d1AiF6Fi_FE", "tlNfn3Pmg30"]
+    ]
+  };
+
+  let editedEpisode;
+  function attachViewingOptions(panel) {
+    for (const [id, videos] of Object.entries(splitReleases)) {
+      const row = panel?.querySelector(':scope > ul > li a[href="#card-' + id + '"]')?.closest('li');
+      const show = CATALOG_SERIES.find(s => s.id === id);
+      if (!row || !show || show.totalEpisodes !== videos.length) continue;
+      const hasLink = url => show.links.some(link => link.primary && link.url === url);
+      const youtube = video => 'https://www.youtube.com/watch?v=' + video;
+      if (!hasLink(youtube(videos[0][0]))) continue;
+      const netflix = show.links.find(link => link.primary &&
+        /^https:\/\/www\.netflix\.com\/th-en\/title\/\d+$/.test(link.url))?.url;
+      const prefKey = 'tgw-platform-' + id;
+      const progressKey = window.tgwProgressKey(id);
+      const partKey = ep => 'tgw-parts-' + progressKey + '-' + ep;
+      const episodes = videos.map((_, i) => i + 1).filter(n => show.allowedEpisodes.includes(n));
+      if (!episodes.length) continue;
+      const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+      const write = (key, value) => {
+        try { localStorage.setItem(key, value); return true; }
+        catch { showToast('This browser could not save your change.'); return false; }
+      };
+      const completed = () => new Set(readEpisodeNumbers(progressKey));
+      const nextEpisode = () => {
+        const done = completed();
+        return episodes.find(n => !done.has(n));
+      };
+      const savedMode = read(prefKey);
+      let mode = savedMode === 'netflix' && netflix ? 'netflix' :
+        savedMode === 'youtube' || (!netflix && savedMode !== 'standard') ? 'youtube' : 'standard';
+      const editing = editedEpisode?.id === id;
+      let ep = editing ? editedEpisode.ep : nextEpisode() || episodes[0];
+      const box = document.createElement('div');
+      box.className = 'text-sm text-purple-200';
+      box.dataset.viewing = id;
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', 'Viewing options for ' + row.querySelector('a').textContent);
+      row.append(box);
+      const control = 'bg-obsidian-950 text-white rounded p-2';
+      const link = (url, label) => '<a class="inline-block py-2 text-gold-300 underline" target="_blank" rel="noopener noreferrer" href="' + escape(url) + '">' + label + ' ↗</a>';
+      function paint(open, focus) {
+        const done = completed();
+        const next = savedTrackerShows()[id] === 'Finished' ? null : nextEpisode();
+        const split = mode === 'youtube';
+        const mask = n => done.has(n) ? 15 : (Number(read(partKey(n))) & 15);
+        const part = next && [1,2,3,4].find(n => !(mask(next) & (1 << (n-1))));
+        let resume = '';
+        if (next && split && part) {
+          resume = link(youtube(videos[next-1][part-1]), 'YouTube · EP ' + next + ' · ' +
+            (mask(next) ? 'Continue with' : 'Start') + ' Part ' + part);
+        } else if (next && mode === 'netflix') {
+          resume = link(netflix, 'Netflix Thailand · Open series for EP ' + next);
+        }
+        box.innerHTML = resume + '<details' + (open ? ' open' : '') + '>' +
+          '<summary class="cursor-pointer py-2">' + (mode === 'standard' ? 'Where do you watch?' :
+          split ? 'YouTube · Track parts' : 'Netflix Thailand · Track episodes') + '</summary>' +
+          '<label>Viewing option <select data-mode class="' + control + '">' +
+          '<option value="standard">Episodes only</option><option value="youtube">YouTube · 4 parts</option>' +
+          (netflix ? '<option value="netflix">Netflix · Thailand</option>' : '') +
+          '</select></label><p class="text-xs py-2">Availability varies by country. ' +
+          (netflix ? 'Netflix requires a subscription. Cuts may differ. Completed episodes carry over. Partial progress stays with YouTube.' : 'Choose Episodes only to turn off part tracking.') + '</p>' +
+          (mode === 'standard' ? '' : '<label>Episode <select data-ep class="' + control + '">' +
+          episodes.map(n => '<option value="' + n + '">' + n + (done.has(n) ? ' ✓' : '') + '</option>').join('') +
+          '</select></label>' + (split ? '<p class="text-xs py-2">Tick each part after watching. All four complete the episode.</p>' +
+          videos[ep-1].map((video,i) => '<div class="flex items-center justify-between gap-2">' +
+            link(youtube(video), 'Part ' + (i+1)) +
+            '<label class="cursor-pointer p-2" style="min-height:44px"><input type="checkbox" data-part="' + i + '" aria-label="Episode ' + ep + ' part ' + (i+1) + ' watched" ' +
+            (mask(ep) & (1<<i) ? 'checked' : '') + '> Watched</label></div>').join('') :
+          '<label class="inline-block p-2"><input data-full type="checkbox" ' + (done.has(ep) ? 'checked' : '') + '> Watched</label>')) +
+          '</details>';
+        box.querySelector('[data-mode]').value = mode;
+        if (mode !== 'standard') box.querySelector('[data-ep]').value = ep;
+        if (focus) box.querySelector(focus)?.focus({preventScroll:true});
+      }
+      box.onchange = event => {
+        const el = event.target;
+        if (el.matches('[data-mode]')) {
+          if (write(prefKey, el.value)) mode = el.value;
+          paint(true, '[data-mode]');
+          return;
+        }
+        if (el.matches('[data-ep]')) {
+          ep = Number(el.value);
+          paint(true, '[data-ep]');
+          return;
+        }
+        if (!el.matches('[data-part],[data-full]')) return;
+        if (window.tgwProgressKey(id) !== progressKey) return renderMyTracker();
+        const done = completed();
+        let complete = el.checked;
+        const isPart = el.hasAttribute('data-part');
+        if (isPart) {
+          const mask = [...box.querySelectorAll('[data-part]')].reduce((bits, input, i) =>
+            bits | (input.checked ? 1<<i : 0), 0);
+          complete = mask === 15;
+          if (!complete && !write(partKey(ep), String(mask))) return paint(true);
+        }
+        if (done.has(ep) !== complete) {
+          if (complete) done.add(ep); else done.delete(ep);
+          if (!write(progressKey, JSON.stringify([...done]))) return paint(true);
+          if (complete && isPart) write(partKey(ep), '0');
+          loadWatchedProgress();
+          editedEpisode = {id, ep};
+          try { renderCatalogShelves(); } finally { editedEpisode = undefined; }
+          return;
+        }
+        paint(true, '[data-part="' + el.dataset.part + '"]');
+      };
+      paint(editing, editing ? '[data-ep]' : null);
+    }
+  }
+
   // The responsive workspace defines these functions before this script loads.
   if (typeof myTrackerStatuses !== "undefined") {
     myTrackerStatuses.push("Rewatching");
@@ -153,6 +301,7 @@ window.tgwProgressKey = function (id) {
       renderList();
       var panel = document.getElementById("my-tracker-panel");
       renderRecap(panel, wasOpen);
+      attachViewingOptions(panel);
       var intro = panel?.querySelector("p");
       if (intro) intro.textContent += " Rewatching uses a separate episode count and keeps your original progress.";
     };
