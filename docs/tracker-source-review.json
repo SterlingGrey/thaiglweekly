@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-19T13:16:37.431226+00:00",
-  "scope": "Saturday morning partial review ahead of Saturday Bangkok slots. Current main/live JSON and classic Tracker match after PR228. Official iQIYI Under Her Rules remains updated to6/8; WeTV My Boss I Love You lists full EP1–3, EP2–3 VIP; Netflix Oxytoxin exposes full EP1–6 with runtimes/synopses, not ten released episodes. No new full episodes confirmed before slots.",
+  "checkedAt": "2026-12-19T19:16:35.232094+00:00",
+  "scope": "Saturday afternoon partial review after Bangkok slots. Official iQIYI Under Her Rules full EP7 order7/episodeType0/VIP_MARK confirmed. Netflix Oxytoxin full EP7 has53min runtime and synopsis; header now says8 rather than10, not enough alone to alter total. Publish both EP7 updates. WeTV My Boss I Love You still lists full EP1–3; retain row pending EP4 corroboration. Intimacy quota already used today: Buy My Boss, Built in Love, Love Bound in progress.csv; no extra attempts.",
   "open": [
-    "Recheck Saturday titles after their release slots; no EP7/EP4 inferred from cadence or total episode headers.",
-    "Exact release timestamps, country playback and subtitles untested. Other airing titles and near premieres outside partial scope.",
-    "Built in Love count/access conflict retained without recheck this pass. Catalog-wide verified_at remains 2026-10-22."
+    "My Boss I Love You EP4 not present in current WeTV extraction after Saturday slot; retain EP3 pending direct official corroboration/alternate edition check.",
+    "Oxytoxin Netflix total header changed10to8; edition/total conflict needs official corroboration before changing stored total or future rows.",
+    "Exact release timestamps/country playback/subtitles untested. Other titles outside partial scope; catalog-wide verified_at remains2026-10-22."
   ]
 }
