@@ -426,7 +426,7 @@ function evidencePanel(series) {
   const conflicts = conflictBox(series);
   const sources = sourceLine(series);
   const review = series.heat_review;
-  const styleNote = review ? `<p class="style-review"><strong>On-screen intimacy</strong> · ${esc(review.basis)} Reviewed ${esc(review.checked)}. ${review.evidence.map(({episode,url}) => `<a href="${esc(url)}" target="_blank" rel="noreferrer">${episode === 'film' ? 'Film review' : 'Episode ' + episode + ' review'}</a>`).join(' · ')}</p>` : "";
+  const styleNote = review ? `<p class="style-review"><strong>On-screen intimacy</strong> · ${esc(review.basis)} Reviewed ${esc(review.checked)}. ${review.evidence.map(({episode,url,kind}) => `<a href="${esc(url)}" target="_blank" rel="noreferrer">${episode === 'film' ? 'Film' : 'Episode ' + episode} ${kind === 'clip' ? 'clip' : 'review'}</a>`).join(' · ')}</p>` : "";
   if (!availabilityDetail && !versions && !conflicts && !sources && !styleNote) return "";
   const summaryLabel = versions ? "Version history, sources, and notes" : "Sources and detailed notes";
   return `<details class="card-evidence"><summary>${summaryLabel}</summary><div class="card-evidence-body">${styleNote}${versions}${availabilityDetail}${conflicts}${sources}</div></details>`;
