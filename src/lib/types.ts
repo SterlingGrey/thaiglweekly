@@ -92,6 +92,12 @@ export type Series = {
   sources: Source[];
   conflicts: Conflict[];
   heat: Heat;
+  heat_review?: {
+    decision: Exclude<Heat, "unset">;
+    checked: string;
+    basis: string;
+    evidence: { episode: number | "film"; url: string }[];
+  };
   tags: string[];
   availability_note?: string;
   wrap_note?: string;

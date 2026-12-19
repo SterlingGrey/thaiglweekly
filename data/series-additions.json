@@ -53,7 +53,7 @@
           "weight": "Do not list as GraceOaey. Title survived the recast."
         }
       ],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Amnesia",
         "Workplace",
@@ -113,7 +113,7 @@
         }
       ],
       "conflicts": [],
-      "heat": "bold",
+      "heat": "unset",
       "tags": [
         "Premieres 22 Oct 2026",
         "WeTV Original",
