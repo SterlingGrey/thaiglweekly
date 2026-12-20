@@ -3317,6 +3317,11 @@
           "label": "Official full-episode listing verified, separated from teasers/header totals.",
           "url": "https://wetv.vip/en/play/507916a4ee5xp3f/q4103zdwgqk",
           "checked": "2026-12-12"
+        },
+        {
+          "label": "Official WeTV playlist confirms full EP4 VIP, distinct from total count.",
+          "url": "https://wetv.vip/en/play/507916a4ee5xp3f",
+          "checked": "2026-12-20"
         }
       ],
       "conflicts": [],
@@ -3341,11 +3346,11 @@
           "name": "WeTV",
           "url": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7",
           "preferred": true,
-          "note": "WeTV lists full episodes 1–3 of a ten-episode series, with episode 3 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 3 exact release timestamp, country playback and subtitle rendering remain unverified."
+          "note": "WeTV lists full episodes 1–4 of a ten-episode series, with episodes 2–4 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified."
         }
       ],
       "confidence": "confirmed",
-      "availability_note": "WeTV lists full episodes 1–3 of a ten-episode series, with episode 3 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 3 exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "WeTV lists full episodes 1–4 of a ten-episode series, with episodes 2–4 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
       "wrap_note": "Filming is complete. The official teaser confirms Saturdays at 22:30 ICT on Channel 3HD from 28 Nov 2026.",
       "image": {
         "url": "assets/series/my-boss-i-love-you-official-poster.jpg",
@@ -3368,6 +3373,11 @@
           "checked": "2026-12-12",
           "note": "WeTV lists full episodes 1–3 of a ten-episode series, with episode 3 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 3 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://wetv.vip/en/play/507916a4ee5xp3f/q4103zdwgqk"
+        },
+        {
+          "checked": "2026-12-20",
+          "note": "WeTV lists full episodes 1–4 of a ten-episode series, with episodes 2–4 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "source": "https://wetv.vip/en/play/507916a4ee5xp3f"
         }
       ]
     },
