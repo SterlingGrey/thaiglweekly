@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-12-20T13:19:47.236734+00:00",
-  "scope": "Sunday morning partial review. Main/live JSON matched. WeTV confirms My Boss I Love You full EP4 VIP, resolving prior pending source. Love Bound source check ahead of Sunday slot. Intimacy attempts today: My Boss I Love You, Oxytoxin, Love on Hire; no reliable edition-specific scene evidence sufficient to classify, all deferred and remain unbadged.",
+  "checkedAt": "2026-12-20T19:21:37.599006+00:00",
+  "scope": "Sunday PM partial review after Bangkok slot. Official iQIYI Love Bound fullEP7 VIP metadata confirmed; publish independently. Intimacy quota3/3 already used today; existing supported badge retained.",
   "open": [
-    "Love Bound Sunday slot ahead; retain last confirmed EP6 until official fullEP7 evidence.",
-    "Intimacy queue: three attempts consumed20Dec; no further attempts this Eastern day. Secondary search results/fan discussion did not establish edition and extent of released scenes.",
-    "Exact release timestamps/country playback/subtitles untested. Oxytoxin total-header and Built in Love count conflicts retained. Other titles outside partial scope; fullverified_at2026-10-22."
+    "Exact release timestamps/country playback/subtitles untested.",
+    "Other titles outside partial scope; Oxytoxin total-header and Built in Love count conflicts retained. Catalog-wide verified_at2026-10-22 unchanged."
   ]
 }
