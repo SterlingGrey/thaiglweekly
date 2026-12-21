@@ -1,52 +1,52 @@
 {
   "featuredStory": {
-    "mobileFocusY": 4,
-    "label": "Thai GL Weekly · Featured",
-    "title": "Becky Armstrong, in Command of the Frame",
-    "description": "From Thai GL and Nanno to her debut EP and first world tour, Becky Armstrong has widened the frame around her work.",
-    "href": "/essays/becky-in-command-of-the-frame/",
-    "linkLabel": "Read the Becky feature",
-    "src": "assets/becky-feature/becky-vogue-thailand.jpg",
+    "mobileFocusY": 42,
+    "label": "Thai GL Weekly · Christmas week",
+    "title": "Six Baht a Vote",
+    "description": "Steph and Dao wish you a merry Christmas. Inside this week’s issue, we follow the money behind fan votes and pick six Thai GL shows for the holidays.",
+    "href": "/newsletter/issue-016/#six-baht-a-vote",
+    "linkLabel": "Read the feature",
+    "src": "assets/newsletter/issue-016/welcome-poster.jpg",
     "width": 1280,
-    "height": 1600,
-    "alt": "Becky Armstrong in a red dress beside a ship’s wheel",
-    "caption": "Becky Armstrong, photographed by @keny___v for Vogue Thailand."
+    "height": 720,
+    "alt": "Steph and Dao by a lit Christmas tree, in red and green",
+    "caption": "Steph and Dao in this week’s Christmas welcome."
   },
   "issue": {
-    "number": "015",
-    "dateLabel": "Monday 14 December",
-    "href": "newsletter/issue-015/",
-    "eventLink": {
-      "label": "Becky’s UNSPOKEN concert in Manila",
-      "href": "/unspoken/#manila"
-    },
+    "number": "016",
+    "dateLabel": "Monday 21 December",
+    "href": "newsletter/issue-016/",
     "stories": [
       {
         "label": "The newsletter",
-        "title": "Becky Armstrong, in command of the frame",
-        "description": "The full Becky feature, Steph’s opening note and the week’s viewing diary.",
-        "linkLabel": "Read Issue 015"
+        "title": "Six Baht a Vote",
+        "description": "Who gets the money when fans pay to vote for their favorite actress?",
+        "linkLabel": "Read Issue 016"
       },
       {
         "label": "The viewing guide",
-        "title": "This week’s viewing diary",
-        "description": "Official viewing links for Buy My Boss, Built in Love and Under Her Rules.",
-        "href": "newsletter/issue-015/#viewing-guide",
-        "linkLabel": "See the weekly guide"
+        "title": "Six shows for Christmas week",
+        "description": "An old spark in a new office, two rivals on the same project and a wedding that goes off script.",
+        "href": "newsletter/issue-016/#viewing-guide",
+        "linkLabel": "Find a show"
       },
       {
-        "label": "Video · 1:02",
-        "title": "A welcome from Steph and Dao",
-        "description": "Join us in the kitchen for Becky’s cover story and a first look at the free site updates.",
-        "href": "newsletter/issue-015/welcome/",
+        "label": "Video · 0:26",
+        "title": "A Christmas welcome from Steph and Dao",
+        "description": "A holiday wish from both of us and a first word about the new Tracker guide.",
+        "href": "newsletter/issue-016/welcome/",
         "linkLabel": "Watch the welcome",
         "film": {
-          "poster": "/assets/newsletter/issue-015/kitchen.jpg",
-          "src": "/assets/newsletter/issue-015/welcome.mp4",
-          "captions": "/assets/newsletter/issue-015/welcome.en.vtt"
+          "poster": "/assets/newsletter/issue-016/welcome-poster.jpg",
+          "src": "/assets/newsletter/issue-016/welcome.mp4",
+          "captions": "/assets/newsletter/issue-016/welcome.en.vtt"
         }
       }
-    ]
+    ],
+    "eventLink": {
+      "label": "The Next Shades on December 22",
+      "href": "/newsletter/issue-016/#diary"
+    }
   },
   "verifiedAirings": [
     {
