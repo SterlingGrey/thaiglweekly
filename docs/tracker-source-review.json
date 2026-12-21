@@ -1,9 +1,8 @@
 {
-  "checkedAt": "2026-12-21T13:18:21.571426+00:00",
-  "scope": "Monday AM partial official-source review: Love Bound official album retains EP7; Love on Hire playlist extraction badge-only, retain confirmed EP10VIP. Main/live catalog match. Three intimacy title attempts: Love Me to Hurt Me, Third Person, Khom Khlang; edition/scene evidence pending, no badges inferred.",
+  "checkedAt": "2026-12-21T19:23:43.049539+00:00",
+  "scope": "Monday PM partial review. Official Love Bound retains7/8; WeTV My Boss I Love You retainsEP4 VIP (web cached yesterday). No newly confirmed changes. Intimacy quota3/3 already consumed AM: Love Me to Hurt Me, Third Person, Khom Khlang deferred; no extra attempts.",
   "open": [
-    "Love Me to Hurt Me targeted episode review search inconclusive. Third Person and Khom Khlang reviews discuss intimacy but edition attribution needs corroboration before classification.",
-    "WeTV badge-only extraction cannot establish tier change. Exact timestamps/country playback/subtitles untested.",
-    "Other titles outside partial scope. Oxytoxin total-header/Built in Love count conflicts retained. Catalog-wide verified_at2026-10-22 unchanged."
+    "Other airing titles/near premieres outside partial scope. WeTV cache limits current tier certainty; retain last confirmed row.",
+    "Oxytoxin total-header/Built in Love count conflicts retained. Exact times/country playback/subtitles untested. Catalog-wide verified_at2026-10-22 unchanged."
   ]
 }
