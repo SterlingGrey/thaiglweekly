@@ -1,8 +1,9 @@
 {
-  "checkedAt": "2026-12-20T19:21:37.599006+00:00",
-  "scope": "Sunday PM partial review after Bangkok slot. Official iQIYI Love Bound fullEP7 VIP metadata confirmed; publish independently. Intimacy quota3/3 already used today; existing supported badge retained.",
+  "checkedAt": "2026-12-21T13:18:21.571426+00:00",
+  "scope": "Monday AM partial official-source review: Love Bound official album retains EP7; Love on Hire playlist extraction badge-only, retain confirmed EP10VIP. Main/live catalog match. Three intimacy title attempts: Love Me to Hurt Me, Third Person, Khom Khlang; edition/scene evidence pending, no badges inferred.",
   "open": [
-    "Exact release timestamps/country playback/subtitles untested.",
-    "Other titles outside partial scope; Oxytoxin total-header and Built in Love count conflicts retained. Catalog-wide verified_at2026-10-22 unchanged."
+    "Love Me to Hurt Me targeted episode review search inconclusive. Third Person and Khom Khlang reviews discuss intimacy but edition attribution needs corroboration before classification.",
+    "WeTV badge-only extraction cannot establish tier change. Exact timestamps/country playback/subtitles untested.",
+    "Other titles outside partial scope. Oxytoxin total-header/Built in Love count conflicts retained. Catalog-wide verified_at2026-10-22 unchanged."
   ]
 }
