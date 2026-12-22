@@ -1055,7 +1055,7 @@ function buildPrivacy() {
     <p>Trending This Week counts the first time you open each title’s sourced notes per Tracker page load. A separate Cloudflare counter receives the title code without cookies, referrer, saved list or reader ID. Browsers signaling Global Privacy Control or Do Not Track skip counting. Cloudflare handles ordinary network information to deliver requests. The counter stores daily totals for the current Bangkok day and seven previous days. Only the five qualifying title names appear publicly, once enough activity is available.</p>
     <p>We use Cloudflare Web Analytics to estimate visits and page views and measure page performance. We do not use Google Analytics. We do not set tracking cookies.</p>
     <p>Our readership reports are private. They show totals by page, referring site and device type. See <a href="/audience.html">how we measure readership</a>. Optional translation has its own language setting, described below.</p>
-    <p>Through December 19, 2026, Eastern time, we are testing how much of selected public articles comes into view. Your browser sends an article code, increments of time when the text is visible and indicators for reading milestones to a separate counter hosted by Cloudflare. The timer pauses in hidden tabs. The test skips browsers that signal Global Privacy Control or Do Not Track.</p>
+    <p>Our test of how much of selected articles came into view ended on December 19, 2026, Eastern time. During the test, your browser sent an article code, increments of time when the text is visible and indicators for reading milestones to a separate counter hosted by Cloudflare. The timer paused in hidden tabs. The test skipped browsers that signal Global Privacy Control or Do Not Track.</p>
     <p>The counter keeps daily article totals for up to four weeks. It does not store IP addresses, create reader identifiers, set cookies or link activity to subscriptions. Cloudflare handles ordinary network information to deliver requests. We do not publish the figures.</p>
     <h2 id="translation">Optional page translation</h2>
     <p>The homepage, editorial pages, viewing guides and Tracker offer an optional automatic reading translation. The external translator loads only when you choose to enable it. Choosing it connects your browser to GTranslate and Google Translate: public page text is processed for translation, and those services receive normal connection information such as your IP address. Their own privacy policies apply.</p>
@@ -1093,6 +1093,7 @@ function buildPrivacy() {
     title: "Privacy — Thai GL Weekly",
     desc: "How Thai GL Weekly handles newsletter and member information and reader echoes.",
     current: "privacy",
+    showStamp: false,
     body,
   });
 }
@@ -1103,9 +1104,9 @@ function buildTerms() {
   <article class="prose">
     <h1>Terms</h1>
     <p>Thai GL Weekly is free to read. The Tracker works without an account or a subscription. The Monday newsletter is optional and free. Trailers and pilots play free in the official player.</p>
-    <h2>Full Access</h2>
-    <p>Full Access is an optional paid membership. It costs $4 a month in US dollars. That is the whole price. It renews each month until you cancel.</p>
-    <p>Full Access adds a members' room to the free site:</p>
+    <h2>Premium</h2>
+    <p>Premium is an optional paid membership. It costs $4 a month in US dollars. That is the whole price. It renews each month until you cancel.</p>
+    <p>Premium adds a members' room to the free site:</p>
     <ul>
       <li>Your shows, saved to your account: the shows you follow and the episodes you have watched, on any device you sign in from.</li>
       <li>A private calendar of the shows you follow, in your own time zone, for Apple or Google Calendar.</li>
@@ -1131,8 +1132,9 @@ function buildTerms() {
   ${footer()}`;
   return shell({
     title: "Terms — Thai GL Weekly",
-    desc: "Terms for the free Thai GL Weekly site and optional Full Access membership.",
+    desc: "Terms for the free Thai GL Weekly site and optional Premium membership.",
     current: "terms",
+    showStamp: false,
     body,
   });
 }
@@ -1143,7 +1145,7 @@ function buildRefund() {
   <article class="prose">
     <h1>Refunds</h1>
     <p>The free site and the Monday email cost nothing, so there is nothing to refund there.</p>
-    <p>Full Access is $4 a month. You can cancel at any time, and your membership runs to the end of the month you paid for. We do not refund part of a month.</p>
+    <p>Premium is $4 a month. You can cancel at any time, and your membership runs to the end of the month you paid for. We do not refund part of a month.</p>
     <p>If you were charged in error, or charged after you cancelled, write to hello@thaiglweekly.com and we will put it right.</p>
     <p>Nothing here limits any right you have under the consumer law of the country you live in.</p>
     <p style="margin-top:24px"><a href="tracker.html">Back to the tracker</a></p>
@@ -1151,8 +1153,9 @@ function buildRefund() {
   ${footer()}`;
   return shell({
     title: "Refunds — Thai GL Weekly",
-    desc: "Cancellation and refund information for Thai GL Weekly Full Access.",
+    desc: "Cancellation and refund information for Thai GL Weekly Premium.",
     current: "refund",
+    showStamp: false,
     body,
   });
 }
@@ -1167,7 +1170,7 @@ function buildAudience() {
     <p>Counts are estimates. A repeat visit can raise them, and a browser that blocks analytics can leave a page view out. A quiet page in a report may also reflect a gap in coverage.</p>
     <h2>What stays private</h2>
     <p>We keep our reports private. We use no tracking cookies.</p>
-    <p>Through December 19, 2026, Eastern time, we are testing a counter on selected public articles. It adds up the time article text is visible in a foreground tab and counts when parts of the story come into view, including its last paragraph. These totals cannot tell us who visited or whether someone read every word.</p>
+    <p>Our article counter test ended on December 19, 2026, Eastern time. It measured how long an article was visible in the active tab and how often readers reached parts of the story, including the last paragraph. These totals cannot tell us who visited or whether someone read every word.</p>
     <p>Read our <a href="/privacy.html">privacy notice</a> for details about newsletter links, comments and optional translation.</p>
   </article>
   ${footer()}`;

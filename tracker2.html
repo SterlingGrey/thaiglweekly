@@ -458,7 +458,7 @@
         <div class="p-3 rounded-xl bg-obsidian-900 border border-white/10 flex flex-col justify-between gap-2">
           <div>
             <div class="font-display font-bold text-white text-sm">Buy My Boss</div>
-            <p class="text-purple-200/85 mt-1 leading-relaxed">Filming wrapped confirmed by the official series account. Premiere airtime still awaits an official source.</p>
+            <p class="text-purple-200/85 mt-1 leading-relaxed">The uncut edition airs Wednesdays at 7 p.m. Bangkok time on iQIYI.</p>
           </div>
           <button onclick="jumpToSeries('Buy My Boss')" class="self-start text-gold-400 hover:underline font-display font-semibold text-xs">
             Search in tracker →
@@ -508,7 +508,7 @@
         <div class="p-3 rounded-xl bg-obsidian-900 border border-white/10 flex flex-col justify-between gap-2">
           <div>
             <div class="font-display font-bold text-white text-sm">Love on Hire</div>
-            <p class="text-purple-200/85 mt-1 leading-relaxed">WeTV lists EP2, but its exact release date is unverified. EP3 on 29 October and the 10-episode total are confirmed; remaining episode dates are not extrapolated.</p>
+            <p class="text-purple-200/85 mt-1 leading-relaxed">WeTV lists all ten uncut episodes. Episodes 2–10 require VIP.</p>
           </div>
           <button onclick="jumpToSeries('Love on Hire')" class="self-start text-gold-400 hover:underline font-display font-semibold text-xs">
             Search in tracker →
@@ -1986,12 +1986,18 @@
       };
       const linksOf = node => [...node.querySelectorAll('a[href]')].map(a => ({label:escapeHTML(a.textContent.trim()),url:escapeHTML(a.getAttribute('href')),primary:!!a.closest('.platform-row') && !/homepage|TBA|not.*verified/i.test(a.textContent+' '+a.title),viewing:!!a.closest('.platform-row'),styleReview:!!a.closest('.style-review')}));
       const confidenceOf = node => ({confirmed:'Confirmed',announced:'Announced','fan-sourced':'Fan-sourced',unverified:'Unverified',aired:'Aired / released',released:'Aired / released'})[node.dataset.confidence] || read(node,'.conf') || 'Unverified';
+      function cardSchedule(node) {
+        const meta = node.querySelector('.cc-meta');
+        if (!meta) return read(node,'.schedule-box');
+        return [...meta.children].filter(el => !el.classList.contains('tag-heat'))
+          .map(el => el.textContent.trim()).filter(Boolean).join(' · ');
+      }
       const entry = (node,shelf) => {
         const title = titleOf(node);
         const track = node.querySelector('.ep-track');
         const id = node.dataset.seriesId || track?.dataset.show;
         if (!title || !id) throw new Error('Unrecognised Tracker card in '+shelf);
-        return {id,shelf,title:escapeHTML(title),thaiTitle:escapeHTML(read(node,'.th')),pair:escapeHTML(read(node,'.show-pairing, .cc-pairing')),studio:escapeHTML(node.dataset.studio || read(node,'.show-studio').split(' · ')[0] || read(node,'.cc-meta').split(' · ')[0]),studios:studioNames(node.dataset.studio || ''),platforms:[...STREAMING_PLATFORMS,...THAI_BROADCASTERS].filter(p=>read(node,'.platform-row').toLowerCase().includes(p.id.toLowerCase())).map(p=>p.id),confidence:confidenceOf(node),heat:contentStyleOf(node),scheduleText:escapeHTML(read(node,'.schedule-box, .cc-meta')),totalEpisodes:Number(track?.dataset.total)||0,nextAt:node.querySelector('.sch-next [data-air-at]')?.dataset.airAt,allowedEpisodes:[...node.querySelectorAll('.ep-pill:not(.ep-future)')].map(p=>Number(p.dataset.ep)),defaultWatched:0,image:escapeHTML(node.querySelector('img')?.getAttribute('src') || 'assets/favicon.png'),synopsis:escapeHTML(read(node,'.show-facts, .show-studio')),sourcedNote:escapeHTML([...node.querySelectorAll('.avail-line,.card-evidence')].map(n=>n.textContent.trim()).join(' · ')),noteStatus:'caveat',links:linksOf(node)};
+        return {id,shelf,title:escapeHTML(title),thaiTitle:escapeHTML(read(node,'.th')),pair:escapeHTML(read(node,'.show-pairing, .cc-pairing')),studio:escapeHTML(node.dataset.studio || read(node,'.show-studio').split(' · ')[0] || read(node,'.cc-meta').split(' · ')[0]),studios:studioNames(node.dataset.studio || ''),platforms:[...STREAMING_PLATFORMS,...THAI_BROADCASTERS].filter(p=>read(node,'.platform-row').toLowerCase().includes(p.id.toLowerCase())).map(p=>p.id),confidence:confidenceOf(node),heat:contentStyleOf(node),scheduleText:escapeHTML(cardSchedule(node)),totalEpisodes:Number(track?.dataset.total)||0,nextAt:node.querySelector('.sch-next [data-air-at]')?.dataset.airAt,allowedEpisodes:[...node.querySelectorAll('.ep-pill:not(.ep-future)')].map(p=>Number(p.dataset.ep)),defaultWatched:0,image:escapeHTML(node.querySelector('img')?.getAttribute('src') || 'assets/favicon.png'),synopsis:escapeHTML(read(node,'.show-facts, .show-studio')),sourcedNote:escapeHTML([...node.querySelectorAll('.avail-line,.card-evidence')].map(n=>n.textContent.trim()).join(' · ')),noteStatus:'caveat',links:linksOf(node)};
       };
       const catalog=[];
       for (const shelf of SHELVES_META) {
