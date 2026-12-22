@@ -1,6 +1,7 @@
 import {nextUp} from './next-up.mjs';
 const $=id=>document.getElementById(id);
 const icons={
+ film:'M3 4h18v16H3zM3 8h18M3 16h18M8 4v4m8-4v4M8 16v4m8-4v4M11 10l3 2-3 2z',
  crown:'M3 6l5 5 4-8 4 8 5-5-2 11H5L3 6ZM6 21h12',
  arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',
  save:'M6 3h12v18l-6-4-6 4V3Z',done:'m5 12 4 4L19 6',
@@ -83,10 +84,16 @@ function offer(){
  const lead=story?'Keep a story you love.':member?'Bring your shows along.':'Pick up where <br>you left off.';
  const deck=story?'Put “'+esc(story.title)+'” on your reading list. When you’re ready, it’ll be there.':
   list.length?'You’ve saved '+quantity()+' here. With Premium, your list goes wherever you sign in.':'Start on your laptop. Open your phone later and see exactly which episode comes next.';
- const perks=[['devices','One watchlist on every device','Keep your shows and episode progress together.'],['calendar','Your own calendar','See upcoming episodes from the shows you follow in Apple or Google Calendar.'],['read','Reading list and private films','Save stories for later and watch 12 captioned outtakes.'],['star','Tonight in Bangkok','Open your viewing guide on the site, in your time zone. Extra emails are optional and aren’t included at launch.']];
+ const perks=[
+  ['devices','One watchlist on every device','Keep your shows and episode progress together.'],
+  ['film','Still Rolling','Watch 12 captioned outtakes from our short films.'],
+  ['calendar','Your own calendar','See upcoming episodes from the shows you follow in Apple or Google Calendar.'],
+  ['star','Tonight in Bangkok','See what’s on in your time zone. The guide is on the site, with no extra email.'],
+  ['read','Your reading list','Save stories for later and pick them up on any device.']
+ ];
  return `<a class="back" href="${backURL}">${icon('back')} ${backLabel}</a><div class="offer">
  <section class="intro"><div class="opener"><div class="kicker">Thai GL Weekly Premium</div><h1>${lead}</h1><p>${deck}</p><a href="#choices" class="mobile-price">${member?"Review my choices":"$4 a month · See what’s included"} ${icon("arrow")}</a></div>
- <div id="choices" class="perks">${perks.map(([ic,title,text])=>`<div class="perk">${icon(ic)}<div><b>${title}</b><p>${text}</p></div></div>`).join('')}</div>
+ <div id="choices" class="perks">${perks.map(([ic,title,text])=>`<div class="perk${ic==='film'?' screening':''}">${icon(ic)}<div>${ic==='film'?'<span class="film-label">Members only</span>':''}<b>${title}</b><p>${text}</p></div></div>`).join('')}</div>
  <div class="bottom">${member?'':'<div class="price"><strong>$4 USD a month</strong><span>About 92¢ a week</span></div>'}
  <div class="actions">${button('join',(member?'Review my choices':'Join Premium')+icon('arrow'),'btn')}<a href="${backURL}" class="text">${member?backLabel:'Stay on the free side'}</a></div>
  <small>${member?'Your free Tracker stays on this device.':'Monthly renewal. Cancel anytime. The articles, Monday newsletter and free Tracker stay free.'}</small>

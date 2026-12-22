@@ -78,3 +78,9 @@ a.back{display:inline-flex}.links .pass{display:inline-flex;align-items:center;m
  .mobile-price svg{width:15px;transform:rotate(90deg)}
  #choices{scroll-margin-top:20px}
 }
+
+.perk.screening{margin:5px 0;padding:15px 18px;border-radius:12px;background:var(--red);color:var(--white)}
+.screening svg{width:26px;height:26px;color:var(--gold)}
+.screening .film-label{display:block;font-size:11px;line-height:1.5;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.screening b{display:block;font:680 29px/1.1 var(--serif);margin:2px 0 4px}
+.screening p{color:var(--white);margin:0;max-width:44ch}
