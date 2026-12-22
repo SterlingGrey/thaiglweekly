@@ -33,3 +33,10 @@ test('free edition has no Stripe checkout or member files and explains renewal, 
  assert.match(read('terms.html'),/Monday newsletter, free Tracker and public stories stay free/);
  assert.doesNotMatch(read('terms.html'),/Starts in December/);
 });
+
+test('Still Rolling and saved stories have separate places on the offer',()=>{
+ const offer=read('join/offer.js');
+ assert.match(offer,/\['film','Still Rolling','Watch 12 captioned outtakes/);
+ assert.match(offer,/\['read','Your reading list','Save stories for later/);
+ assert.doesNotMatch(offer,/Reading list and private films/);
+});
