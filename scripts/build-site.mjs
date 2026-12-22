@@ -1065,10 +1065,11 @@ function buildPrivacy() {
     <p>MailerLite stores the list and sends the issues.</p>
     <p>We never sell your email address or add you to unrelated mailing lists. The free newsletter is one issue a week. Signup confirmation, welcome and necessary account messages are separate from that weekly edition. You can unsubscribe using the link in any newsletter.</p>
     <h2>If you become a member</h2>
+    <p>If you choose to copy your free Tracker list, this browser holds a temporary copy for up to 20 minutes. Premium reads the selection once after sign-in and payment. The original stays on your device. A local preference changes the menu label for returning readers.</p>
     <p>A member account adds the following to what we hold:</p>
     <ul>
       <li>Your email address, used to sign you in and to check that your membership is current.</li>
-      <li>What you save: the shows you follow, the episodes you mark as watched, your time zone, and whether you have asked for member emails.</li>
+      <li>What you save: the shows you follow, watched episodes, favorite people and pairings, saved articles, time zone and guide preferences.</li>
       <li>A private calendar link. We store a scrambled form of it, not the link itself.</li>
     </ul>
     <p>We never see or store your card number. Payment is taken by Stripe.</p>
@@ -1076,7 +1077,7 @@ function buildPrivacy() {
     <ul>
       <li>Clerk signs you in.</li>
       <li>Stripe takes payment and runs your billing page.</li>
-      <li>MailerLite holds the email list and sends our email.</li>
+      <li>MailerLite sends the free Monday newsletter if you subscribe separately. Buying Premium leaves that choice alone.</li>
       <li>Cloudflare hosts the members' room and stores what you save.</li>
     </ul>
     <p>The free Tracker is unchanged. Without an account, your list stays in your own browser.</p>
@@ -1109,10 +1110,10 @@ function buildTerms() {
       <li>Your shows, saved to your account: the shows you follow and the episodes you have watched, on any device you sign in from.</li>
       <li>A private calendar of the shows you follow, in your own time zone, for Apple or Google Calendar.</li>
       <li>The week ahead in your own time zone.</li>
-      <li>A daily email, Tonight in Bangkok, delivered to your inbox reminding you what's playing that evening. Starts in December.</li>
+      <li>Tonight in Bangkok, an on-site viewing guide, plus a reading list and a collection of captioned outtakes.</li>
     </ul>
     <p>More is on the way, and we will name each thing here when it is working, not before.</p>
-    <p>Nothing free today moves behind the membership.</p>
+    <p>The Monday newsletter, free Tracker and public stories stay free. Buying Premium does not subscribe you to any newsletter. Optional member email delivery is not part of this launch.</p>
     <h2>Reader echoes</h2>
     <p>You can submit a note and an optional public name through <a href="tide-and-shadow-echoes.html">Echoes</a>. We review submissions before public display. If approved, your note may appear with the supplied name or as “Reader” if you leave it blank. Please leave out private details.</p>
     <h2>What we promise</h2>
