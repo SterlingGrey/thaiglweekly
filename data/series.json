@@ -7615,10 +7615,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/mdOlxH11WnQ/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "mdOlxH11WnQ",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/twenty-three-five-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.gmm25.com/shows_detail.html?id=1128",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       },
       "availability_note": "Official GMMTV YouTube episodes carry English subtitles. Netflix availability was announced for eleven Southeast Asian countries."
     },
@@ -7807,10 +7807,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/Xg2DxxEfZ80/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "Xg2DxxEfZ80",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/apple-my-love-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.imdb.com/title/tt33255388/",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Kongthup Production."
       }
     },
     {
@@ -8606,10 +8606,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/bQSU74hRedU/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "bQSU74hRedU",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/blank-the-series-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.themoviedb.org/tv/244448-blank-the-series",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with 9StarStudios."
       }
     },
     {
