@@ -1,0 +1,66 @@
+body nav[data-site-navigation] a.weekly-door,body a.weekly-door{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;
+  padding:3px 12px;border-radius:30px;border:1px solid #d9b777;box-sizing:border-box;
+  background:#faeed5;color:#60361d;text-decoration:none;font:650 14px/1.2 system-ui,sans-serif;
+  white-space:nowrap;letter-spacing:normal;text-transform:none
+}
+body a.weekly-door svg,body a.weekly-invite svg{display:block;flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+body nav[data-site-navigation] a.weekly-door:hover,body a.weekly-door:hover{background:#f6dfb4;color:#482516}
+body nav[data-site-navigation] a.weekly-door:focus-visible,body a.weekly-door:focus-visible,body a.weekly-invite:focus-visible{outline:3px solid #c39746;outline-offset:2px}
+body nav[data-compact] .tgw-bar a.weekly-shortcut{width:42px;min-height:44px;padding:0;margin:0 0 0 auto;border:0;background:transparent;color:#835422}
+body nav[data-compact] .tgw-bar a.weekly-shortcut svg{width:22px;height:22px}
+body nav[data-compact] .tgw-bar a.weekly-shortcut span{display:none}
+body nav[data-compact] #weekly-sections a.weekly-door{min-height:44px}
+@media(max-width:380px){
+ body nav[data-compact] .tgw-bar{gap:1px}
+ body nav[data-compact] .tgw-bar a.tgw-title{font-size:20px}
+ body nav[data-compact] .tgw-bar>button{padding:0 3px;gap:5px;min-width:70px}
+}
+@media(max-width:349px){
+ body nav[data-compact] .tgw-bar a.tgw-title{font-size:18px}
+ body nav[data-compact] .tgw-bar a.weekly-shortcut{width:38px}
+}
+@media(max-width:319px){body nav[data-compact] .tgw-bar a.weekly-shortcut{display:none}}
+@media(max-width:639px){body nav[data-compact] #weekly-sections a[href="/subscribe.html"]{grid-column:1/-1}}
+body a.weekly-invite{
+ display:flex;align-items:center;justify-content:flex-start;gap:14px;text-align:left;
+ width:100%;max-width:710px;box-sizing:border-box;margin:26px auto;padding:17px 20px;
+ border:1px solid #e1cba2;border-radius:14px;background:#fcf4e3;color:#60232d;
+ font:500 16px/1.4 system-ui,sans-serif;text-decoration:none;letter-spacing:normal;white-space:normal
+}
+body a.weekly-invite:hover{color:#421620;background:#f9eacb;text-decoration:none}
+body a.weekly-invite strong{display:block;font:700 20px/1.18 Georgia,serif;color:inherit}
+body a.weekly-invite small{display:block;color:#775137;font:550 13px/1.4 system-ui,sans-serif;margin-top:4px}
+body a.weekly-invite svg{color:#835625;width:22px;height:22px}
+body a.weekly-invite svg:last-child{margin-left:auto}
+#my-tracker-panel a.weekly-invite{margin:12px 0 0;padding:15px;gap:10px}
+#my-tracker-panel a.weekly-invite strong{font-size:18px}
+body #tracker a.weekly-invite{margin:14px 0 0;padding:0;gap:10px;background:transparent;border:0;color:inherit}
+body #tracker a.weekly-invite strong{font:650 16px/1.3 system-ui,sans-serif}
+body #tracker a.weekly-invite small,body #tracker a.weekly-invite svg{color:inherit}
+body #tracker a.weekly-invite:hover strong{text-decoration:underline}
+body #tracker a.weekly-invite svg:last-child{display:none}
+@media(max-width:680px){
+ body a.weekly-invite{margin:20px auto;gap:10px;padding:15px}
+ body a.weekly-invite strong{font-size:18px}
+ body a.weekly-invite svg:last-child{width:16px}
+}
+@media(max-width:1050px){
+ body a.weekly-tracker-door{padding:6px;width:38px;height:38px}
+ body a.weekly-tracker-door span{display:none}
+}
+@media print{body a.weekly-door,body a.weekly-invite,body nav[data-site-navigation] a.weekly-door{display:none}}
+@media(min-width:961px){
+ body nav.primary[data-site-navigation] .wrap{align-items:center;justify-content:center;gap:0 4px;padding:4px 0}
+ body nav.primary[data-site-navigation] .wrap a{font-size:clamp(13px,1.04vw,15px);padding-inline:clamp(4px,.53vw,9px)}
+ body nav.primary[data-site-navigation] .wrap a.weekly-door{min-height:36px;padding-inline:12px}
+}
+body main>a[data-weekly-invite="story"]{width:min(710px,100% - 36px)}
+#saved-show-schedule li{column-gap:8px;row-gap:3px}
+.weekly-paused{display:inline-flex;align-items:center;min-height:44px;font:500 14px/1.5 system-ui,sans-serif;opacity:.85}
+#tracker a.weekly-invite{opacity:1}
+@media(max-width:460px){
+ #my-tracker-panel a.weekly-invite{padding:14px 10px}
+ #my-tracker-panel a.weekly-invite small{font-size:12px}
+ #my-tracker-panel a.weekly-invite svg:last-child{display:none}
+}

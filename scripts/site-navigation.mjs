@@ -1,5 +1,5 @@
 // Synchronize the public site menu after the individual pages have been built.
-import { existsSync, readFileSync, readdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,6 +19,7 @@ const links = [
   ['/newsletter/', 'Issues'],
   ['/#hosts', 'Your Hosts'],
   ['/#footer', 'About'],
+  ['/join/', 'Premium'],
   ['/subscribe.html', 'Subscribe free'],
 ];
 
@@ -35,6 +36,9 @@ const publicDirectories = [
   'essays', 'fact-vs-fiction', 'newsletter', 'originals', 'listen', 'shop', 'shows', 'unspoken',
 ];
 const stylesheet = 'css/site-navigation.css';
+const crown = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5 5 4-8 4 8 5-5-2 11H5L3 6ZM6 21h12"/></svg>';
+const door = (extra='') => `<a class="weekly-door ${extra}" data-weekly-door href="/join/">${crown}<span>Premium</span></a>`;
+const joinAssets = '<link rel="stylesheet" href="/join/invitations.css"><script defer src="/join/invitations.js"></script>';
 const mobileAssets = '<link rel="stylesheet" href="/css/compact-menu.css">\n<script defer src="/js/compact-menu.js"></script>';
 const styleTag = `<link rel="stylesheet" href="/${stylesheet}">`;
 const sharedNav = /<nav\b[^>]* data-site-navigation(?:\s|>)[\s\S]*?<\/nav>/;
@@ -53,6 +57,7 @@ function* htmlFiles(directory) {
 function renderNav(path, kind) {
   const route = '/' + path.replace(/(^|\/)index\.html$/, '$1');
   const anchors = links.map(([href, label]) => {
+    if (href === '/join/') return door();
     const current = href === route ? ' aria-current="page"' : '';
     return `<a href="${href}"${current}>${label}</a>`;
   }).join('\n      ');
@@ -99,14 +104,26 @@ for (const path of [...rootPages, ...publicDirectories.flatMap(directory => [...
     .find(candidate => result.includes(candidate));
   if (anchor) {
     result = result.replace(mobileAssets + '\n', '');
-    result = result.replace(anchor, mobileAssets + '\n' + anchor);
+    result = result.replace(joinAssets + '\n', '');
+    result = result.replace(anchor, joinAssets + '\n' + mobileAssets + '\n' + anchor);
   }
   if (!result.includes(mobileAssets)) throw new Error('Missing menu assets in ' + path);
   if (result !== html) writeFileSync(filename, result);
   count += 1;
 }
 
+// Only the public offer and a same-browser transfer are served on the free domain.
+const tracker = join(out, 'tracker.html');
+const original = readFileSync(tracker, 'utf8');
+const place = '<nav aria-label="Primary navigation"';
+if (!original.includes(place)) throw Error('Tracker navigation changed');
+if (!original.includes('data-weekly-door')) {
+  const prompt = `<template id="weekly-prompt"><a href="/join/" class="weekly-invite" data-weekly-invite="tracker">${crown}<span><strong>Explore Premium</strong><small>$4 a month</small></span></a></template>`;
+  writeFileSync(tracker, original.replace('</head>', joinAssets + '</head>')
+     .replace(place, door('weekly-tracker-door') + place).replace('</body>', prompt + '</body>'));
+}
 if (out !== root) {
+  cpSync(join(root, 'join'), join(out, 'join'), {recursive:true});
   for (const asset of [stylesheet, 'css/compact-menu.css', 'js/compact-menu.js']) {
     copyFileSync(join(root, asset), join(out, asset));
   }
