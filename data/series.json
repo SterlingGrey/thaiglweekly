@@ -2764,10 +2764,6 @@
         },
         {
           "number": 9,
-          "airs_at": "2026-12-16T20:30:00+07:00"
-        },
-        {
-          "number": 10,
           "airs_at": "2026-12-23T20:30:00+07:00"
         }
       ],
@@ -2836,9 +2832,38 @@
           "label": "Direct official WeTV playlist: full EP8 VIP/full EP9 Express, separate EP9 teaser; header9 conflicts with prior10.",
           "url": "https://wetv.vip/en/play/z506bchzh793iok/y41034fmf4b",
           "checked": "2026-12-09"
+        },
+        {
+          "label": "WeTV’s official series page lists All 9 EPs. Sterling Grey confirmed nine episodes, with episode 9 the finale and next to air.",
+          "url": "https://wetv.vip/en/play/z506bchzh793iok",
+          "checked": "2026-12-22"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        {
+          "id": "built-in-love-finale-date",
+          "topic": "Episode count and finale date",
+          "claims": [
+            {
+              "claim": "Nine episodes in all.",
+              "source": "WeTV",
+              "url": "https://wetv.vip/en/play/z506bchzh793iok"
+            },
+            {
+              "claim": "Episode 9 airs 23 December, a week later than first planned. It also lists an episode 10 on 30 December.",
+              "source": "Sapphic Signal",
+              "url": "https://sapphicsignal.com/shows/built-in-love"
+            },
+            {
+              "claim": "Nine episodes, the last two released together on 9 December.",
+              "source": "BL & GL Flix",
+              "url": "https://blglflix.com/titles/built-in-love/"
+            }
+          ],
+          "weight": "Nine episodes, on WeTV’s own count and Sterling Grey’s confirmation. The GMM25 finale is shown for 23 December, following Sapphic Signal and the regular Wednesday slot. WeTV already lists episode 9 as Express access.",
+          "resolved": true
+        }
+      ],
       "heat": "unset",
       "tags": [
         "21 Oct 2026",
@@ -2846,7 +2871,7 @@
         "Architect",
         "Feng shui"
       ],
-      "total_episodes": 10,
+      "total_episodes": 9,
       "status": "upcoming",
       "year": 2026,
       "platforms": [
@@ -2857,12 +2882,12 @@
           "name": "WeTV",
           "uncut": true,
           "url": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)",
-          "note": "WeTV lists full episodes 1–8 in the uncut edition, with episodes 2–8 marked VIP. Full episode 9 is listed separately as Express access; this does not confirm its regular VIP release. Episode 9 also has a separate teaser. The current WeTV header says nine episodes, conflicting with the previously recorded ten-episode schedule; the finale count remains under review. Country playback and subtitle rendering have not been tested.",
+          "note": "WeTV lists all nine episodes in the uncut edition. Episodes 2–8 require VIP and episode 9 is listed as Express. Check the episode page for access in your country.",
           "preferred": true
         }
       ],
       "confidence": "confirmed",
-      "wrap_note": "Premiere, weekly broadcast slot, and ten-episode count are official.",
+      "wrap_note": "Nine episodes. The finale, episode 9, is set for GMM25 on Wednesday 23 December.",
       "image": {
         "url": "assets/series/built-in-love-official-poster.jpg",
         "kind": "poster",
@@ -2870,7 +2895,7 @@
         "checked": "2026-10-13",
         "permission": "Official promotional poster published by Studio Wabi Sabi; used for editorial identification on the Tracker. Rights remain with the respective rights holders; no separate reuse license is asserted."
       },
-      "availability_note": "WeTV lists full episodes 1–8 in the uncut edition, with episodes 2–8 marked VIP. Full episode 9 is listed separately as Express access; this does not confirm its regular VIP release. Episode 9 also has a separate teaser. The current WeTV header says nine episodes, conflicting with the previously recorded ten-episode schedule; the finale count remains under review. Country playback and subtitle rendering have not been tested.",
+      "availability_note": "WeTV lists all nine episodes in the uncut edition. Episodes 2–8 require VIP and episode 9 is listed as Express. Check the episode page for access in your country.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -2901,6 +2926,11 @@
           "checked": "2026-12-09",
           "note": "WeTV lists full episodes 1–8 in the uncut edition, with episodes 2–8 marked VIP. Full episode 9 is listed separately as Express access; this does not confirm its regular VIP release. Episode 9 also has a separate teaser. The current WeTV header says nine episodes, conflicting with the previously recorded ten-episode schedule; the finale count remains under review. Country playback and subtitle rendering have not been tested.",
           "source": "https://wetv.vip/en/play/z506bchzh793iok/y41034fmf4b"
+        },
+        {
+          "checked": "2026-12-22",
+          "note": "Total corrected from ten episodes to nine, matching WeTV’s official page. Episode 9 is the finale, moved from 16 to 23 December for the GMM25 broadcast. No GMM25 post for the new date was found.",
+          "source": "https://wetv.vip/en/play/z506bchzh793iok"
         }
       ]
     },
