@@ -5439,10 +5439,10 @@
       "confidence": "aired",
       "wrap_note": "Aired 2026-04-03 to 2026-05-22",
       "image": {
-        "url": "https://img.youtube.com/vi/gBnadwBRmeY/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "gBnadwBRmeY",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/hometown-romance-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://en.wikipedia.org/wiki/Hometown_Romance",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Change2561."
       }
     },
     {
