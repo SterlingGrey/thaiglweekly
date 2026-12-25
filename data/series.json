@@ -5315,10 +5315,10 @@
       "confidence": "aired",
       "wrap_note": "Aired 2026-04-24 to 2026-06-12",
       "image": {
-        "url": "https://img.youtube.com/vi/GNIr1yjXiV8/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "GNIr1yjXiV8",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/fulfill-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://x.com/archivesGLs/status/2045020654894751920",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Channel 3."
       }
     },
     {
