@@ -5253,10 +5253,10 @@
       "confidence": "aired",
       "wrap_note": "Aired 2026-05-06 to 2026-06-17",
       "image": {
-        "url": "https://img.youtube.com/vi/_icAFOe_Rrg/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "_icAFOe_Rrg",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/love-beyond-dreams-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.imdb.com/title/tt42322841/",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with MeMindY."
       }
     },
     {
