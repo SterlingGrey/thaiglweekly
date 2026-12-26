@@ -355,6 +355,23 @@
   .home-signup .ml-embedded .ml-form-embedSubmit{margin-bottom:0!important}
   .home-signup .ml-embedded .ml-form-successBody{margin-block:12px}
   .home-signup [hidden]{display:none!important}
+  .recognize{padding:clamp(22px,3vw,36px) 0;background:var(--surface-2);border-bottom:1px solid var(--line)}
+  .recognize .section-head{justify-content:start;gap:6px 22px;margin-bottom:16px}
+  .recognize p{font-size:15px;line-height:1.45;color:var(--ink-soft);margin:0}
+  .recognize ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
+  .recognize a{display:grid;height:100%;grid-template-columns:38% minmax(0,1fr) auto;align-items:center;gap:12px;
+    padding:10px 14px 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    text-decoration:none;color:var(--gold);font-size:20px}
+  .recognize a:is(:hover,:focus-visible){border-color:var(--gold)}
+  .recognize a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:4px}
+  .recognize img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:var(--surface-2)}
+  .recognize .notranslate{font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere}
+  .recognize strong{display:block;color:var(--ink);font-size:17px;margin-bottom:3px}
+  @media(max-width:1030px){
+    .recognize ul{grid-template-columns:1fr;gap:9px}
+    .recognize a{grid-template-columns:min(37%,148px) minmax(0,1fr) auto;gap:10px;padding:8px 12px 8px 8px}
+  }
+
   .tonight{padding:clamp(30px,4vw,50px) 0;border-bottom:1px solid var(--line)}
   .tonight .section-head{margin-bottom:12px}
   .tonight h2{margin:0}
@@ -389,7 +406,7 @@
 <link rel="stylesheet" href="/css/home-books.css">
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2598833');
-if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-week','#runaway','#books','#tracker','#hosts','#footer','#tonight'].includes(location.hash)) {
+if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-week','#runaway','#books','#tracker','#hosts','#footer','#tonight','#recognize-her'].includes(location.hash)) {
   location.replace('tracker.html' + location.search + location.hash);
 }
 </script>
@@ -585,6 +602,31 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
   </div>
 </section>
 
+<section class="recognize" id="recognize-her" aria-labelledby="recognize-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif" id="recognize-title">Recognize Her?</h2>
+      <p>Three pairings every Monday. Pick one to open the show in the Tracker.</p>
+    </div>
+    <ul role="list">
+      <li><a href="tracker.html#card-love-bound">
+          <img loading="lazy" width="480" height="360" alt="" src="https://img.youtube.com/vi/WrPrBNo_7jA/hqdefault.jpg">
+          <span translate="no" class="notranslate"><strong>OrmFolk</strong>Love Bound</span>
+          <span aria-hidden="true">→</span>
+        </a></li>
+      <li><a href="tracker.html#card-ditto">
+          <img loading="lazy" width="480" height="360" alt="" src="https://img.youtube.com/vi/30LfbsWHCW4/hqdefault.jpg">
+          <span translate="no" class="notranslate"><strong>MilkLove</strong>Ditto</span>
+          <span aria-hidden="true">→</span>
+        </a></li>
+      <li><a href="tracker.html#card-love-design">
+          <img loading="lazy" width="480" height="360" alt="" src="https://img.youtube.com/vi/EtnRGdLsgOU/hqdefault.jpg">
+          <span translate="no" class="notranslate"><strong>KaoJane</strong>Love Design</span>
+          <span aria-hidden="true">→</span>
+        </a></li>
+    </ul>
+  </div>
+</section>
 
 <!-- Books -->
 <section class="band" id="books">
