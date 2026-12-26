@@ -265,11 +265,11 @@ window.tgwProgressKey = function (id) {
 
   // Pair follows are independent of saved titles and episode progress.
   const pilotPairs = ['MilkLove', 'NamtanFilm', 'LingOrm'];
-  const pairKey = 'tgw-followed-pairs-v1';
+  const pairStorage = 'tgw-pairs';
 
   function followedPairs() {
     try {
-      const value = JSON.parse(localStorage.getItem(pairKey));
+      const value = JSON.parse(localStorage.getItem(pairStorage));
       if (Array.isArray(value)) return new Set(pilotPairs.filter(pair => value.includes(pair)));
     } catch { /* A malformed entry should not interrupt the Tracker. */ }
     return new Set();
@@ -312,7 +312,7 @@ window.tgwProgressKey = function (id) {
         const next = followedPairs();
         const adding = !next.has(pair);
         if (adding) next.add(pair); else next.delete(pair);
-        try { localStorage.setItem(pairKey, JSON.stringify([...next])); }
+        try { localStorage.setItem(pairStorage, JSON.stringify([...next])); }
         catch { showToast('This browser could not save your pairing change.'); return; }
         if (adding) box.open = true;
         paint(next);
