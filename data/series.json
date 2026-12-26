@@ -3132,6 +3132,34 @@
         {
           "number": 2,
           "airs_at": "2026-11-15T22:30:00+07:00"
+        },
+        {
+          "number": 3,
+          "airs_at": "2026-11-22T22:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 4,
+          "airs_at": "2026-11-29T22:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 5,
+          "airs_at": "2026-12-06T22:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 6,
+          "airs_at": "2026-12-13T22:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 7,
+          "airs_at": "2026-12-20T22:30:00+07:00"
+        },
+        {
+          "number": 8,
+          "airs_at": "2026-12-27T22:30:00+07:00"
         }
       ],
       "sources": [
@@ -3219,6 +3247,21 @@
           "label": "Official iQIYI album full EP7 order7/episodeType0/VIP_MARK directly confirmed.",
           "url": "https://www.iq.com/play/love-bound-episode-7-1vqcunf7n30?lang=en_us",
           "checked": "2026-12-20"
+        },
+        {
+          "label": "Love Bound official account: episode 7 tonight, 20 December, 22:30 ICT on Channel 9 and iQIYI",
+          "url": "https://x.com/LoveBoundOFC/status/2134514134570209388",
+          "checked": "2026-12-26"
+        },
+        {
+          "label": "Kongthup's official episode 8 spot: 22:30 ICT on Channel 9 and uncut on iQIYI",
+          "url": "https://www.youtube.com/watch?v=hgNLGBVAiSA",
+          "checked": "2026-12-26"
+        },
+        {
+          "label": "Love Bound official account: final episode event and episode 8 on Sunday 27 December, 22:30 ICT",
+          "url": "https://x.com/LoveBoundOFC",
+          "checked": "2026-12-26"
         }
       ],
       "conflicts": [],
@@ -3247,7 +3290,7 @@
         }
       ],
       "confidence": "confirmed",
-      "wrap_note": "Kongthup announced the 8 November premiere and Sundays at 22:30 ICT. iQIYI lists full episode 6 of 8, marked VIP. Later episode dates are pending.",
+      "wrap_note": "Eight episodes. The finale, episode 8, is Sunday 27 December at 22:30 ICT on Channel 9, with the uncut edition on iQIYI at the same time.",
       "image": {
         "url": "assets/series/love-bound-official-poster.jpg",
         "kind": "poster",
@@ -3294,6 +3337,11 @@
           "checked": "2026-12-20",
           "note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP and a dedicated episode 7 page. Exact release timestamps, country playback and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/play/love-bound-episode-7-1vqcunf7n30?lang=en_us"
+        },
+        {
+          "checked": "2026-12-26",
+          "note": "The official Love Bound account confirms episode 8, the finale, for Sunday 27 December at 22:30 ICT. Dates for episodes 3–6 follow the Sundays each full episode was first checked on iQIYI; their exact times remain unverified.",
+          "source": "https://x.com/LoveBoundOFC"
         }
       ],
       "availability_note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP and a dedicated episode 7 page. Exact release timestamps, country playback and subtitle rendering remain unverified.",
