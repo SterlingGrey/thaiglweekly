@@ -3325,6 +3325,25 @@
         {
           "number": 1,
           "airs_at": "2026-11-28T22:30:00+07:00"
+        },
+        {
+          "number": 2,
+          "airs_at": "2026-12-05T22:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 3,
+          "airs_at": "2026-12-12T22:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 4,
+          "airs_at": "2026-12-19T22:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 5,
+          "airs_at": "2026-12-26T22:30:00+07:00"
         }
       ],
       "sources": [
@@ -3362,6 +3381,21 @@
           "label": "Official WeTV playlist confirms full EP4 VIP, distinct from total count.",
           "url": "https://wetv.vip/en/play/507916a4ee5xp3f",
           "checked": "2026-12-20"
+        },
+        {
+          "label": "S Class Entertainment official episode 5 trailer: Saturdays 22:30 ICT on Channel 3, uncut on WeTV and GagaOOLala",
+          "url": "https://www.youtube.com/watch?v=lmShHHoI4J0",
+          "checked": "2026-12-26"
+        },
+        {
+          "label": "Channel 3 official schedule lists My Boss on Saturday 26 December in the 22:25–23:25 ICT slot",
+          "url": "https://ch3plus.com/schedule",
+          "checked": "2026-12-26"
+        },
+        {
+          "label": "S Class Entertainment episode 3 and 4 highlights, published during the 12 and 19 December broadcast slots",
+          "url": "https://www.youtube.com/watch?v=DXmqvJuJxz4",
+          "checked": "2026-12-26"
         }
       ],
       "conflicts": [],
@@ -3418,6 +3452,11 @@
           "checked": "2026-12-20",
           "note": "WeTV lists full episodes 1–4 of a ten-episode series, with episodes 2–4 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://wetv.vip/en/play/507916a4ee5xp3f"
+        },
+        {
+          "checked": "2026-12-26",
+          "note": "Channel 3 lists the series for Saturday 26 December, and the studio’s episode 5 trailer gives 22:30 ICT. Later episode dates have not been announced one by one.",
+          "source": "https://www.youtube.com/watch?v=lmShHHoI4J0"
         }
       ]
     },
@@ -3889,15 +3928,44 @@
     {
       "title_th": "คนโปรดของควีน Special Edition",
       "pairing_actors": "Tangkwa Phinyanech & Nur Desoraya",
-      "logline": "Queen and Bonita return in a special-edition continuation. The production held its formal blessing ceremony on 23 Sep and is targeting release within 2026.",
+      "logline": "Queen and Bonita return in a special-edition continuation.",
       "novel": "",
       "director": "",
-      "day_of_week": null,
-      "air_time_ict": null,
+      "day_of_week": "Sun",
+      "air_time_ict": "20:30",
       "trailer_youtube_id": "6zTkAcXZIxg",
       "trailer_kind": "trailer",
       "pilot_youtube_id": null,
-      "episodes": [],
+      "episodes": [
+        {
+          "number": 1,
+          "airs_at": "2026-12-27T20:30:00+07:00"
+        },
+        {
+          "number": 2,
+          "airs_at": "2027-01-03T20:30:00+07:00"
+        },
+        {
+          "number": 3,
+          "airs_at": "2027-01-10T20:30:00+07:00"
+        },
+        {
+          "number": 4,
+          "airs_at": "2027-01-17T20:30:00+07:00"
+        },
+        {
+          "number": 5,
+          "airs_at": "2027-01-24T20:30:00+07:00"
+        },
+        {
+          "number": 6,
+          "airs_at": "2027-01-31T20:30:00+07:00"
+        },
+        {
+          "number": 7,
+          "airs_at": "2027-02-07T20:30:00+07:00"
+        }
+      ],
       "sources": [
         {
           "label": "S.nur Entertainment on YouTube, official English-subtitled teaser",
@@ -3913,34 +3981,55 @@
           "label": "S.nur Entertainment · Official Special Edition trailer, December 9",
           "url": "https://www.youtube.com/watch?v=6zTkAcXZIxg",
           "checked": "2026-12-13"
+        },
+        {
+          "label": "Snur Entertainment on YouTube · Episode 1 parts 1–4, scheduled to premiere 27 December from 20:30 ICT",
+          "url": "https://www.youtube.com/watch?v=dArTEdCkBSw",
+          "checked": "2026-12-26"
+        },
+        {
+          "label": "S.nur Entertainment's official broadcast schedule: seven episodes, Sundays 20:30, 27 December 2026 to 7 February 2027 (studio graphic, carried by Thai Hyper)",
+          "url": "https://en.thaich.com/dangerous-queen-special-edition-thai-gl-series-december-27-youtube/",
+          "checked": "2026-12-26"
         }
       ],
       "conflicts": [],
       "heat": "unset",
       "tags": [
-        "2026 window",
+        "Premieres 27 Dec 2026",
         "Blessing ceremony 23 Sep 2026"
       ],
       "status": "upcoming",
       "year": 2026,
-      "total_episodes": null,
+      "total_episodes": 7,
       "id": "dangerous-queen-special",
       "title": "Dangerous Queen — Special Edition",
       "studio": "S.nur Entertainment",
       "pairing": "Tangkwa & Nur",
       "platforms": [
         {
-          "name": "YouTube"
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=dArTEdCkBSw",
+          "link_label": "Ep. 1 · Part 1",
+          "note": "S.nur Entertainment’s own YouTube channel. Episode 1 is in four parts on 27 December, at 20:30, 21:00, 21:15 and 21:30 ICT.",
+          "preferred": true
         }
       ],
       "confidence": "announced",
-      "wrap_note": "At the blessing ceremony on 23 Sep, the studio said it aimed to release the special within 2026. S.nur released the trailer on December 9. The premiere date and episode count remain unconfirmed.",
+      "wrap_note": "Seven episodes, Sundays at 20:30 ICT on YouTube from 27 December 2026. The finale is 7 February 2027. At the blessing ceremony on 23 Sep, the studio said it aimed to release the special within 2026.",
       "image": {
         "url": "assets/series/dangerous-queen-special-official-poster.jpg",
         "kind": "poster",
         "source": "https://asiangl.com/dangerous-queen/",
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with S.nur Entertainment."
-      }
+      },
+      "verified_updates": [
+        {
+          "checked": "2026-12-26",
+          "note": "S.nur Entertainment scheduled episode 1 on its YouTube channel for 27 December at 20:30 ICT. Its broadcast schedule lists seven Sunday episodes, with the finale on 7 February 2027.",
+          "source": "https://www.youtube.com/watch?v=dArTEdCkBSw"
+        }
+      ]
     },
     {
       "title_th": "",
