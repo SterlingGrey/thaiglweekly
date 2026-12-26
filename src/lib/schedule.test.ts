@@ -351,10 +351,11 @@ test("Love on Hire keeps verified episodes 3 through 6 without guessing episode 
   assert.equal(loveOnHire.image.source, "https://x.com/LoveOnHire/status/2102020024772764038");
 });
 
-test("Love Bound records the iQIYI premiere and count without projecting later dates", () => {
+test("Love Bound records its official eight-episode run and 27 December finale", () => {
   const loveBound = data.series.find((s) => s.id === "love-bound");
   assert.ok(loveBound);
-  assert.equal(loveBound.episodes.length, 2);
+  assert.equal(loveBound.episodes.length, 8);
+  assert.equal(loveBound.episodes[7]?.airs_at, "2026-12-27T22:30:00+07:00");
   assert.equal(loveBound.episodes[1]?.airs_at, "2026-11-15T22:30:00+07:00");
   assert.equal(loveBound.episodes[0]?.airs_at, "2026-11-08T22:30:00+07:00");
   assert.equal(loveBound.air_time_ict, "22:30");
@@ -367,8 +368,7 @@ test("Love Bound records the iQIYI premiere and count without projecting later d
     loveBound.sources.some((source) => source.url === "https://www.youtube.com/watch?v=NyB6xacTFp4"),
     true,
   );
-  assert.match(loveBound.wrap_note || "", /8 November/i);
-  assert.match(loveBound.wrap_note || "", /Later episode dates are pending/i);
+  assert.match(loveBound.wrap_note || "", /episode 8, is Sunday 27 December/i);
   assert.ok(loveBound.sources.some(source => source.url === "https://www.youtube.com/watch?v=WrPrBNo_7jA" && source.checked === "2026-11-04"));
 });
 
