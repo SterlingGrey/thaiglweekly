@@ -263,6 +263,111 @@ window.tgwProgressKey = function (id) {
     }
   }
 
+  // Pair follows are independent of saved titles and episode progress.
+  const pilotPairs = ['MilkLove', 'NamtanFilm', 'LingOrm'];
+  const pairStorage = 'tgw-pairs';
+
+  function followedPairs() {
+    try {
+      const value = JSON.parse(localStorage.getItem(pairStorage));
+      if (Array.isArray(value)) return new Set(pilotPairs.filter(pair => value.includes(pair)));
+    } catch { /* A malformed entry should not interrupt the Tracker. */ }
+    return new Set();
+  }
+
+  function catalogPairs(show) {
+    if (show.shelf === 'thai-gl-related' ||
+        !['Confirmed', 'Announced', 'Aired / released'].includes(show.confidence)) return [];
+    // Match the catalog's pairing labels, including ensemble credits, never plot text.
+    const labels = show.pair.split('·').map(label => label.split('(')[0].trim());
+    return pilotPairs.filter(pair => labels.includes(pair));
+  }
+
+  function renderPairFollows(panel, wasOpen) {
+    if (!panel || !CATALOG_SERIES.length) return;
+    const followed = followedPairs();
+    const shows = CATALOG_SERIES.map(show => ({show, pairs: catalogPairs(show)}))
+      .filter(entry => entry.pairs.length);
+    const buttons = [];
+    const box = document.createElement('details');
+    box.id = 'tracker-pairs';
+    box.open = wasOpen;
+    box.className = 'rounded-xl border border-gold-500/25 p-3 text-sm space-y-2';
+    box.innerHTML = '<summary class="cursor-pointer font-semibold text-gold-300 py-2"></summary>' +
+      '<p class="text-purple-200">Follow a pairing to see its projects here as the catalog updates. Saved in this browser. Your show list stays separate.</p>' +
+      '<div class="flex flex-wrap gap-2"></div><p class="text-xs text-purple-200" role="status"></p>' +
+      '<ol class="space-y-2"></ol>';
+    const summary = box.querySelector('summary');
+    const status = box.querySelector('[role=status]');
+    const results = box.querySelector('ol');
+
+    function addButton(parent, pair) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'rounded-lg border border-gold-500/30 px-3 py-2 text-xs text-gold-300';
+      button.style.minHeight = '44px';
+      button.dataset.followPair = pair;
+      button.setAttribute('aria-label', 'Follow ' + pair);
+      button.onclick = () => {
+        const next = followedPairs();
+        const adding = !next.has(pair);
+        if (adding) next.add(pair); else next.delete(pair);
+        try { localStorage.setItem(pairStorage, JSON.stringify([...next])); }
+        catch { showToast('This browser could not save your pairing change.'); return; }
+        if (adding) box.open = true;
+        paint(next);
+        showToast(adding ? 'Following ' + pair + ' in My Tracker' : 'Unfollowed ' + pair);
+      };
+      buttons.push(button);
+      parent.append(button);
+    }
+
+    function paint(active) {
+      summary.textContent = active.size ? 'Following · ' + [...active].join(', ') : 'Follow a pairing';
+      for (const button of buttons) {
+        const pair = button.dataset.followPair;
+        const on = active.has(pair);
+        button.setAttribute('aria-pressed', String(on));
+        button.classList.toggle('bg-gold-500/20', on);
+        button.innerHTML = (on ? '♥ Following ' : '♡ Follow ') + '<span translate="no">' + pair + '</span>';
+      }
+      results.replaceChildren();
+      for (const {show, pairs} of shows) {
+        if (!pairs.some(pair => active.has(pair))) continue;
+        const row = document.createElement('li');
+        row.className = 'rounded-xl bg-obsidian-900 p-3';
+        const upcoming = show.shelf === 'coming-soon';
+        const schedule = upcoming && show.confidence !== 'Confirmed'
+          ? 'Announced · Premiere unconfirmed'
+          : (upcoming ? 'Confirmed · ' : '') + (show.scheduleText || 'See show details');
+        // Title, schedule and link fields are HTML-escaped by syncFromLiveTrackerHTML.
+        row.innerHTML = '<button type="button" class="text-left text-gold-300 underline font-semibold py-2" translate="no">' +
+          show.title + '</button><div class="text-xs text-purple-200"><span translate="no">' +
+          pairs.join(' · ') + '</span> · ' + schedule + '</div>';
+        row.querySelector('button').onclick = () => viewMyTrackerShow(show.id);
+        const links = document.createElement('div');
+        links.className = 'flex flex-wrap gap-x-4';
+        for (const link of show.links) {
+          if (!link.viewing || !link.primary || !/^https:\/\//i.test(link.url)) continue;
+          links.insertAdjacentHTML('beforeend', '<a class="inline-block py-2 text-gold-300 underline" ' +
+            'target="_blank" rel="noopener noreferrer" href="' + link.url + '">' + link.label + '</a>');
+        }
+        if (links.childElementCount) row.append(links);
+        results.append(row);
+      }
+      status.textContent = active.size ? results.childElementCount +
+        (results.childElementCount === 1 ? ' title' : ' titles') + ' · Open a title for details. Availability varies by country.' : '';
+    }
+
+    for (const pair of pilotPairs) addButton(box.querySelector('div'), pair);
+    for (const {show, pairs} of shows) {
+      const controls = document.getElementById('card-' + show.id)?.querySelector('.my-tracker-card-controls');
+      if (controls) for (const pair of pairs) addButton(controls, pair);
+    }
+    paint(followed);
+    panel.querySelector(':scope > p').after(box);
+  }
+
   // The responsive workspace defines these functions before this script loads.
   if (typeof myTrackerStatuses !== "undefined") {
     myTrackerStatuses.push("Rewatching");
@@ -298,10 +403,12 @@ window.tgwProgressKey = function (id) {
     var renderList = renderMyTracker;
     renderMyTracker = function () {
       const wasOpen = document.getElementById('tracker-recap-2026')?.open || false;
+      const pairsOpen = document.getElementById('tracker-pairs')?.open || false;
       renderList();
       var panel = document.getElementById("my-tracker-panel");
       renderRecap(panel, wasOpen);
       attachViewingOptions(panel);
+      renderPairFollows(panel, pairsOpen);
       var intro = panel?.querySelector("p");
       if (intro) intro.textContent += " Rewatching uses a separate episode count and keeps your original progress.";
     };
