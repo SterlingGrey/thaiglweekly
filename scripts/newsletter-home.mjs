@@ -44,6 +44,57 @@ function coverIcon(path) {
   return `<svg class="phone-only" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 }
 
+// Entries pin the reviewed Tracker ID, pairing and official video. A recast
+// or replacement trailer needs a fresh editorial check before it can appear.
+const rotation = JSON.parse(readFileSync(new URL("../data/recognize-her.json", import.meta.url), "utf8"));
+const firstMonday = Date.parse("2026-12-21T00:00:00+07:00");
+const weekMs = 7 * 86400000;
+
+export function recognizeHer(catalog, now = process.env.BUILD_NOW || Date.now()) {
+  const time = new Date(now).getTime();
+  const week = Math.floor((time - firstMonday) / weekMs);
+  if (!Number.isFinite(week) || week < 0) return "";
+  const month = new Date(time + 7 * 3600000).toISOString().slice(0, 7);
+  const start = week % rotation.weeks.length;
+  const cards = [];
+  const needsReview = [];
+  const byId = new Map(catalog.series.map(show => [show.id, show]));
+  // Fill missing slots from later weeks without blocking the daily Tracker build.
+  for (let offset = 0; offset < rotation.weeks.length; offset++) {
+    for (const [id, pair, video] of rotation.weeks[(start + offset) % rotation.weeks.length]) {
+      const show = byId.get(id);
+      if (!show || show.format === "gl_related" || !/^[a-z0-9-]+$/.test(id) || !/^[\w-]{11}$/.test(video) ||
+          show.trailer_youtube_id !== video || show.pairing?.split(" (")[0] !== pair ||
+          !["announced", "confirmed", "aired", "released"].includes(show.confidence)) {
+        needsReview.push(id);
+        continue;
+      }
+      if (cards.length === 3) continue;
+      cards.push(`<li><a href="tracker.html#card-${id}">
+          <img loading="lazy" width="480" height="360" alt="" src="https://img.youtube.com/vi/${video}/hqdefault.jpg">
+          <span translate="no" class="notranslate"><strong>${escapeHtml(pair)}</strong>${escapeHtml(show.title)}</span>
+          <span aria-hidden="true">→</span>
+        </a></li>`);
+    }
+  }
+  if (needsReview.length || month > rotation.reviewed.slice(0, 7)) {
+    const reason = needsReview.length ? "Check changed credits or trailers for " + needsReview.join(", ") : "Monthly review due";
+    console.warn(`::warning file=data/recognize-her.json::Recognize Her? — ${reason}. Review all 12 weeks, confirm thumbnails and Tracker links, then update reviewed.`);
+  }
+  if (cards.length !== 3) return "";
+  return `<section class="recognize" id="recognize-her" aria-labelledby="recognize-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif" id="recognize-title">Recognize Her?</h2>
+      <p>Three pairings every Monday. Pick one to open the show in the Tracker.</p>
+    </div>
+    <ul role="list">
+      ${cards.join("\n      ")}
+    </ul>
+  </div>
+</section>`;
+}
+
 export function newsletterHome(beacon = "", catalog) {
   const { featuredStory, issue, verifiedAirings } = homepage;
   const cover = coverDetails(featuredStory, issue);
@@ -413,6 +464,23 @@ export function newsletterHome(beacon = "", catalog) {
   .home-signup .ml-embedded .ml-form-embedSubmit{margin-bottom:0!important}
   .home-signup .ml-embedded .ml-form-successBody{margin-block:12px}
   .home-signup [hidden]{display:none!important}
+  .recognize{padding:clamp(22px,3vw,36px) 0;background:var(--surface-2);border-bottom:1px solid var(--line)}
+  .recognize .section-head{justify-content:start;gap:6px 22px;margin-bottom:16px}
+  .recognize p{font-size:15px;line-height:1.45;color:var(--ink-soft);margin:0}
+  .recognize ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0}
+  .recognize a{display:grid;height:100%;grid-template-columns:38% minmax(0,1fr) auto;align-items:center;gap:12px;
+    padding:10px 14px 10px 10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    text-decoration:none;color:var(--gold);font-size:20px}
+  .recognize a:is(:hover,:focus-visible){border-color:var(--gold)}
+  .recognize a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:4px}
+  .recognize img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:var(--surface-2)}
+  .recognize .notranslate{font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere}
+  .recognize strong{display:block;color:var(--ink);font-size:17px;margin-bottom:3px}
+  @media(max-width:1030px){
+    .recognize ul{grid-template-columns:1fr;gap:9px}
+    .recognize a{grid-template-columns:min(37%,148px) minmax(0,1fr) auto;gap:10px;padding:8px 12px 8px 8px}
+  }
+
   .tonight{padding:clamp(30px,4vw,50px) 0;border-bottom:1px solid var(--line)}
   .tonight .section-head{margin-bottom:12px}
   .tonight h2{margin:0}
@@ -447,7 +515,7 @@ export function newsletterHome(beacon = "", catalog) {
 <link rel="stylesheet" href="/css/home-books.css">
 <script>
 (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2598833');
-if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-week','#runaway','#books','#tracker','#hosts','#footer','#tonight'].includes(location.hash)) {
+if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-week','#runaway','#books','#tracker','#hosts','#footer','#tonight','#recognize-her'].includes(location.hash)) {
   location.replace('tracker.html' + location.search + location.hash);
 }
 </script>
@@ -603,6 +671,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
   </div>
 </section>
 
+${recognizeHer(catalog)}
 
 <!-- Books -->
 <section class="band" id="books">
