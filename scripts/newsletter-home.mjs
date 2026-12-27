@@ -420,7 +420,8 @@ export function newsletterHome(beacon = "", catalog) {
   .recognize a:is(:hover,:focus-visible){border-color:var(--gold)}
   .recognize a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:4px}
   .recognize img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:var(--surface-2)}
-  .recognize .notranslate{font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere}
+  .recognize h2 .tgw-name{padding-inline:0}
+  .recognize a > .notranslate{font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere}
   .recognize strong{display:block;color:var(--ink);font-size:17px;margin-bottom:3px}
   @media(max-width:1030px){
     .recognize ul{grid-template-columns:1fr;gap:9px}
