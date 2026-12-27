@@ -16,9 +16,9 @@ function localPage(href) {
 
 export function coverDetails(story, issue) {
   const edition = localPage(issue.href);
-  const date = edition.match(/<meta name="newsletter-archive-date" content="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  const date = story.date ?? edition.match(/<meta name="newsletter-archive-date" content="(\d{4}-\d{2}-\d{2})"/)?.[1];
   const day = date && Number.isFinite(Date.parse(date))
-    ? `<time datetime="${date}">${new Date(date).toLocaleDateString("en-GB", {
+    ? `<time datetime="${escapeHtml(date)}">${new Date(date).toLocaleDateString("en-GB", {
         day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
       })}</time>`
     : `<span>Issue ${escapeHtml(issue.number)}</span>`;
@@ -576,7 +576,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     <div>
       <p class="kicker">
         <span class="wide-only">${escapeHtml(featuredStory.label)}</span>
-        <span class="phone-only">The Monday feature ${cover.day}</span>
+        <span class="phone-only">${escapeHtml(featuredStory.mobileLabel ?? "The Monday feature")} ${cover.day}</span>
       </p>
       <h1 id="home-title">${cover.title}</h1>
       <p class="lede">${escapeHtml(featuredStory.description)}</p>
@@ -616,7 +616,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
         <noscript><p><a href="subscribe.html">Open the newsletter signup page</a></p></noscript>
       </div>
     </div>
-    <figure class="hero-figure">
+    <figure class="hero-figure${featuredStory.uncropped ? ' uncropped' : ''}">
       <div class="frame">
         <a href="${escapeHtml(featuredStory.href)}"><img src="${escapeHtml(featuredStory.src)}" alt="${escapeHtml(featuredStory.alt)}" width="${featuredStory.width}" height="${featuredStory.height}" fetchpriority="high"></a>
       </div>
@@ -630,7 +630,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     <div class="section-head">
       <div>
         <p class="kicker">This week</p>
-        <h2 class="serif" id="issue-title">Issue ${issue.number} · ${escapeHtml(issue.dateLabel)}</h2>
+        <h2 class="serif" id="issue-title">${escapeHtml(issue.heading ?? `Issue ${issue.number} · ${issue.dateLabel}`)}</h2>
       </div>
       <a class="more" href="newsletter/">Browse all issues →</a>
     </div>
