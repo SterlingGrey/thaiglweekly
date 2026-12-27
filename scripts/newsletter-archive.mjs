@@ -22,8 +22,8 @@ for (const name of readdirSync(directory).sort().reverse()) {
     throw new Error(`Invalid newsletter archive metadata in ${name}`);
   }
   editions.push(`    <li>
-      <p class="newsletter-archive-date">Issue ${name.slice(6)} · <time datetime="${date}">${formatter.format(new Date(date))}</time></p>
-      <h2><a href="/newsletter/${name}/">${title}</a></h2>
+      <h2><a href="/newsletter/${name}/"><span class="issue-number">Issue ${name.slice(6)}</span><span class="issue-title">${title}</span></a></h2>
+      <time datetime="${date}">${formatter.format(new Date(date))}</time>
     </li>`);
 }
 
@@ -31,9 +31,28 @@ const html = readFileSync(archive, 'utf8');
 const archiveMain = /<main class="prose(?: newsletter-archive)?">[\s\S]*?<\/main>/;
 if (!archiveMain.test(html) || !editions.length) throw new Error('Missing newsletter archive content');
 const page = html.replace(archiveMain, `<main class="prose newsletter-archive">
-  <h1>Newsletter Archive</h1>
-  <p>Read past editions of Thai GL Weekly, free. Get the next Monday edition in your inbox.</p>
-  <p><a href="/subscribe.html">Subscribe free</a></p>
+  <div class="library-heading">
+    <div><p class="folio">From the Weekly</p>
+      <h1>Newsletter archive</h1>
+      <p>Read the free web editions, or join us on Mondays for the full letter.</p>
+    </div>
+    <a class="library-button" href="/subscribe.html">Subscribe free →</a>
+  </div>
+  <a href="/newsletter/2026-year-in-review/" class="special-issue">
+    <div><span>Special edition &nbsp; / &nbsp; 2026</span>
+      <h2>The Year in Thai GL</h2>
+      <p>Thirty-nine titles, a tie for tenth and one yellow umbrella.</p>
+      <strong>Read the feature →</strong>
+    </div>
+  </a>
+  <div class="issue-tools">
+    <h2>Past issues</h2>
+    <div hidden id="issue-search">
+      <input type="search" placeholder="Search by title, number or date" aria-label="Search issues by title, number or date" autocomplete="off">
+      <output aria-live="polite"></output>
+    </div>
+  </div>
+  <script src="/newsletter/find-issue.js" defer></script>
   <ul class="newsletter-archive-list" aria-label="Past issues, newest first">
 ${editions.join('\n')}
   </ul>

@@ -82,6 +82,9 @@ const languageMenu = `<details class="editorial-language notranslate" translate=
 for (const [path, kind] of paths) {
   const name = join(out, path);
   let html = readFileSync(name, 'utf8');
+  const library = ['essays','newsletter','originals'].includes(kind)
+    ? '<link rel="stylesheet" href="/css/library.css">\n' : '';
+  html = html.replace(library, '');
   html = html.replace(/<link rel="stylesheet" href="\/css\/editorial-pages\.css\?v=[^"]+">\n?/g, '');
   html = html.replace(/<!-- (?:EDITORIAL TRANSLATION|TRANSLATION (?:HEAD|BAR|SCRIPT)) START -->[\s\S]*?<!-- (?:EDITORIAL TRANSLATION|TRANSLATION (?:HEAD|BAR|SCRIPT)) END -->\n?/g, '');
   html = html.replace(/\n?<!-- EDITORIAL MASTHEAD START -->[\s\S]*?<!-- EDITORIAL MASTHEAD END -->\n?/g, '');
@@ -97,7 +100,7 @@ for (const [path, kind] of paths) {
     html = html.replace(/<h1>(<span class="tgw-wordmark">[\s\S]*?<\/span>)<\/h1>/, '<div>$1</div>');
   }
   html = html.replace('</head>', '<!-- EDITORIAL TRANSLATION START -->' + translationAssets +
-    '<!-- EDITORIAL TRANSLATION END -->\n' + css + '\n</head>');
+    '<!-- EDITORIAL TRANSLATION END -->\n' + css + '\n' + library + '</head>');
   html = html.replace('</body>', '<!-- EDITORIAL TRANSLATION START -->' + translationScript +
     '<!-- EDITORIAL TRANSLATION END -->\n</body>');
   const shell = '<!-- EDITORIAL MASTHEAD START -->\n' + languageMenu + '\n' + masthead(kind) + '\n<!-- EDITORIAL MASTHEAD END -->\n';
@@ -109,5 +112,5 @@ for (const [path, kind] of paths) {
   writeFileSync(name, html);
 }
 
-if (out !== root) copyFileSync(join(root, 'css/editorial-pages.css'), join(out, 'css/editorial-pages.css'));
+if (out !== root) for (const file of ['css/editorial-pages.css', 'css/library.css']) copyFileSync(join(root, file), join(out, file));
 console.log(`Shared editorial navigation and typography applied to ${paths.size} pages`);

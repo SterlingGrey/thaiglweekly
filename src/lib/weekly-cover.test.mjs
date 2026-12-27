@@ -48,7 +48,7 @@ test("an independently dated cover can lead while the latest web issue stays in 
 test("homepage editorial links, anchors and film assets exist on the published site", () => {
   const { issue, featuredStory } = config;
   const paths = [featuredStory.href, featuredStory.src, issue.href, issue.eventLink?.href,
-    ...issue.stories.flatMap(story => [story.href, ...Object.values(story.film ?? {})])];
+    ...issue.stories.flatMap(story => [story.href, ...(story.artwork ?? []), ...Object.values(story.film ?? {})])];
   for (const path of paths.filter(Boolean)) {
     const url = new URL(path, "https://thaiglweekly.com/");
     if (url.origin !== "https://thaiglweekly.com") continue;
