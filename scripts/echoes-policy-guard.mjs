@@ -8,6 +8,8 @@ export function verifyEchoesPolicies(out, { sourceRoot = out } = {}) {
   const echoes = readFileSync(join(sourceRoot, "tide-and-shadow-echoes.html"), "utf8");
   assert.match(privacy, /id="reader-echoes"/, "Privacy must retain the Echoes disclosure");
   assert.match(privacy, /id="feature-echoes-privacy"/, "Privacy must cover Features article Echoes");
+  assert.match(privacy, /id="weekly-echoes-privacy"/, "Privacy must cover the weekly Echoes question");
+  assert.match(readFileSync(join(sourceRoot, "echoes.html"), "utf8"), /href="\/privacy\.html#weekly-echoes-privacy"/, "The weekly Echoes page must link to its privacy note");
   assert.match(privacy, /An email address is optional and is never displayed/, "Features Echoes must explain email privacy");
   assert.match(privacy, /Cloudflare hosts this comment service/, "Features Echoes must name its hosting provider");
 

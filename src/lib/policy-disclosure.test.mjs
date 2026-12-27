@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 function fixture(t) {
   const out = mkdtempSync(join(tmpdir(), "echoes-policy-"));
   t.after(() => rmSync(out, { recursive: true, force: true }));
-  for (const file of ["privacy.html", "terms.html", "tide-and-shadow-echoes.html"]) copyFileSync(join(root, file), join(out, file));
+  for (const file of ["privacy.html", "terms.html", "tide-and-shadow-echoes.html", "echoes.html"]) copyFileSync(join(root, file), join(out, file));
   return out;
 }
 function replace(out, file, from, to) {
