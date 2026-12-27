@@ -6759,10 +6759,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/WgVWizbGUZM/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "WgVWizbGUZM",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/roller-coaster-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://x.com/RollercoasTH/status/1938449089408209131",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Motion Minds Entertainment."
       }
     },
     {
@@ -7083,10 +7083,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/UfWTgpA3JEM/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "UfWTgpA3JEM",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/denied-love-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://mydramalist.com/792828-denied-love-uncut-ver",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with COPY A Bangkok and WeTV."
       }
     },
     {
@@ -7729,10 +7729,10 @@
       ],
       "confidence": "aired",
       "image": {
-        "url": "https://img.youtube.com/vi/UvIsfte-G-4/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "UvIsfte-G-4",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/the-secret-of-us-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://en.wikipedia.org/wiki/File:The_Secret_of_Us_poster_(2024).jpeg",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Channel 3 (Thailand)."
       },
       "availability_note": "Official 3Plus YouTube uploads carry English subtitles. Netflix availability is regional and was not available in the United States when checked on 24 Sep 2026."
     },
