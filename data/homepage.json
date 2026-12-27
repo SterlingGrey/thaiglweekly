@@ -1,16 +1,18 @@
 {
   "featuredStory": {
-    "mobileFocusY": 42,
-    "label": "Thai GL Weekly · Christmas week",
-    "title": "Six Baht a Vote",
-    "description": "Steph and Dao wish you a merry Christmas. Inside this week’s issue, we follow the money behind fan votes and pick six Thai GL shows for the holidays.",
-    "href": "/newsletter/issue-016/#six-baht-a-vote",
+    "label": "Thai GL Weekly · Year in review",
+    "mobileLabel": "Year in review",
+    "date": "2026-12-30",
+    "title": "The Year in Thai GL",
+    "description": "One yellow umbrella. Four elements. A tie for tenth. We looked back at 39 titles and the women who kept us coming back every Saturday.",
+    "href": "/newsletter/2026-year-in-review/",
     "linkLabel": "Read the feature",
-    "src": "assets/newsletter/issue-016/welcome-poster.jpg",
-    "width": 1280,
-    "height": 720,
-    "alt": "Steph and Dao by a lit Christmas tree, in red and green",
-    "caption": "Steph and Dao in this week’s Christmas welcome."
+    "src": "/newsletter/2026-year-in-review/art/year-000.jpg",
+    "width": 1920,
+    "height": 1080,
+    "uncropped": true,
+    "alt": "Eleven posters from our 2026 Thai GL Top 10, with two shows tied for tenth",
+    "caption": "Our 2026 Top 10. Count the posters."
   },
   "issue": {
     "number": "016",
@@ -18,35 +20,37 @@
     "href": "newsletter/issue-016/",
     "stories": [
       {
-        "label": "The newsletter",
-        "title": "Six Baht a Vote",
-        "description": "Who gets the money when fans pay to vote for their favorite actress?",
-        "linkLabel": "Read Issue 016"
+        "label": "The ranking",
+        "title": "Our Top 10",
+        "description": "Why did the last part of one episode draw so many more views than the first three?",
+        "href": "/newsletter/2026-year-in-review/#top-ten",
+        "linkLabel": "See all eleven picks"
       },
       {
-        "label": "The viewing guide",
-        "title": "Six shows for Christmas week",
-        "description": "An old spark in a new office, two rivals on the same project and a wedding that goes off script.",
-        "href": "newsletter/issue-016/#viewing-guide",
-        "linkLabel": "Find a show"
+        "label": "The calendar",
+        "title": "A year of first episodes",
+        "description": "September gave us five premieres in eight days. Find the date your favorite show began.",
+        "href": "/newsletter/2026-year-in-review/#calendar",
+        "linkLabel": "Browse all 39 titles"
       },
       {
-        "label": "Video · 0:26",
-        "title": "A Christmas welcome from Steph and Dao",
-        "description": "A holiday wish from both of us and a first word about the new Tracker guide.",
-        "href": "newsletter/issue-016/welcome/",
+        "label": "Video · 0:23",
+        "title": "A fireside welcome from Steph and Dao",
+        "description": "What does Dao remember first about 2026?",
+        "href": "/newsletter/2026-year-in-review/welcome/",
         "linkLabel": "Watch the welcome",
         "film": {
-          "poster": "/assets/newsletter/issue-016/welcome-poster.jpg",
-          "src": "/assets/newsletter/issue-016/welcome.mp4",
-          "captions": "/assets/newsletter/issue-016/welcome.en.vtt"
+          "poster": "/assets/newsletter/2026-year-in-review/welcome/poster.jpg",
+          "src": "/assets/newsletter/2026-year-in-review/welcome/welcome.mp4",
+          "captions": "/assets/newsletter/2026-year-in-review/welcome/welcome.en.vtt"
         }
       }
     ],
     "eventLink": {
-      "label": "The Next Shades on December 22",
-      "href": "/newsletter/issue-016/#diary"
-    }
+      "label": "Thirteen names to remember",
+      "href": "/newsletter/2026-year-in-review/#stars"
+    },
+    "heading": "Inside the year-end issue"
   },
   "verifiedAirings": [
     {

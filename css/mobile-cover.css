@@ -8,6 +8,9 @@
   .hero .wide-only {display:none}
   .hero .hero-figure {order:-1;position:relative;max-width:none;width:100%;margin:0}
   .hero .hero-figure .frame {position:relative;border-radius:0;box-shadow:none;border:0;aspect-ratio:auto;height:clamp(224px,76vw,475px);height:clamp(max(224px,59vw),min(80vw,39svh),475px)}
+  .hero .hero-figure.uncropped .frame {height:auto;aspect-ratio:auto}
+  .hero .uncropped .frame img {display:block;height:auto;width:100%}
+  .hero .uncropped .frame:after,.hero .uncropped figcaption {display:none}
   .hero .hero-figure .frame a:focus-visible {outline:3px solid white}
   .hero .hero-figure .frame:after {content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(64,19,30,.12) 68%,rgba(64,19,30,.72) 89%,var(--wine) 100%)}
   .hero .frame img {object-position:50% var(--focus,29%);animation:none}
