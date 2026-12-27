@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T20:47:11.710Z",
+  "generated_at": "2026-12-27T19:20:23.063Z",
   "verified_at": "2026-10-22",
   "timezone": "Asia/Bangkok",
   "notes": [
@@ -2614,6 +2614,11 @@
           "label": "Official full EP8 listing confirmed27December.",
           "url": "https://www.iq.com/album/under-her-rules-2026-1g37nef392h?lang=en_us",
           "checked": "2026-12-27"
+        },
+        {
+          "label": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP.",
+          "url": "https://www.iq.com/play/under-her-rules-episode-8-tb369t0dt0?lang=en_us",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [],
@@ -2633,7 +2638,7 @@
         {
           "name": "iQIYI",
           "url": "https://www.iq.com/album/under-her-rules-2026-1g37nef392h?lang=en_us",
-          "note": "iQIYI lists full episodes 1–8 of 8, with episode 8 listed separately from previews. Episode 8 access tier, exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP. Access varies by country. Playback and subtitles were not tested.",
           "preferred": true
         },
         {
@@ -2650,7 +2655,7 @@
         "source": "https://x.com/UnderHerRulesTH/status/2109509926074868041",
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with iQIYI and MGI Beyond."
       },
-      "availability_note": "iQIYI lists full episodes 1–8 of 8, with episode 8 listed separately from previews. Episode 8 access tier, exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP. Access varies by country. Playback and subtitles were not tested.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -2706,6 +2711,11 @@
           "checked": "2026-12-27",
           "note": "iQIYI lists full episodes 1–8 of 8, with episode 8 listed separately from previews. Episode 8 access tier, exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/album/under-her-rules-2026-1g37nef392h?lang=en_us"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP.",
+          "source": "https://www.iq.com/play/under-her-rules-episode-8-tb369t0dt0?lang=en_us"
         }
       ],
       "heat_review": {
@@ -2847,6 +2857,16 @@
           "label": "WeTV’s official series page lists All 9 EPs. Sterling Grey confirmed nine episodes, with episode 9 the finale and next to air.",
           "url": "https://wetv.vip/en/play/z506bchzh793iok",
           "checked": "2026-12-22"
+        },
+        {
+          "label": "WeTV lists episodes 1–9 of the uncut edition, with episodes 2–9 marked VIP and a separate special marked Express.",
+          "url": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)",
+          "checked": "2026-12-27"
+        },
+        {
+          "label": "WeTV separate special, Express",
+          "url": "https://wetv.vip/en/play/z506bchzh793iok/q4103j6smlo",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [
@@ -2870,7 +2890,7 @@
               "url": "https://blglflix.com/titles/built-in-love/"
             }
           ],
-          "weight": "Nine episodes, on WeTV’s own count and Sterling Grey’s confirmation. The GMM25 finale is shown for 23 December, following Sapphic Signal and the regular Wednesday slot. WeTV already lists episode 9 as Express access.",
+          "weight": "Nine episodes, on WeTV’s own count and Sterling Grey’s confirmation. The GMM25 finale is shown for 23 December, following Sapphic Signal and the regular Wednesday slot. WeTV now lists episode 9 as VIP and a separate special as Express.",
           "resolved": true
         }
       ],
@@ -2892,7 +2912,7 @@
           "name": "WeTV",
           "uncut": true,
           "url": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)",
-          "note": "WeTV lists all nine episodes in the uncut edition. Episodes 2–8 require VIP and episode 9 is listed as Express. Check the episode page for access in your country.",
+          "note": "WeTV lists episodes 1–9 of the uncut edition, with episodes 2–9 marked VIP and a separate special marked Express. The special is separate from the nine regular episodes. Access varies by country. Playback and subtitles were not tested.",
           "preferred": true
         }
       ],
@@ -2905,7 +2925,7 @@
         "checked": "2026-10-13",
         "permission": "Official promotional poster published by Studio Wabi Sabi; used for editorial identification on the Tracker. Rights remain with the respective rights holders; no separate reuse license is asserted."
       },
-      "availability_note": "WeTV lists all nine episodes in the uncut edition. Episodes 2–8 require VIP and episode 9 is listed as Express. Check the episode page for access in your country.",
+      "availability_note": "WeTV lists episodes 1–9 of the uncut edition, with episodes 2–9 marked VIP and a separate special marked Express. The special is separate from the nine regular episodes. Access varies by country. Playback and subtitles were not tested.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -2941,6 +2961,11 @@
           "checked": "2026-12-22",
           "note": "Total corrected from ten episodes to nine, matching WeTV’s official page. Episode 9 is the finale, moved from 16 to 23 December for the GMM25 broadcast. No GMM25 post for the new date was found.",
           "source": "https://wetv.vip/en/play/z506bchzh793iok"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "WeTV lists episodes 1–9 of the uncut edition, with episodes 2–9 marked VIP and a separate special marked Express.",
+          "source": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)"
         }
       ]
     },
@@ -3041,6 +3066,11 @@
           "label": "Official iQIYI album and full EP3 entry: order3, episodeType0 and VIP_MARK directly verified.",
           "url": "https://www.iq.com/play/buy-my-boss-episode-3-2dfkqz5q5xk?lang=en_us",
           "checked": "2026-12-16"
+        },
+        {
+          "label": "iQIYI lists full episodes 1–4 of 8 and marks episodes 2–4 VIP.",
+          "url": "https://www.iq.com/play/buy-my-boss-episode-4-ap9lf65pk8?lang=en_us",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [],
@@ -3063,7 +3093,7 @@
           "url": "https://www.iq.com/album/buy-my-boss-2026-1s6g9pza0it?lang=en_us",
           "preferred": true,
           "uncut": true,
-          "note": "iQIYI lists full episodes 1–3 of 8, with episode 3 marked VIP. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Episode 3 exact release timestamp, country playback and subtitle rendering have not been tested."
+          "note": "iQIYI lists full episodes 1–4 of 8 and marks episodes 2–4 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested."
         },
         {
           "name": "YouTube",
@@ -3072,7 +3102,7 @@
         }
       ],
       "confidence": "confirmed",
-      "wrap_note": "FRT confirms the 2 December premiere and Wednesdays at 19:00 ICT for the iQIYI uncut edition. iQIYI now lists full episode 1 and eight total episodes. Later episode dates remain provisional.",
+      "wrap_note": "FRT announces the uncut edition on Wednesdays at 19:00 ICT. Later episode dates remain provisional.",
       "image": {
         "url": "assets/series/buy-my-boss-official-poster.jpg",
         "kind": "poster",
@@ -3104,9 +3134,14 @@
           "checked": "2026-12-16",
           "note": "iQIYI lists full episodes 1–3 of 8, with episode 3 marked VIP. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Episode 3 exact release timestamp, country playback and subtitle rendering have not been tested.",
           "source": "https://www.iq.com/play/buy-my-boss-episode-3-2dfkqz5q5xk?lang=en_us"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "iQIYI lists full episodes 1–4 of 8 and marks episodes 2–4 VIP.",
+          "source": "https://www.iq.com/play/buy-my-boss-episode-4-ap9lf65pk8?lang=en_us"
         }
       ],
-      "availability_note": "iQIYI lists full episodes 1–3 of 8, with episode 3 marked VIP. FRT announces the uncut edition on Wednesdays at 19:00 ICT from 2 December. Episode 3 exact release timestamp, country playback and subtitle rendering have not been tested.",
+      "availability_note": "iQIYI lists full episodes 1–4 of 8 and marks episodes 2–4 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested.",
       "heat_review": {
         "decision": "bold",
         "checked": "2026-12-19",
@@ -3272,6 +3307,11 @@
           "label": "Love Bound official account: final episode event and episode 8 on Sunday 27 December, 22:30 ICT",
           "url": "https://x.com/LoveBoundOFC",
           "checked": "2026-12-26"
+        },
+        {
+          "label": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP.",
+          "url": "https://www.iq.com/play/love-bound-episode-8-1ienigkfp10?lang=en_us",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [],
@@ -3296,7 +3336,7 @@
           "name": "iQIYI",
           "url": "https://www.iq.com/album/love-bound-2026-24t2h7s82i5?lang=en_us",
           "preferred": true,
-          "note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP and a dedicated episode 7 page. Exact release timestamps, country playback and subtitle rendering remain unverified."
+          "note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP. Access varies by country. Playback and subtitles were not tested."
         }
       ],
       "confidence": "confirmed",
@@ -3352,9 +3392,14 @@
           "checked": "2026-12-26",
           "note": "The official Love Bound account confirms episode 8, the finale, for Sunday 27 December at 22:30 ICT. Dates for episodes 3–6 follow the Sundays each full episode was first checked on iQIYI; their exact times remain unverified.",
           "source": "https://x.com/LoveBoundOFC"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP.",
+          "source": "https://www.iq.com/play/love-bound-episode-8-1ienigkfp10?lang=en_us"
         }
       ],
-      "availability_note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP and a dedicated episode 7 page. Exact release timestamps, country playback and subtitle rendering remain unverified.",
+      "availability_note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP. Access varies by country. Playback and subtitles were not tested.",
       "heat_review": {
         "decision": "bold",
         "checked": "2026-12-19",
@@ -3454,6 +3499,11 @@
           "label": "S Class Entertainment episode 3 and 4 highlights, published during the 12 and 19 December broadcast slots",
           "url": "https://www.youtube.com/watch?v=DXmqvJuJxz4",
           "checked": "2026-12-26"
+        },
+        {
+          "label": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP.",
+          "url": "https://wetv.vip/en/play/507916a4ee5xp3f/n4103bicdo8",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [],
@@ -3478,11 +3528,11 @@
           "name": "WeTV",
           "url": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7",
           "preferred": true,
-          "note": "WeTV lists full episodes 1–4 of a ten-episode series, with episodes 2–4 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified."
+          "note": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP. Channel 3HD broadcasts on Saturdays at 22:30 ICT. Access varies by country. Playback and subtitles were not tested."
         }
       ],
       "confidence": "confirmed",
-      "availability_note": "WeTV lists full episodes 1–4 of a ten-episode series, with episodes 2–4 marked VIP. The previously announced Channel 3HD broadcast slot is Saturdays at 22:30 ICT from 28 November. Episode 4 exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP. Channel 3HD broadcasts on Saturdays at 22:30 ICT. Access varies by country. Playback and subtitles were not tested.",
       "wrap_note": "Filming is complete. The official teaser confirms Saturdays at 22:30 ICT on Channel 3HD from 28 Nov 2026.",
       "image": {
         "url": "assets/series/my-boss-i-love-you-official-poster.jpg",
@@ -3515,6 +3565,11 @@
           "checked": "2026-12-26",
           "note": "Channel 3 lists the series for Saturday 26 December, and the studio’s episode 5 trailer gives 22:30 ICT. Later episode dates have not been announced one by one.",
           "source": "https://www.youtube.com/watch?v=lmShHHoI4J0"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP.",
+          "source": "https://wetv.vip/en/play/507916a4ee5xp3f/n4103bicdo8"
         }
       ]
     },
@@ -3851,7 +3906,7 @@
         "source": "https://x.com/GMMTV/status/2118236873357467657",
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       },
-      "wrap_note": "GMMTV announced Saturdays at 21:30 ICT from 7 November on GMM25 and Netflix. Netflix lists ten total and has published episode 2.",
+      "wrap_note": "GMMTV announced Saturdays at 21:30 ICT on GMM25 and Netflix. Netflix lists eight full episodes of ten.",
       "availability_note": "Netflix lists full episodes 1–8, including a 52-minute episode 8 with synopsis. Exact release timestamp, country playback and subtitle rendering remain unverified.",
       "verified_updates": [
         {
@@ -3894,7 +3949,12 @@
           "note": "Netflix lists full episodes 1–8, including a 52-minute episode 8 with synopsis. Exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.netflix.com/title/82779947"
         }
-      ]
+      ],
+      "streaming_verified": {
+        "through": 8,
+        "checked": "2026-12-27T19:19:58+00:00",
+        "url": "https://www.netflix.com/title/82779947"
+      }
     },
     {
       "title_th": "",
@@ -4059,6 +4119,26 @@
           "label": "S.nur Entertainment's official broadcast schedule: seven episodes, Sundays 20:30, 27 December 2026 to 7 February 2027 (studio graphic, carried by Thai Hyper)",
           "url": "https://en.thaich.com/dangerous-queen-special-edition-thai-gl-series-december-27-youtube/",
           "checked": "2026-12-26"
+        },
+        {
+          "label": "All four parts of episode 1 are public on the official YouTube channel.",
+          "url": "https://www.youtube.com/watch?v=dArTEdCkBSw",
+          "checked": "2026-12-27"
+        },
+        {
+          "label": "Special Edition episode 1, part 2 of 4",
+          "url": "https://www.youtube.com/watch?v=NIbErLE0MIQ",
+          "checked": "2026-12-27"
+        },
+        {
+          "label": "Special Edition episode 1, part 3 of 4",
+          "url": "https://www.youtube.com/watch?v=uArvNnrcJno",
+          "checked": "2026-12-27"
+        },
+        {
+          "label": "Special Edition episode 1, part 4 of 4",
+          "url": "https://www.youtube.com/watch?v=eHvGsbv7Q48",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [],
@@ -4079,11 +4159,11 @@
           "name": "YouTube",
           "url": "https://www.youtube.com/watch?v=dArTEdCkBSw",
           "link_label": "Ep. 1 · Part 1",
-          "note": "S.nur Entertainment’s own YouTube channel. Episode 1 is in four parts on 27 December, at 20:30, 21:00, 21:15 and 21:30 ICT.",
+          "note": "All four parts of episode 1 are public on the official YouTube channel. S.nur Entertainment published the Special Edition premiere on 27 December. Access varies by country. Playback and subtitles were not tested.",
           "preferred": true
         }
       ],
-      "confidence": "announced",
+      "confidence": "confirmed",
       "wrap_note": "Seven episodes, Sundays at 20:30 ICT on YouTube from 27 December 2026. The finale is 7 February 2027. At the blessing ceremony on 23 Sep, the studio said it aimed to release the special within 2026.",
       "image": {
         "url": "assets/series/dangerous-queen-special-official-poster.jpg",
@@ -4096,8 +4176,14 @@
           "checked": "2026-12-26",
           "note": "S.nur Entertainment scheduled episode 1 on its YouTube channel for 27 December at 20:30 ICT. Its broadcast schedule lists seven Sunday episodes, with the finale on 7 February 2027.",
           "source": "https://www.youtube.com/watch?v=dArTEdCkBSw"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "All four parts of episode 1 are public on the official YouTube channel.",
+          "source": "https://www.youtube.com/watch?v=dArTEdCkBSw"
         }
-      ]
+      ],
+      "availability_note": "All four parts of episode 1 are public on the official YouTube channel. S.nur Entertainment published the Special Edition premiere on 27 December. Access varies by country. Playback and subtitles were not tested."
     },
     {
       "title_th": "",
@@ -4931,7 +5017,12 @@
           "note": "WeTV lists full episodes 1–10 in the uncut edition, with episodes 2–10 marked VIP. Episode 10 also has a separate teaser. Exact release timestamps, country playback and subtitle rendering remain unverified.",
           "source": "https://wetv.vip/en/play/4w64qxojf3p58dw"
         }
-      ]
+      ],
+      "streaming_verified": {
+        "through": 10,
+        "checked": "2026-12-27T19:19:58+00:00",
+        "url": "https://wetv.vip/en/album/4w64qxojf3p58dw"
+      }
     },
     {
       "title_th": "Beauty and the Bike",
@@ -10204,6 +10295,11 @@
           "label": "Official iQIYI album full EP7 entry: order7, episodeType0 and VIP_MARK directly verified.",
           "url": "https://www.iq.com/play/love-me-to-hurt-me-episode-7-237eaj8pp40?lang=en_us",
           "checked": "2026-12-18"
+        },
+        {
+          "label": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP.",
+          "url": "https://www.iq.com/play/love-me-to-hurt-me-episode-8-u2no7fd7l4?lang=en_us",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [],
@@ -10224,11 +10320,11 @@
           "name": "iQIYI",
           "url": "https://www.iq.com/album/love-me-to-hurt-me-2026-1ja19076q3d?lang=en_us",
           "preferred": true,
-          "note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified."
+          "note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP. The Friday slots are 20:30 ICT on Channel 3 and 22:00 ICT on iQIYI Thailand. Access varies by country. Playback and subtitles were not tested."
         }
       ],
       "confidence": "confirmed",
-      "availability_note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP. The Friday slots are 20:30 ICT on Channel 3 and 22:00 ICT on iQIYI Thailand. Access varies by country. Playback and subtitles were not tested.",
       "image": {
         "url": "assets/series/love-me-to-hurt-me-official-poster.jpg",
         "kind": "poster",
@@ -10275,8 +10371,18 @@
           "checked": "2026-12-18",
           "note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP. Channel 3 / 3Plus broadcast slot is 20:30 ICT; iQIYI Thailand advertises 22:00 ICT on Fridays. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/play/love-me-to-hurt-me-episode-7-237eaj8pp40?lang=en_us"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP.",
+          "source": "https://www.iq.com/play/love-me-to-hurt-me-episode-8-u2no7fd7l4?lang=en_us"
         }
-      ]
+      ],
+      "streaming_verified": {
+        "through": 8,
+        "checked": "2026-12-27T19:19:58+00:00",
+        "url": "https://www.iq.com/album/love-me-to-hurt-me-2026-1ja19076q3d?lang=en_us"
+      }
     },
     {
       "id": "the-editors-midlife-love",
@@ -10478,7 +10584,7 @@
       },
       {
         "id": "oxytoxin",
-        "note": "Japan-facing Netflix metadata lists episode 1 of 10. Other territories and signed-in playback remain unverified."
+        "note": "Netflix lists episodes 1–8 of 10. Country access and signed-in playback remain unverified."
       },
       {
         "id": "khom-khlang",

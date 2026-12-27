@@ -100,6 +100,7 @@ export type Series = {
   };
   tags: string[];
   availability_note?: string;
+  streaming_verified?: { through: number; checked: string; url: string };
   wrap_note?: string;
 };
 
