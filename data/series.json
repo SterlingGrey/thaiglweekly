@@ -2609,6 +2609,11 @@
           "label": "Official full EP7 listing directly confirmed; access/runtimes distinguished from previews and total header.",
           "url": "https://www.iq.com/play/under-her-rules-episode-7-r27rl1y5ns?lang=en_us",
           "checked": "2026-12-19"
+        },
+        {
+          "label": "Official full EP8 listing confirmed27December.",
+          "url": "https://www.iq.com/album/under-her-rules-2026-1g37nef392h?lang=en_us",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [],
@@ -2628,7 +2633,7 @@
         {
           "name": "iQIYI",
           "url": "https://www.iq.com/album/under-her-rules-2026-1g37nef392h?lang=en_us",
-          "note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP and previews listed separately. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "note": "iQIYI lists full episodes 1–8 of 8, with episode 8 listed separately from previews. Episode 8 access tier, exact release timestamp, country playback and subtitle rendering remain unverified.",
           "preferred": true
         },
         {
@@ -2645,7 +2650,7 @@
         "source": "https://x.com/UnderHerRulesTH/status/2109509926074868041",
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with iQIYI and MGI Beyond."
       },
-      "availability_note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP and previews listed separately. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "iQIYI lists full episodes 1–8 of 8, with episode 8 listed separately from previews. Episode 8 access tier, exact release timestamp, country playback and subtitle rendering remain unverified.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -2696,6 +2701,11 @@
           "checked": "2026-12-19",
           "note": "iQIYI lists full episodes 1–7 of 8, with episode 7 marked VIP and previews listed separately. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.iq.com/play/under-her-rules-episode-7-r27rl1y5ns?lang=en_us"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "iQIYI lists full episodes 1–8 of 8, with episode 8 listed separately from previews. Episode 8 access tier, exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "source": "https://www.iq.com/album/under-her-rules-2026-1g37nef392h?lang=en_us"
         }
       ],
       "heat_review": {
@@ -3802,6 +3812,11 @@
           "label": "Official full EP7 listing directly confirmed; access/runtimes distinguished from previews and total header.",
           "url": "https://www.netflix.com/title/82779947",
           "checked": "2026-12-19"
+        },
+        {
+          "label": "Official full EP8 listing confirmed27December.",
+          "url": "https://www.netflix.com/title/82779947",
+          "checked": "2026-12-27"
         }
       ],
       "conflicts": [],
@@ -3824,7 +3839,7 @@
         },
         {
           "name": "Netflix",
-          "note": "Netflix lists full episodes 1–7, including a 53-minute episode 7 with synopsis. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "note": "Netflix lists full episodes 1–8, including a 52-minute episode 8 with synopsis. Exact release timestamp, country playback and subtitle rendering remain unverified.",
           "url": "https://www.netflix.com/title/82779947",
           "preferred": true
         }
@@ -3837,7 +3852,7 @@
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       },
       "wrap_note": "GMMTV announced Saturdays at 21:30 ICT from 7 November on GMM25 and Netflix. Netflix lists ten total and has published episode 2.",
-      "availability_note": "Netflix lists full episodes 1–7, including a 53-minute episode 7 with synopsis. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "Netflix lists full episodes 1–8, including a 52-minute episode 8 with synopsis. Exact release timestamp, country playback and subtitle rendering remain unverified.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -3872,6 +3887,11 @@
         {
           "checked": "2026-12-19",
           "note": "Netflix lists full episodes 1–7, including a 53-minute episode 7 with synopsis. Episode 7 exact release timestamp, country playback and subtitle rendering remain unverified.",
+          "source": "https://www.netflix.com/title/82779947"
+        },
+        {
+          "checked": "2026-12-27",
+          "note": "Netflix lists full episodes 1–8, including a 52-minute episode 8 with synopsis. Exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.netflix.com/title/82779947"
         }
       ]
