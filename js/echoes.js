@@ -3,7 +3,7 @@
 {
   const weeks = [
     {
-      id: "echoes-2027-01-04", opens: "2027-01-04T05:00:00Z", closes: "2027-01-10T05:00:00Z",
+      id: "echoes-2027-01-04", opens: "2026-12-30T05:00:00Z", closes: "2027-01-10T05:00:00Z",
       ask: "Think of 2026. What’s the first picture that comes to mind?",
       sub: "Don’t look for the best one. Take the first one. Tap a drop to read what other people saw.",
       kinds: ["A scene", "A face", "A line", "A place", "Something else"], hint: "The one at the bus stop.",
@@ -28,7 +28,8 @@
   $("ask").textContent = week.ask;
   $("sub").textContent = week.sub;
   $("t").placeholder = week.hint;
-  const lastDay = new Date(Date.parse(week.closes) - 60_000).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "America/New_York" });
+  const day = time => new Date(time).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "America/New_York" });
+  const lastDay = day(Date.parse(week.closes) - 60_000);
   $("until").textContent = closed ? "This question has closed." : `Open until ${lastDay}.`;
   $("pick").replaceChildren(...week.kinds.map(k => {
     const b = document.createElement("button");
@@ -80,7 +81,7 @@
     pool.slice(at, at + room()).forEach((echo, i) => add(echo, W * spots[i][0], H * spots[i][1]));
     if (mine) add(mine, W * .5, H * .3);
     $("more").hidden = pool.length <= room() && !next;
-    const quiet = !drops.length && (early ? "The first question opens Monday, January 4." : closed ? "This question has closed." : "Nobody’s here yet. You could be the first.");
+    const quiet = !drops.length && (early ? `This question opens ${day(week.opens)}.` : closed ? "This question has closed." : "Nobody’s here yet. You could be the first.");
     $("quiet").hidden = !quiet; $("quiet").textContent = quiet || "";
     size();
   }
