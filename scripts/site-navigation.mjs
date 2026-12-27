@@ -10,7 +10,7 @@ const links = [
   ['/#this-week', 'This Week'],
   ['/unspoken/#runaway', 'Runaway'],
   ['/unspoken/', 'UNSPOKEN Tour'],
-  ['/#books', 'Books'],
+  ['/originals.html', 'Books'],
   ['/shop/', 'Shop'],
   ['/tracker.html', 'The Tracker'],
   ['/next-watch.html', 'Next Watch'],

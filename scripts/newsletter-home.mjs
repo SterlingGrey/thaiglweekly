@@ -294,62 +294,12 @@ export function newsletterHome(beacon = "", catalog) {
   .section-head a.more{font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}
   .section-head a.more:hover{text-decoration:underline}
 
-  .story-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
-  .week-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px}
-  .week-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:.2em}
-  .story{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:26px;display:flex;flex-direction:column;gap:10px;
-  }
-  .story .meta{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-  .story h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:27px;line-height:1.15;margin:0}
-  .story p{margin:0;color:var(--ink-soft);font-size:16px}
-  .story a.read{margin-top:auto;padding-top:8px;font-weight:700;font-size:15.5px;text-decoration:none}
-  .story a.read:hover{text-decoration:underline}
-  .story .film-link{display:block;text-decoration:none;color:inherit}
-  .film-still{display:block;position:relative;margin:-26px -26px 16px}
-  .film-still img{width:100%;display:block;border-radius:var(--radius) var(--radius) 0 0;aspect-ratio:16/9;height:auto}
-  .film-still::after{content:"";position:absolute;inset:auto auto 10px 12px;width:36px;height:36px;border-radius:50%;background:#43151aed;border:1px solid #f8e2ad}
-  .film-still::before{content:"";position:absolute;bottom:22px;left:27px;border:7px solid transparent;border-left:11px solid #fff4df;z-index:1}
-  .story .film-link:hover .film-label{text-decoration:underline}
   .issue-player{width:min(900px,96vw);box-sizing:border-box;border:1px solid #ac845c;border-radius:14px;color:#fff4df;background:#351016;padding:0}
   .issue-player::backdrop{background:rgb(18 7 10 / .8)}
   .issue-player .player-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
   .issue-player button{font:inherit;border:1px solid #b68963;border-radius:26px;min-height:44px;padding:0 16px;color:#fff4df;cursor:pointer;background:transparent}
   .issue-player video{display:block;width:100%;aspect-ratio:16/9;max-height:68dvh;background:#100a0b}
   .issue-player a{display:inline-flex;align-items:center;color:#f9d688;min-height:48px;margin:0 16px}
-  .story.lead{grid-column:span 2;background:var(--maroon);color:var(--maroon-ink);border-color:var(--maroon)}
-  .story.lead .meta{color:var(--gold-bright)}
-  .story.lead h3{font-size:clamp(30px,3vw,40px)}
-  .story.lead p{color:#EAD9BE}
-  .story.lead a.read{color:var(--gold-bright)}
-
-  /* ---------- Books ---------- */
-  .paper-pack{margin-top:24px;display:flex;align-items:center;gap:24px;padding:18px clamp(18px,3vw,36px);background:#38151e;color:#fff3db;text-decoration:none;border-radius:var(--radius)}
-  .paper-pack img{width:58px;height:96px;object-fit:cover;border:1px solid #d3ad76;border-radius:6px}
-  .paper-pack strong{display:block;font:normal clamp(23px,2.4vw,35px)/1.16 Georgia,serif;letter-spacing:-.035em;color:#fff3db}
-  .paper-pack span{color:#f4d3a0;font-size:15px}
-  .paper-pack b{margin-left:auto;color:#ffdfa5;white-space:nowrap}
-  .paper-pack:hover b{text-decoration:underline}
-  @media(max-width:720px){.paper-pack{display:grid;grid-template-columns:auto 1fr;gap:6px 15px}.paper-pack img{grid-row:span 2}.paper-pack b{margin:0;font-size:14px}.paper-pack span{font-size:13px}}
-  .book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .book{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-  .book .cover{background:#191013;display:flex;justify-content:center;padding:28px 28px 0}
-  .book .cover img{width:min(210px,72%);height:auto;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
-  .book .body{padding:22px 26px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .book .status{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-  .book h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:29px;line-height:1.12;margin:0}
-  .book p{margin:0;color:var(--ink-soft);font-size:15.5px}
-  .book .price{font-weight:700;color:var(--ink)}
-  .book .links{margin-top:auto;padding-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-  .book .links a{
-    display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;
-    border:1px solid var(--line-strong);border-radius:999px;
-    font-size:14.5px;font-weight:700;text-decoration:none;color:var(--ink);
-  }
-  .book .links a:hover{border-color:var(--gold);color:var(--maroon)}
-  @media (prefers-color-scheme: dark){ .book .links a:hover{color:var(--gold-bright)} }
-
   /* ---------- Tracker band ---------- */
   .tracker{background:var(--maroon-deep);color:var(--maroon-ink)}
   .tracker .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:center;
@@ -394,17 +344,13 @@ export function newsletterHome(beacon = "", catalog) {
   @media (max-width:960px){
     .hero .wrap{grid-template-columns:1fr}
     .hero-figure{max-width:520px}
-    .story-grid{grid-template-columns:1fr 1fr}
-    .story.lead{grid-column:span 2}
-    .book-grid{grid-template-columns:1fr 1fr}
     .tracker .wrap{grid-template-columns:1fr}
     .host-grid{grid-template-columns:1fr}
     .foot-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width:620px){
     body{font-size:16.5px}
-    .story-grid,.book-grid,.foot-grid{grid-template-columns:1fr}
-    .story.lead{grid-column:span 1}
+    .foot-grid{grid-template-columns:1fr}
     /* Compact phone header: slim bar, one-line masthead, one-row nav —
        so the promise and email field reach the first screen. */
     .utility .date{font-size:12.5px}
@@ -474,16 +420,14 @@ export function newsletterHome(beacon = "", catalog) {
   .recognize a:is(:hover,:focus-visible){border-color:var(--gold)}
   .recognize a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:4px}
   .recognize img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:var(--surface-2)}
-  .recognize .notranslate{font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere}
+  .recognize h2 .tgw-name{padding-inline:0}
+  .recognize a > .notranslate{font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere}
   .recognize strong{display:block;color:var(--ink);font-size:17px;margin-bottom:3px}
   @media(max-width:1030px){
     .recognize ul{grid-template-columns:1fr;gap:9px}
     .recognize a{grid-template-columns:min(37%,148px) minmax(0,1fr) auto;gap:10px;padding:8px 12px 8px 8px}
   }
 
-  .tonight{padding:clamp(30px,4vw,50px) 0;border-bottom:1px solid var(--line)}
-  .tonight .section-head{margin-bottom:12px}
-  .tonight h2{margin:0}
   .tonight-cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:16px 0 0;padding:0}
   .tonight-cards:empty{display:none}
   .tonight-cards li{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface)}
@@ -492,7 +436,17 @@ export function newsletterHome(beacon = "", catalog) {
   .mobile-subscribe{display:none}
   @keyframes cover-in{from{opacity:.35}to{opacity:1}}
   @media(prefers-reduced-motion:reduce){.hero-figure img{animation:none}}
-  @media(min-width:961px){.hero .wrap > div{margin-bottom:54px}}
+  @media(min-width:961px){
+    .hero .wrap > div{margin-bottom:54px}
+    .hero-figure.uncropped{width:min(100%,560px)}
+    .hero .uncropped .frame img{animation:none}
+    nav.primary .wrap{justify-content:center;gap:0 3px}
+    nav.primary .wrap a{padding-inline:6px;font-size:14px}
+    nav.primary .wrap a[href="/subscribe.html"]{display:none}
+  }
+  @media(min-width:961px) and (max-width:1210px){
+    nav.primary .wrap{max-width:780px;gap:0 12px}
+  }
   @media(min-width:621px){
     .home-signup .ml-embedded form.ml-block-form:has(.ml-form-formContent):not(:has(.ml-form-recaptcha)){
       display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start
@@ -559,7 +513,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
     <div class="wrap">
       <a href="#this-week">This Week</a>
       <a href="/unspoken/">UNSPOKEN Tour</a>
-      <a href="#books">Books</a>
+      <a href="/originals.html">Books</a>
       <a href="/shop/">Shop</a>
       <a href="/tracker.html">The Tracker</a>
       <a href="/essays/">Essays</a>
@@ -635,11 +589,11 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
       <a class="more" href="newsletter/">Browse all issues →</a>
     </div>
     <div class="story-grid">
-      ${issue.stories.map((story, index) => `<article class="story${index === 0 ? ' lead' : ''}">
-        ${story.film ? `<a class="film-link" data-welcome href="${escapeHtml(story.href)}" aria-label="${escapeHtml(story.linkLabel)}">
-          <span class="film-still"><img loading="lazy" src="${escapeHtml(story.film.poster)}" width="1200" height="675" alt=""></span>
-          <span class="meta film-label">${escapeHtml(story.label)}</span>
-        </a>` : `<p class="meta">${escapeHtml(story.label)}</p>`}
+      ${issue.stories.map(story => `<article class="story">
+        <a class="story-visual${story.artwork?.length > 1 ? ' poster-fan' : ''}"${story.film ? ' data-welcome' : ''} href="${escapeHtml(story.href ?? issue.href)}" aria-label="${escapeHtml(story.linkLabel)}">
+          ${(story.film ? [story.film.poster] : story.artwork ?? ['/assets/homepage/chao-phraya.svg']).map(src => `<img src="${escapeHtml(src)}" alt="" loading="lazy">`).join('')}${story.film ? '<span class="play-mark" aria-hidden="true"></span>' : ''}
+        </a>
+        <p class="meta">${escapeHtml(story.label)}</p>
         <h3 class="serif">${escapeHtml(story.title)}</h3>
         <p>${escapeHtml(story.description)}</p>
         <a class="read"${story.film ? " data-welcome" : ""} href="${escapeHtml(story.href ?? issue.href)}">${escapeHtml(story.linkLabel)} →</a>${story.film ? `
@@ -662,11 +616,12 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
 
 <section class="tonight" id="tonight" aria-labelledby="tonight-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 class="serif" id="tonight-title">On tonight in Bangkok</h2>
-      <a class="more" href="tracker.html">Open the full Tracker →</a>
+    <div class="airing-line">
+      <div><h2 class="serif" id="tonight-title">On tonight in Bangkok</h2>
+        <p id="tonight-status">See the Tracker for the latest dated episodes.</p></div>
+      <time id="bangkok-clock" aria-label="Local time in Bangkok"></time>
+      <a href="/tracker.html#this-week-section">This week in the Tracker →</a>
     </div>
-    <p id="tonight-status">See the Tracker for the latest dated episodes.</p>
     <ul class="tonight-cards" id="tonight-cards"></ul>
   </div>
 </section>
@@ -674,65 +629,43 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
 ${recognizeHer(catalog)}
 
 <!-- Books -->
-<section class="band" id="books">
+<section class="band" id="books" aria-labelledby="books-title">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <p class="kicker">Sterling Grey · Books</p>
-        <h2 class="serif">Thai GL Weekly Originals</h2><p style="margin:0 0 24px"><a href="/listen/" style="color:inherit;font-weight:600">Listen to Steph read the openings →</a></p>
-      </div>
-      <a class="more" href="originals.html">All books &amp; free chapters →</a>
+      <div><p class="kicker">Fiction by Sterling Grey</p><h2 id="books-title">Thai GL Weekly Originals</h2></div>
+      <div class="book-actions"><a href="/originals.html">Browse books &amp; free chapters →</a><a href="/listen/">Listen to Steph →</a></div>
     </div>
-    <div class="book-grid series-row">
-      <article class="book">
-        <div class="cover"><img src="assets/homepage/ledger-and-the-rose.webp" alt="Cover of The Ledger and the Rose by Sterling Grey" width="640" height="947" loading="lazy" /></div>
-        <div class="body">
-          <p class="status">Book One · Out now</p>
-          <h3 class="serif"><a href="the-ledger-and-the-rose.html">The Ledger and the Rose</a></h3>
-          <p>Two rival lawyers. One case. An attraction neither can afford.</p>
-          <p class="price">Ebook $2.99 · Paperback $9.99</p>
-          <div class="links"><a href="https://www.amazon.com/dp/B0HR9TVZK7">Kindle</a><a href="https://books.apple.com/us/book/the-ledger-and-the-rose/id6833503045">Apple Books</a><a href="https://www.amazon.com/dp/B0HRB4PT9Q">Paperback</a></div>
-        </div>
+    <div class="shelf">
+      <article>
+        <a class="jacket" href="the-ledger-and-the-rose.html"><span><img alt="Cover of The Ledger and the Rose by Sterling Grey" height="947" loading="lazy" src="assets/homepage/ledger-and-the-rose.webp" width="640"/></span>
+          <small>Book one</small><h3>The Ledger and the Rose</h3>
+        </a>
+        <details><summary>Bookstores <span aria-hidden="true">+</span></summary><div><a href="https://www.amazon.com/dp/B0HR9TVZK7">Kindle</a><a href="https://books.apple.com/us/book/the-ledger-and-the-rose/id6833503045">Apple Books</a><a href="https://www.amazon.com/dp/B0HRB4PT9Q">Paperback</a></div></details>
       </article>
-      <article class="book">
-        <div class="cover"><img src="assets/homepage/terms-of-surrender.webp" alt="Cover of Terms of Surrender by Sterling Grey" width="640" height="947" loading="lazy" /></div>
-        <div class="body">
-          <p class="status">Book Two · Out now</p>
-          <h3 class="serif"><a href="terms-of-surrender.html">Terms of Surrender</a></h3>
-          <p>Anin and Lin return to court, and to each other.</p>
-          <p class="price">Ebook $2.99 · Paperback $9.99</p>
-          <div class="links"><a href="https://www.amazon.com/dp/B0HSSKMZW4">Kindle</a><a href="https://books.apple.com/us/book/terms-of-surrender/id6838766002">Apple Books</a><a href="https://www.amazon.com/dp/B0HSSDR36W">Paperback</a></div>
-        </div>
+      <article>
+        <a class="jacket" href="terms-of-surrender.html"><span><img alt="Cover of Terms of Surrender by Sterling Grey" height="947" loading="lazy" src="assets/homepage/terms-of-surrender.webp" width="640"/></span>
+          <small>Book two</small><h3>Terms of Surrender</h3>
+        </a>
+        <details><summary>Bookstores <span aria-hidden="true">+</span></summary><div><a href="https://www.amazon.com/dp/B0HSSKMZW4">Kindle</a><a href="https://books.apple.com/us/book/terms-of-surrender/id6838766002">Apple Books</a><a href="https://www.amazon.com/dp/B0HSSDR36W">Paperback</a></div></details>
       </article>
-      <article class="book">
-        <div class="cover"><img src="assets/homepage/material-breach.webp" alt="Cover of Material Breach by Sterling Grey" width="1000" height="1480" loading="lazy" /></div>
-        <div class="body">
-          <p class="status">Book Three · Jan 26, 2027</p>
-          <h3 class="serif"><a href="material-breach.html">Material Breach</a></h3>
-          <p>Twenty-four villas. One forged signature. Twelve days.</p>
-          <p class="price">First full-length novel · Pre-order $4.99</p>
-          <div class="links"><a href="https://www.amazon.com/dp/B0H7LGF3H9">Kindle</a><a href="https://books.apple.com/us/book/material-breach/id6841059778">Apple Books</a></div>
-        </div>
+      <article>
+        <a class="jacket" href="material-breach.html"><span><img alt="Cover of Material Breach by Sterling Grey" height="1480" loading="lazy" src="assets/homepage/material-breach.webp" width="1000"/></span>
+          <small>Book three · Jan 26</small><h3>Material Breach</h3>
+        </a>
+        <details><summary>Pre-order <span aria-hidden="true">+</span></summary><div><a href="https://www.amazon.com/dp/B0H7LGF3H9">Kindle</a><a href="https://books.apple.com/us/book/material-breach/id6841059778">Apple Books</a></div></details>
+      </article>
+      <article>
+        <a class="jacket" href="tide-and-shadow.html"><span><img alt="Cover of Tide &amp; Shadow by Sterling Grey" height="900" loading="lazy" src="assets/homepage/tide-and-shadow.webp" width="720"/></span>
+          <small>Standalone</small><h3>Tide &amp; Shadow</h3>
+        </a>
+        <details><summary>Bookstores <span aria-hidden="true">+</span></summary><div><a href="https://www.amazon.com/dp/B0HR9MV7MT">Kindle</a><a href="https://www.amazon.com/dp/B0HR7C648P">Paperback</a><a href="https://thaiglweekly.com/originals/tide-and-shadow-ch1.html">Read Chapter 1 free</a></div></details>
       </article>
     </div>
-    <div class="sample-links series-samples">
-      <a href="https://thaiglweekly.com/one-in-a-hundred.html">Read the Christmas chapter</a>
-      <a href="https://thaiglweekly.com/terms-of-surrender-opening.html">Read the prologue to Book Two</a>
-      <span>US prices. Other countries may differ.</span>
+    <div class="shelf-extras">
+      <a href="/one-in-a-hundred.html">Read the Christmas chapter</a>
+      <a href="/terms-of-surrender-opening.html">Read the Book Two prologue</a>
+      <a href="/shop/wallpapers/">Preview the wallpaper collection →</a>
     </div>
-    <article class="book-strip">
-      <img src="assets/homepage/tide-and-shadow.webp" alt="Cover of Tide &amp; Shadow by Sterling Grey" width="720" height="900" loading="lazy" />
-      <div>
-        <h3 class="serif"><a href="tide-and-shadow.html">Tide &amp; Shadow</a></h3>
-        <p>A stand-alone Thai GL romantic thriller. Kindle $2.99 · Paperback $7.99</p>
-        <div class="links"><a href="https://www.amazon.com/dp/B0HR9MV7MT">Kindle</a><a href="https://www.amazon.com/dp/B0HR7C648P">Paperback</a><a href="https://thaiglweekly.com/originals/tide-and-shadow-ch1.html">Read Chapter 1 free</a></div>
-      </div>
-    </article>
-    <a class="paper-pack" href="/shop/wallpapers/">
-      <img src="/shop/wallpapers/art/03.webp" alt="" loading="lazy" width="58" height="96">
-      <span><strong>The Ledger and the Rose wallpapers</strong>Ten designs for your phone and tablet · $5 USD</span>
-      <b>Preview the pack →</b>
-    </a>
   </div>
 </section>
 
@@ -795,7 +728,7 @@ ${recognizeHer(catalog)}
           <li><a href="newsletter/issue-012/">23 November edition</a></li>
           <li><a href="/tracker.html">The Tracker</a></li>
           <li><a id="runaway" href="/unspoken/#runaway">Runaway special issue</a></li>
-          <li><a href="#books">Books &amp; free chapters</a></li>
+          <li><a href="/originals.html">Books &amp; free chapters</a></li>
           <li><a href="/shop/">Shop</a></li>
           <li><a href="essays/">Essays</a></li>
           <li><a href="tide-and-shadow-echoes.html">Echoes</a></li>
