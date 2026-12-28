@@ -1,9 +1,9 @@
 // Echoes: one question a week. Answers wait for approval in the Echoes service, then join the rain.
-// To add a week: put its question here. Its id and closing time are already in premium/wrangler.jsonc.
+// To add a week: put its question here. Its id, opening and closing times must match premium/wrangler.jsonc.
 {
   const weeks = [
     {
-      id: "echoes-2027-01-04", opens: "2026-12-30T05:00:00Z", closes: "2027-01-10T05:00:00Z",
+      id: "echoes-2027-01-04", opens: "2026-12-29T19:00:00Z", closes: "2027-01-10T05:00:00Z",
       ask: "Think of 2026. What’s the first picture that comes to mind?",
       sub: "Don’t look for the best one. Take the first one. Tap a drop to read what other people saw.",
       kinds: ["A scene", "A face", "A line", "A place", "Something else"], hint: "The one at the bus stop.",

@@ -21,14 +21,15 @@ const numberId = value => {
 
 const trim = input => typeof input === "string" ? input.trim() : "";
 const allowArticle = (id, env) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && id.length <= 64 &&
-  ((env.ECHOES_ARTICLES || "").split(",").map(s => s.trim()).includes(id) || questionCloses(id, env) !== null);
-// One question a week: "id=closing time" pairs. A question takes short notes only, never replies,
-// so readers comment on our question and not on each other. It stays readable after it closes.
-export function questionCloses(id, env) {
+  ((env.ECHOES_ARTICLES || "").split(",").map(s => s.trim()).includes(id) || questionWindow(id, env) !== null);
+// One question a week: "id=opening time/closing time" pairs. A question takes short notes only, never
+// replies, so readers comment on our question and not on each other. It stays readable after it closes.
+// Without two good times in the right order it isn't a question at all, so a typo can't open one early.
+export function questionWindow(id, env) {
   for (const pair of (env.ECHOES_QUESTIONS || "").split(",")) {
-    const [name, time] = pair.trim().split("=");
-    const closes = Date.parse(time || "");
-    if (name === id && Number.isFinite(closes)) return closes;
+    const [name, times] = pair.trim().split("=");
+    const [opens, closes] = (times || "").split("/").map(Date.parse);
+    if (name === id && opens < closes) return { opens, closes };
   }
   return null;
 }
@@ -96,9 +97,11 @@ async function submitPublic(request, env, url, headers) {
   try { input = JSON.parse(await readBody(request)); } catch { return error("Invalid echo.", 400, headers); }
   if (!input || typeof input !== "object" || Array.isArray(input)) return error("Invalid echo.", 400, headers);
   const article = url.searchParams.get("article");
-  const closes = questionCloses(article, env);
-  if (closes !== null) {
-    if (Date.now() >= closes) return error("This question has closed.", 410, headers);
+  const now = Date.now();
+  const question = questionWindow(article, env);
+  if (question) {
+    if (now < question.opens) return error("This question hasn’t opened yet.", 403, headers);
+    if (now >= question.closes) return error("This question has closed.", 410, headers);
     if (input.parentId != null && input.parentId !== "") return error("This question doesn’t take replies.", 400, headers);
     if ([...trim(input.note)].length > 140) return error("Keep it under 140 characters.", 400, headers);
     input = { note: input.note, name: trim(input.name) || "A reader", website: input.website };
@@ -110,7 +113,6 @@ async function submitPublic(request, env, url, headers) {
   }
   const ip = request.headers.get("CF-Connecting-IP");
   if (!ip || (env.ECHOES_RATE_SECRET || "").length < 32) return error("Submissions are temporarily unavailable.", 503, headers);
-  const now = Date.now();
   const response = await echoesStore(env, "/submit", { ...entry, now, key: await rateKey(env.ECHOES_RATE_SECRET, ip, now) });
   if (response.status === 429) headers["Retry-After"] = "900";
   return Response.json(await response.json(), { headers, status: response.status });
@@ -154,7 +156,7 @@ async function privateReview(request, env, url, authenticate) {
   } else if (action === "official") {
     if (!reviewer.owner) return privateReply("Only Sterling can write an official reply.", 403);
     const [article, parentId, ...rest] = (form.get("target") || "").split("/");
-    const entry = !rest.length && allowArticle(article, env) && questionCloses(article, env) === null && content(article, { parentId, note: form.get("note") }, true);
+    const entry = !rest.length && allowArticle(article, env) && questionWindow(article, env) === null && content(article, { parentId, note: form.get("note") }, true);
     if (!entry) return privateReply("Invalid official reply.", 400);
     result = await echoesStore(env, "/submit", { ...entry, now: Date.now() });
     if (!result.ok) return privateReply("The parent echo is no longer available.", result.status);

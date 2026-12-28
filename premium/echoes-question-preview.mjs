@@ -11,6 +11,7 @@ const port = Number(process.env.ECHOES_PREVIEW_PORT || 4181), origin = `http://1
 const { vars } = JSON.parse(await readFile(new URL("./wrangler.jsonc", import.meta.url), "utf8"));
 const env = { ...vars, ECHOES_STORE: localEchoDatabase().namespace, ECHOES_RELEASE: "enabled", ECHOES_PUBLIC_ORIGIN: origin, ECHOES_RATE_SECRET: randomBytes(24).toString("hex") };
 const shift = process.env.ECHOES_NOW ? Date.parse(process.env.ECHOES_NOW) - Date.now() : 0;
+if (shift) { const real = Date.now; Date.now = () => real() + shift; } // the service keeps the same pretend time
 const types = { css: "text/css", js: "application/javascript", html: "text/html" };
 createServer(async (req, res) => {
   try {
