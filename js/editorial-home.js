@@ -124,7 +124,13 @@
   const status = document.getElementById('tonight-status');
   let shownDate;
   function renderTonight() {
-    const date = bangkokDay.format(new Date());
+    const now = new Date();
+    const clock = document.getElementById('bangkok-clock');
+    if (clock) {
+      clock.dateTime = now.toISOString();
+      clock.textContent = bangkokTime.format(now) + ' ICT';
+    }
+    const date = bangkokDay.format(now);
     if (shownDate === date) return;
     shownDate = date;
     const tonight = airings.filter(episode => bangkokDay.format(new Date(episode.airsAt)) === date)
@@ -132,7 +138,7 @@
     cards.replaceChildren();
     status.textContent = tonight.length
       ? 'Source-confirmed airings in Bangkok time.'
-      : 'No source-confirmed airings to show for today.';
+      : 'No airings confirmed for tonight.';
     for (const episode of tonight) {
       const card = document.createElement('li');
       const title = document.createElement('strong');

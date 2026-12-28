@@ -52,3 +52,12 @@ test('monthly review appears in the build log at the Bangkok month boundary', t 
   recognizeHer(catalog, midnight);
   assert.match(warnings.mock.calls[0].arguments[0], /Monthly review due/);
 });
+
+test('translation wrappers in the heading are not styled as pairing captions', () => {
+  // "Her" also matches a show name, so translation can wrap it in .notranslate.
+  for (const path of ['index.html', 'scripts/newsletter-home.mjs']) {
+    const source = readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, /\.recognize\s+\.notranslate\s*\{/);
+    assert.match(source, /\.recognize a > \.notranslate\s*\{/);
+  }
+});

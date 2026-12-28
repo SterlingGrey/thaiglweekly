@@ -178,12 +178,12 @@ test("My Boss I Love You keeps its official teaser schedule, platform, and artwo
   assert.equal(show.pairing, "DianaYoshi");
   assert.equal(show.episodes[0]?.airs_at, "2026-11-28T22:30:00+07:00");
   assert.equal(show.episodes[0]?.time_unverified, undefined);
-  assert.deepEqual(show.platforms.map((platform) => platform.name), ["Channel 3", "WeTV"]);
+  assert.deepEqual(show.platforms.map((platform) => platform.name), ["Channel 3", "WeTV", "GagaOOLala"]);
   assert.equal(show.total_episodes, 10);
   assert.equal(show.image.kind, "poster");
   assert.match(show.image.url || "", /my-boss-i-love-you-official-poster/);
   assert.equal(show.trailer_youtube_id, "uXpZBnvfVj8");
-  assert.match(show.availability_note || "", /WeTV lists full episodes 1–4/i);
+  assert.match(show.availability_note || "", /WeTV lists full episodes 1–5/i);
 });
 
 test("2025 audit includes 24 qualifying full-length series and anthology arcs", () => {
@@ -331,10 +331,11 @@ test("Did You Know records active Mandee production without inventing a release 
   assert.match(didYouKnow.availability_note || "", /premiere date.*remain unannounced/i);
 });
 
-test("Love on Hire keeps verified episodes 3 through 6 without guessing episode 2 or later dates", () => {
+test("Love on Hire keeps verified episodes 3 through 10 without guessing episode 2", () => {
   const loveOnHire = data.series.find((s) => s.id === "love-on-hire");
   assert.ok(loveOnHire);
-  assert.deepEqual(loveOnHire.episodes.map(e => e.number), [1, 3, 4, 5, 6]);
+  assert.deepEqual(loveOnHire.episodes.map(e => e.number), [1, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(loveOnHire.episodes.at(-1)?.airs_at, "2026-12-17T20:00:00+07:00");
   assert.equal(loveOnHire.episodes[1]?.airs_at, "2026-10-29T20:00:00+07:00");
   assert.equal(loveOnHire.episodes[2]?.airs_at, "2026-11-05T20:00:00+07:00");
   assert.equal(loveOnHire.episodes[3]?.airs_at, "2026-11-12T20:00:00+07:00");
@@ -389,7 +390,8 @@ test("Dangerous Queen Special Edition records official production activity", () 
   const dangerousQueen = data.series.find((s) => s.id === "dangerous-queen-special");
   assert.ok(dangerousQueen);
   assert.equal(dangerousQueen.studio, "S.nur Entertainment");
-  assert.equal(dangerousQueen.confidence, "announced");
+  assert.equal(dangerousQueen.confidence, "confirmed");
+  assert.match(dangerousQueen.availability_note!, /All four parts of episode 1/);
   assert.equal(dangerousQueen.trailer_youtube_id, "6zTkAcXZIxg");
   assert.equal(dangerousQueen.trailer_kind, "trailer");
   assert.ok(dangerousQueen.sources.some(s => s.url?.endsWith("v=eztbhZDstn0")), "Keep original teaser provenance");
@@ -461,4 +463,17 @@ test("reviewed card artwork cannot regress to third-party poster provenance", ()
   for (const id of []) {
     assert.equal(data.series.find(s => s.id === id)?.image.kind, "none", id);
   }
+});
+
+test("full streaming listings do not fabricate air dates or regular episodes", () => {
+  for (const [id, through] of [["love-on-hire",10],["oxytoxin",8],["love-me-to-hurt-me",8]] as const) {
+    const row = data.series.find(s => s.id === id)!;
+    assert.equal(row.streaming_verified?.through, through);
+    assert.ok(row.platforms.some(p => p.url === row.streaming_verified?.url));
+    assert.ok(through <= row.total_episodes!);
+    assert.match(row.availability_note!, new RegExp("1–" + through));
+  }
+  const built = data.series.find(s => s.id === "built-in-love")!;
+  assert.equal(built.total_episodes, 9);
+  assert.match(built.availability_note!, /2–9 marked VIP and a separate special marked Express/);
 });

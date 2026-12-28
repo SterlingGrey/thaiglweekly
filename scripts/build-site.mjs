@@ -443,11 +443,15 @@ function epTrack(series, { hint = true, compact = false, current = 0 } = {}) {
   const dated = Boolean(series.episodes?.length);
   const finished = !dated && (series.derivedStatus === "wrapped" || series.derivedStatus === "library");
   if (!dated && !finished) return "";
+  // A released stream can be confirmed before its original air date is known.
+  const proof = series.streaming_verified;
+  const through = proof && Date.parse(proof.checked) <= view.now ? proof.through : 0;
   const nextN = series.nextEpisode?.number ?? 0;
   const pills = [];
   for (let i = 1; i <= total; i++) {
     const ep = series.episodes.find((e) => e.number === i);
-    const aired = ep ? Date.parse(ep.airs_at) <= view.now : finished || i <= series.airedCount;
+    const streamingOnly = !ep && i <= through;
+    const aired = ep ? Date.parse(ep.airs_at) <= view.now : streamingOnly || finished || i <= series.airedCount;
     const isNext = nextN === i;
     const isFinale = series.total_episodes != null && i === series.total_episodes && isNext;
     let cls = "ep-future";
@@ -459,7 +463,7 @@ function epTrack(series, { hint = true, compact = false, current = 0 } = {}) {
       : isNext
         ? `EP ${i} — next up`
         : aired
-          ? `EP ${i} aired. Click to mark watched.`
+          ? `EP ${i} ${streamingOnly ? "listed for streaming" : "aired"}. Click to mark watched.`
           : `EP ${i} — upcoming`;
     pills.push(
       `<button type="button" class="ep-pill ${cls}${i === current ? " ep-this" : ""}" data-ep="${i}" title="${esc(title)}" ${cls === "ep-future" ? "disabled" : ""}><span>${i}</span></button>`,

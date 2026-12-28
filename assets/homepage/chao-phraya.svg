@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 360" fill="none">
+  <title>Sunset on the Chao Phraya</title>
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#103138"/><stop offset=".66" stop-color="#46736c"/><stop offset="1" stop-color="#254c4a"/></linearGradient>
+    <linearGradient id="sun" x2=".13" y2="1"><stop stop-color="#ffe7ac"/><stop offset="1" stop-color="#e59052"/></linearGradient>
+    <pattern id="etch" width="7" height="4" patternUnits="userSpaceOnUse"><path d="M0 2h7" stroke="#ffdd99" stroke-opacity=".15" stroke-width=".7"/></pattern>
+    <pattern id="river" width="163" height="26" patternUnits="userSpaceOnUse"><path d="M4 4h87m4 0h14M20 9h46m44 1h49M1 16h31m16 0h73m-8 6h21m-75-1h42" stroke="#fae5a5" opacity=".4"/></pattern>
+    <g id="prang" fill="#143138" stroke="#f0c989" stroke-linejoin="round">
+      <path d="M-51 0v-17h8v-15h6v-19h6v-22h7l4-21 4-5 3-24 4-4 4-28 5-15 5 15 4 28 4 4 3 24 4 5 4 21h7v22h6v19h6v15h8V0"/>
+      <path d="M0-207v54m-4-23h8m-7-8h6m-5-7h4M0-163l5 37 8 36 5 18-3 4 8 15-4 4 9 14-5 3 12 13-6 3 12 14H0z" fill="#e6b36c" opacity=".76"/>
+      <path d="M-12-124h23m-27 24h32m-36 8h40m-44 17h48m-55 4h62m-62 17h62m-68 4h74m-74 15h74m-80 4h86m-86 13h86m-94 4H51M-8-69v15m-9-15v15m-8-15v15m14 6v13m-10-13v13m-10-13v13M-14-29v11m-11-11v11m-11-11v11"/>
+      <path d="M-10 0v-34L0-61l10 27V0m-16 0v-28l6-13 6 13V0M-31-71l-1-14-4 13m67 1 1-14 4 13M-37-50l-1-12-4 12m79 0 1-12 4 12"/>
+    </g>
+    <g id="hall" fill="#163436" stroke="#e6b977" stroke-linejoin="round">
+      <path d="M-55 0v-26l-9-13q9 7 19-4l28-25 3-12 8 8 20 18h46l13 17 5-6-3 16h-7V0Z"/>
+      <path d="m-58-29 43-39 35 39h52L54-49H6m-56 22 35-34 30 34H-50Zm11 0 24-25 22 25m-21-41v-21M-58-21H66M-49-19v19m10-19V0m11-19V0m11-19V0M-5-19V0M7-19V0m12-19V0m11-19V0m11-19V0m11-19V0m11-19V0"/>
+    </g>
+    <g id="mist" stroke="#fbd592" stroke-width="1.5"><path d="M0 0h132q22 0 22-14c0-15-24-15-24-3 0 9 14 9 14 3M42-6h65c29 0 7-27-15-17C93-55 32-48 53-25q8 8 15-3M-32-13h81m-14-6h-47"/></g>
+    <g id="lotus" stroke="#f1ce92" stroke-width="1.4" fill="#153039">
+      <path d="M0 0Q-30-24 0-63Q30-24 0 0Zm0 0Q-32-5-32-46Q-2-34 0 0Zm0 0Q32-5 32-46Q2-34 0 0ZM0 0Q-28 6-51-24Q-19-25 0 0Zm0 0Q28 6 51-24Q19-25 0 0Z"/>
+      <path d="M-5-27 0-48l5 21M-27-35-12-12m39-23L12-12M-25 5h50m-41 5h32"/>
+    </g>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h720v360H0z"/>
+  <path fill="url(#etch)" d="M0 0h720v272H0z"/>
+  <g transform="translate(384 164)">
+    <circle r="117" fill="url(#sun)"/>
+    <g stroke="#f6d497" opacity=".7"><circle r="124"/><circle r="131" stroke-dasharray="1 6" stroke-width="4"/><circle r="139" stroke-width=".65"/></g>
+  </g>
+  <g opacity=".7"><use xlink:href="#mist" x="41" y="111"/><use xlink:href="#mist" transform="translate(669 100) scale(-.83 .83)"/><use xlink:href="#mist" transform="translate(126 160) scale(.67)"/></g>
+  <path fill="#274a49" d="M0 245q50-40 95-26l15-32 8 23 48 10 20-40 10 27q62-22 91 14l50-19 70 11 109-22q56-28 121 13l36-26 13 20 34 7v75H0Z"/>
+  <path d="M235 89q12-4 19 6 2-10 14-13m-71-27q15-3 22 8 4-12 20-16m-45 39q6-1 12 4 3-7 10-7" stroke="#fedc96" stroke-width="2"/>
+  <use xlink:href="#hall" transform="translate(33 269) scale(1.1)"/>
+  <use xlink:href="#prang" transform="translate(147 269) scale(.56)"/>
+  <use xlink:href="#hall" transform="translate(214 269) scale(.86)"/>
+  <use xlink:href="#prang" transform="translate(309 269) scale(.68)"/>
+  <use xlink:href="#prang" transform="translate(390 269) scale(1.17)"/>
+  <use xlink:href="#prang" transform="translate(472 269) scale(.73)"/>
+  <use xlink:href="#hall" transform="translate(554 269) scale(.98)"/>
+  <use xlink:href="#prang" transform="translate(654 269) scale(.84)"/>
+  <use xlink:href="#hall" transform="translate(712 269) scale(.64)"/>
+  <path d="M0 269h720v91H0z" fill="#12353a" stroke="#ecbf75" stroke-width="2"/>
+  <path d="M0 274h720v86H0z" fill="url(#river)"/>
+  <path d="M305 277h168m-143 6h105m-82 8h92m-118 5h132m-106 7h52m7 0h14m-69 8h55m-73 9h92m-61 9h41m-50 8h56m-45 11h19" stroke="#ffd38b" stroke-width="2"/>
+  <g fill="#0c232d" stroke="#e9be79" stroke-width="1.6"><path d="M139 311q90 5 177-24l-26 24q-123 28-151 0Zm40-7 5-14h76l16 10m-69-10v15m26-15v11m-82 6-35-17"/></g>
+  <use xlink:href="#lotus" transform="translate(620 342) scale(.93)"/><use xlink:href="#lotus" transform="translate(694 319) scale(.59)"/><use xlink:href="#lotus" transform="translate(49 343) scale(.8)"/>
+</svg>

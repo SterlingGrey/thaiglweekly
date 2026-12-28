@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { coverDetails, newsletterHome } from "../../scripts/newsletter-home.mjs";
 
 const config = JSON.parse(readFileSync(new URL("../../data/homepage.json", import.meta.url), "utf8"));
@@ -37,4 +37,26 @@ test("a new headline can stand alone without inheriting a previous date or read 
   assert.equal(result.style, "");
   assert.equal(result.minutes, 0);
   assert.equal(result.day, "<span>Issue 099</span>");
+});
+
+test("an independently dated cover can lead while the latest web issue stays in the archive", () => {
+  const result = coverDetails({title: "Special", href: "/new/", date: "2026-12-30"},
+    {number: "014", href: "newsletter/issue-014/"});
+  assert.equal(result.day, '<time datetime="2026-12-30">30 Dec 2026</time>');
+});
+
+test("homepage editorial links, anchors and film assets exist on the published site", () => {
+  const { issue, featuredStory } = config;
+  const paths = [featuredStory.href, featuredStory.src, issue.href, issue.eventLink?.href,
+    ...issue.stories.flatMap(story => [story.href, ...(story.artwork ?? []), ...Object.values(story.film ?? {})])];
+  for (const path of paths.filter(Boolean)) {
+    const url = new URL(path, "https://thaiglweekly.com/");
+    if (url.origin !== "https://thaiglweekly.com") continue;
+    const file = new URL("../.." + url.pathname + (url.pathname.endsWith("/") ? "index.html" : ""), import.meta.url);
+    assert.ok(existsSync(file), path);
+    if (url.hash) {
+      const html = readFileSync(file, "utf8");
+      assert.ok(html.includes(`id="${url.hash.slice(1)}"`), path);
+    }
+  }
 });
