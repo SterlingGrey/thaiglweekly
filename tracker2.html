@@ -1860,7 +1860,7 @@
         <span>📋</span>
         <span>Notes</span>
       </button>
-      <button onclick="toggleDrawer('tools-scope'); window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-col items-center gap-0.5 text-purple-200 hover:text-gold-400">
+      <button type="button" onclick="openMyTracker()" aria-controls="drawer-tools-scope" class="flex flex-col items-center gap-0.5 text-purple-200 hover:text-gold-400">
         <span>⚙️</span>
         <span>My Tracker</span>
       </button>
@@ -2815,10 +2815,21 @@
     function writeTrackerShows(value) {
       try{localStorage.setItem('tgw-my-tracker',JSON.stringify(value));}catch{showToast('This browser could not save your list.');}
     }
-    function openMyTracker() {
-      const panel=document.getElementById('drawer-tools-scope');
-      if(panel.classList.contains('hidden'))toggleDrawer('tools-scope');
-      panel.scrollIntoView({block:'start',behavior:'smooth'});
+    function focusTrackerTarget(target) {
+      if (!target) return;
+      target.setAttribute('tabindex', '-1');
+      target.focus({preventScroll:true});
+      // A smooth scroll can be cancelled when WebKit lays out the newly opened list.
+      const header = document.querySelector('#viewport-wrapper > header');
+      target.style.scrollMarginTop = ((header?.offsetHeight || 0) + 12) + 'px';
+      target.scrollIntoView({block:'start', behavior:'instant'});
+    }
+    function openMyTracker(event) {
+      if (event?.metaKey || event?.ctrlKey || event?.shiftKey || event?.altKey) return;
+      event?.preventDefault();
+      const drawer = document.getElementById('drawer-tools-scope');
+      if (drawer.classList.contains('hidden')) toggleDrawer('tools-scope');
+      focusTrackerTarget(drawer.querySelector('h3'));
     }
     function saveMyTracker(id) {
       const saved=savedTrackerShows();
@@ -2843,7 +2854,7 @@
       state.activeShelf=item.shelf;state.shelfViewMode='SINGLE';state.searchQuery='';state.confidenceFilter='ALL';state.heatFilter='ALL';state.studioFilter='ALL';state.platformFilter=null;
       document.getElementById('global-search').value='';document.getElementById('confidence-filter').value='ALL';document.getElementById('heat-filter').value='ALL';document.getElementById('studio-filter').value='ALL';updatePlatformChip();renderAll();
       if(!document.getElementById('drawer-tools-scope').classList.contains('hidden'))toggleDrawer('tools-scope');
-      const card=document.getElementById('card-'+id);card?.setAttribute('tabindex','-1');card?.focus({preventScroll:true});card?.scrollIntoView({block:'start'});
+      focusTrackerTarget(document.getElementById('card-'+id));
     }
     // Use the date verified in the catalog, and give each correction a new ID.
     const savedShowUpdates = [
@@ -3013,7 +3024,14 @@
       document.querySelectorAll('#catalog-shelves-container article[id^="card-"]').forEach(card=>{
         card.querySelector('.my-tracker-card-controls')?.remove();const id=card.id.slice(5);if(!/^[a-z0-9-]+$/.test(id))return;
         const buttons=document.createElement('div');buttons.className='my-tracker-card-controls flex flex-wrap gap-2 px-4 pb-3';
-        buttons.innerHTML=`<button type="button" class="px-3 py-2 rounded-lg text-xs bg-gold-500/20 text-gold-300 border border-gold-500/30" onclick="saveMyTracker('${id}')">${myTrackerStatuses.includes(saved[id])?'Saved · View My Tracker':'Save to My Tracker'}</button>${myTrackerReturnId===id?'<button type="button" class="px-3 py-2 rounded-lg text-xs bg-white/10" onclick="openMyTracker()">← Back to My Tracker</button>':''}`;
+        const savedHere = myTrackerStatuses.includes(saved[id]);
+        const actionClass = 'inline-flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs bg-gold-500/20 text-gold-300 border border-gold-500/30';
+        buttons.innerHTML = savedHere
+          ? `<a href="#my-tracker-panel" class="${actionClass}" onclick="openMyTracker(event)"><span>Saved · <span class="underline">View My Tracker</span></span></a>`
+          : `<button type="button" class="${actionClass}" onclick="saveMyTracker('${id}')">Save to My Tracker</button>`;
+        if (myTrackerReturnId === id) {
+          buttons.insertAdjacentHTML('beforeend', '<button type="button" class="px-3 py-2 rounded-lg text-xs bg-white/10" onclick="openMyTracker()">← Back to My Tracker</button>');
+        }
         const latestUpdate = savedShowUpdates.find(update=>update.show===id);
         if(latestUpdate){
           const note = document.createElement('div');
