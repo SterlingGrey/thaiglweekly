@@ -178,7 +178,7 @@ test("My Boss I Love You keeps its official teaser schedule, platform, and artwo
   assert.equal(show.pairing, "DianaYoshi");
   assert.equal(show.episodes[0]?.airs_at, "2026-11-28T22:30:00+07:00");
   assert.equal(show.episodes[0]?.time_unverified, undefined);
-  assert.deepEqual(show.platforms.map((platform) => platform.name), ["Channel 3", "WeTV"]);
+  assert.deepEqual(show.platforms.map((platform) => platform.name), ["Channel 3", "WeTV", "GagaOOLala"]);
   assert.equal(show.total_episodes, 10);
   assert.equal(show.image.kind, "poster");
   assert.match(show.image.url || "", /my-boss-i-love-you-official-poster/);
@@ -331,10 +331,11 @@ test("Did You Know records active Mandee production without inventing a release 
   assert.match(didYouKnow.availability_note || "", /premiere date.*remain unannounced/i);
 });
 
-test("Love on Hire keeps verified episodes 3 through 6 without guessing episode 2 or later dates", () => {
+test("Love on Hire keeps verified episodes 3 through 10 without guessing episode 2", () => {
   const loveOnHire = data.series.find((s) => s.id === "love-on-hire");
   assert.ok(loveOnHire);
-  assert.deepEqual(loveOnHire.episodes.map(e => e.number), [1, 3, 4, 5, 6]);
+  assert.deepEqual(loveOnHire.episodes.map(e => e.number), [1, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(loveOnHire.episodes.at(-1)?.airs_at, "2026-12-17T20:00:00+07:00");
   assert.equal(loveOnHire.episodes[1]?.airs_at, "2026-10-29T20:00:00+07:00");
   assert.equal(loveOnHire.episodes[2]?.airs_at, "2026-11-05T20:00:00+07:00");
   assert.equal(loveOnHire.episodes[3]?.airs_at, "2026-11-12T20:00:00+07:00");

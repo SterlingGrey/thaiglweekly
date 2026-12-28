@@ -3504,6 +3504,11 @@
           "label": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP.",
           "url": "https://wetv.vip/en/play/507916a4ee5xp3f/n4103bicdo8",
           "checked": "2026-12-27"
+        },
+        {
+          "label": "GagaOOLala official series page",
+          "url": "https://www.gagaoolala.com/en/videos/10074/my-boss-i-love-you-2026",
+          "checked": "2026-12-28"
         }
       ],
       "conflicts": [],
@@ -3529,6 +3534,12 @@
           "url": "https://wetv.vip/en/play/507916a4ee5xp3f/o4103if2sj7",
           "preferred": true,
           "note": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP. Channel 3HD broadcasts on Saturdays at 22:30 ICT. Access varies by country. Playback and subtitles were not tested."
+        },
+        {
+          "name": "GagaOOLala",
+          "url": "https://www.gagaoolala.com/en/videos/10074/my-boss-i-love-you-2026",
+          "uncut": true,
+          "note": "S Class Entertainment names GagaOOLala as an uncut streaming home. Access varies by country. Playback and subtitles were not tested."
         }
       ],
       "confidence": "confirmed",
@@ -4869,6 +4880,26 @@
         {
           "number": 6,
           "airs_at": "2026-11-19T20:00:00+07:00"
+        },
+        {
+          "number": 7,
+          "airs_at": "2026-11-26T20:00:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 8,
+          "airs_at": "2026-12-03T20:00:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 9,
+          "airs_at": "2026-12-10T20:00:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 10,
+          "airs_at": "2026-12-17T20:00:00+07:00",
+          "time_unverified": true
         }
       ],
       "sources": [
@@ -4986,6 +5017,26 @@
           "label": "Official WeTV playlist now lists full EP10 VIP rather than Express; separate EP10 teaser retained.",
           "url": "https://wetv.vip/en/play/4w64qxojf3p58dw",
           "checked": "2026-12-17"
+        },
+        {
+          "label": "COPY A Bangkok episode 10 clip, posted Thursday 17 December, marked final episode: episode 10 out now uncut on WeTV",
+          "url": "https://www.youtube.com/watch?v=LRUj22W_YxQ",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "COPY A Bangkok episode 9 clip, posted Thursday 10 December: episode 9 out now uncut on WeTV",
+          "url": "https://www.youtube.com/watch?v=OvFXkF_N0BI",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "COPY A Bangkok episode 8 clip, posted Thursday 3 December: episode 8 out now uncut on WeTV",
+          "url": "https://www.youtube.com/watch?v=oXAeQLF6T9E",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "COPY A Bangkok episode 7 clip, posted Thursday 26 November: episode 7 out now uncut on WeTV",
+          "url": "https://www.youtube.com/watch?v=DgV8_gmUcWA",
+          "checked": "2026-12-28"
         }
       ],
       "conflicts": [],
@@ -5008,7 +5059,7 @@
       ],
       "confidence": "aired",
       "availability_note": "WeTV lists full episodes 1–10 in the uncut edition, with episodes 2–10 marked VIP. Episode 10 also has a separate teaser. Exact release timestamps, country playback and subtitle rendering remain unverified.",
-      "wrap_note": "Official Thursday slot: 20:00 ICT on WeTV, with the uncut version exclusive to WeTV. Episodes 3, 4, 5 and 6 were released on 29 October, 5 November, 12 November and 19 November. WeTV lists 10 episodes in total. Episode 2 is listed, but its exact release date is not verified. Later episode dates are not inferred from the weekly slot.",
+      "wrap_note": "Ten episodes. The finale, episode 10, was released on Thursday 17 December on WeTV. Episode 2 is listed, but its exact release date is not verified.",
       "image": {
         "url": "assets/series/love-on-hire-official-poster.jpg",
         "kind": "poster",
@@ -5488,10 +5539,10 @@
       "confidence": "aired",
       "wrap_note": "Aired 2026-05-16 to 2026-07-04",
       "image": {
-        "url": "https://img.youtube.com/vi/AauGg_EYXOY/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "AauGg_EYXOY",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/4-elements-the-air-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.iq.com/album/the-air-4-elements-2026-z2cvnrjpt9?lang=en_us",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with NorthStar Entertainment."
       }
     },
     {
@@ -5857,10 +5908,10 @@
       "confidence": "aired",
       "wrap_note": "Aired 2026-03-21 to 2026-05-09",
       "image": {
-        "url": "https://img.youtube.com/vi/rDNsXiN9S74/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "rDNsXiN9S74",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/4-elements-the-water-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.iq.com/album/the-water-4-elements-2026-2fxxh4am0kx?lang=en_us",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with NorthStar Entertainment."
       }
     },
     {
@@ -6280,10 +6331,10 @@
       "confidence": "aired",
       "wrap_note": "Aired 2026-01-24 to 2026-03-14",
       "image": {
-        "url": "https://img.youtube.com/vi/8ZEzEJQ3yqU/hqdefault.jpg",
-        "kind": "thumbnail",
-        "source": "8ZEzEJQ3yqU",
-        "permission": "Official-channel YouTube thumbnail, hotlinked from img.youtube.com, for a video already embedded on this page. Not a studio poster."
+        "url": "assets/series/4-elements-the-earth-official-poster.jpg",
+        "kind": "poster",
+        "source": "https://www.iq.com/album/the-earth-4-elements-2026-16vh6ho38tl?lang=en_us",
+        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with NorthStar Entertainment."
       }
     },
     {
