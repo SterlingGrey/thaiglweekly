@@ -1054,6 +1054,8 @@ function buildPrivacy() {
     <p>If you use the Tide &amp; Shadow Echoes form or the fallback form on a Features article, Formspree processes the note and any public name you choose to give and forwards them to Thai GL Weekly for moderation. The form does not ask for your email address. If we approve a note, we may publish it with the name you supplied or attribute it to “Reader” if you left the name blank. Please leave out private details. See <a href="https://formspree.io/legal/privacy-policy/">Formspree’s privacy policy</a>.</p>
     <h3 id="feature-echoes-privacy">Echoes on Features articles</h3>
     <p>Comments and replies on Features are held for moderation. If approved, they appear with the name you enter, the submission time and your note. Please keep personal information out of your public name and note. An email address is optional and is never displayed. We may use it privately if we need to follow up about your submission.</p>
+    <h3 id="weekly-echoes-privacy">The weekly Echoes question</h3>
+    <p>The Echoes page asks one question a week. You can answer without a name, and the form does not ask for your email address. We read each answer before it appears. If approved, it shows on the page with the first name you gave, or as “A reader”, and we may print it in our newsletter the same way. Your browser remembers your own answer so it can show it to you while it waits. It uses the comment service described below.</p>
     <p>Cloudflare hosts this comment service and stores submissions in a database controlled by Thai GL Weekly. Cloudflare processes request information to operate the service. To limit repeated submissions, we store a short-lived, keyed identifier derived from the connection’s IP address. The comment database does not keep the raw address. We remove optional contact emails after 90 days and rejected submissions after 30 days. To ask about or remove your submission, email <a href="mailto:hello@thaiglweekly.com">hello@thaiglweekly.com</a>. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
     <h2>Website analytics</h2>
     <p>Trending This Week counts the first time you open each title’s sourced notes per Tracker page load. A separate Cloudflare counter receives the title code without cookies, referrer, saved list or reader ID. Browsers signaling Global Privacy Control or Do Not Track skip counting. Cloudflare handles ordinary network information to deliver requests. The counter stores daily totals for the current Bangkok day and seven previous days. Only the five qualifying title names appear publicly, once enough activity is available.</p>
@@ -1246,6 +1248,8 @@ copyIfDifferent(join(ROOT, "js/tracker-extras.js"), join(outDir, "js/tracker-ext
 copyIfDifferent(join(ROOT, "js/reading-pilot.js"), join(outDir, "js/reading-pilot.js"));
 copyIfDifferent(join(ROOT, "css/feature-echoes.css"), join(outDir, "css/feature-echoes.css"));
 copyIfDifferent(join(ROOT, "js/feature-echoes.js"), join(outDir, "js/feature-echoes.js"));
+copyIfDifferent(join(ROOT, "css/echoes.css"), join(outDir, "css/echoes.css"));
+copyIfDifferent(join(ROOT, "js/echoes.js"), join(outDir, "js/echoes.js"));
 
 const assetDir = existsSync(join(ROOT, "public/assets"))
   ? join(ROOT, "public/assets")
