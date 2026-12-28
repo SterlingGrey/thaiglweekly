@@ -3810,6 +3810,30 @@
         {
           "number": 3,
           "airs_at": "2026-11-21T21:30:00+07:00"
+        },
+        {
+          "number": 4,
+          "airs_at": "2026-11-28T21:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 5,
+          "airs_at": "2026-12-05T21:30:00+07:00"
+        },
+        {
+          "number": 6,
+          "airs_at": "2026-12-12T21:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 7,
+          "airs_at": "2026-12-19T21:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 8,
+          "airs_at": "2026-12-26T21:30:00+07:00",
+          "time_unverified": true
         }
       ],
       "sources": [
@@ -3872,6 +3896,31 @@
           "label": "Official full EP8 listing confirmed27December.",
           "url": "https://www.netflix.com/title/82779947",
           "checked": "2026-12-27"
+        },
+        {
+          "label": "GMMTV episode 8 clip, posted Saturday 26 December at 22:30 ICT; the studio lists Saturdays at 21:30 on GMM25",
+          "url": "https://www.youtube.com/watch?v=AnPDxuSTuVg",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "GMMTV episode 7 clip, posted Saturday 19 December",
+          "url": "https://www.youtube.com/watch?v=6SqLqA6fGlw",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "GMMTV episode 6 clip, posted Saturday 12 December",
+          "url": "https://www.youtube.com/watch?v=L6Er6ccu0gg",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "GMMTV cast live before episode 5 tonight, Saturday 5 December, 21:30 ICT on GMM25 and Netflix",
+          "url": "https://www.youtube.com/watch?v=9qWdDMTQrPY",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "GMMTV episode 4 clip, posted Saturday 28 November",
+          "url": "https://www.youtube.com/watch?v=MEkDtj0xZcA",
+          "checked": "2026-12-28"
         }
       ],
       "conflicts": [],
@@ -10238,6 +10287,28 @@
         {
           "number": 3,
           "airs_at": "2026-11-20T20:30:00+07:00"
+        },
+        {
+          "number": 4,
+          "airs_at": "2026-11-27T20:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 5,
+          "airs_at": "2026-12-04T20:30:00+07:00",
+          "time_unverified": true
+        },
+        {
+          "number": 6,
+          "airs_at": "2026-12-11T20:30:00+07:00"
+        },
+        {
+          "number": 7,
+          "airs_at": "2026-12-18T20:30:00+07:00"
+        },
+        {
+          "number": 8,
+          "airs_at": "2026-12-25T20:30:00+07:00"
         }
       ],
       "sources": [
@@ -10300,6 +10371,31 @@
           "label": "iQIYI lists full episodes 1–8 of 8 and marks episodes 2–8 VIP.",
           "url": "https://www.iq.com/play/love-me-to-hurt-me-episode-8-u2no7fd7l4?lang=en_us",
           "checked": "2026-12-27"
+        },
+        {
+          "label": "Channel 3: episode 8 tonight at 20:30 ICT, the final episode, posted Friday 25 December",
+          "url": "https://www.youtube.com/watch?v=IXrQQFxKmhw",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "Channel 3: episode 7 tonight at 20:30 ICT, posted Friday 18 December",
+          "url": "https://www.youtube.com/watch?v=N9o8rZzP0XM",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "Channel 3: episode 6 tonight at 20:30 ICT, posted Friday 11 December",
+          "url": "https://www.youtube.com/watch?v=GSjiw7JhVfE",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "Channel 3 episode 5 highlights, posted Friday 4 December at 22:00 ICT",
+          "url": "https://www.youtube.com/watch?v=kv3GlXntzqU",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "Channel 3 episode 4 highlights, posted Friday 27 November at 22:15 ICT",
+          "url": "https://www.youtube.com/watch?v=b2_teFn62zY",
+          "checked": "2026-12-28"
         }
       ],
       "conflicts": [],
