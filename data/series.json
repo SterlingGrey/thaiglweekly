@@ -4095,6 +4095,21 @@
           "label": "Existing tracker card",
           "url": "",
           "checked": "2026-08-26"
+        },
+        {
+          "label": "FRT introduces the casting competition for Shades season 2",
+          "url": "https://www.youtube.com/watch?v=hCyD5-cT4Rc",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "The Next Shades, episode 1 of the competition, part 1",
+          "url": "https://www.youtube.com/watch?v=B11MLtOrJHY",
+          "checked": "2026-12-28"
+        },
+        {
+          "label": "The Next Shades, episode 1 of the competition, part 2",
+          "url": "https://www.youtube.com/watch?v=s-Uu4lyQ4wc",
+          "checked": "2026-12-28"
         }
       ],
       "conflicts": [],
@@ -4126,7 +4141,15 @@
         "sha256": "907734ff59865611a44aa48bc1f54d35150cc6d11836847d651b62dc0f47ba95",
         "alt": "Shades II title artwork",
         "permission": "Owner-supplied promotional artwork approved for editorial identification. Original studio-post URL not independently matched. Rights remain with the respective rights holders."
-      }
+      },
+      "availability_note": "The Next Shades is FRT’s casting competition for season 2. The drama specials and season 2 still await confirmed premiere dates.",
+      "verified_updates": [
+        {
+          "checked": "2026-12-28",
+          "note": "FRT released the first installment of The Next Shades in two parts on December 22. Both videos belong to the casting competition.",
+          "source": "https://www.youtube.com/watch?v=hCyD5-cT4Rc"
+        }
+      ]
     },
     {
       "title_th": "คนโปรดของควีน Special Edition",
