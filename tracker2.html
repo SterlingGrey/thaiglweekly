@@ -2036,9 +2036,16 @@
         const cards=[...el.querySelectorAll('.show-card, .compact-card')];
         if(shelf.id==='completed-2026') doc.querySelectorAll('[data-title="Just Concluded"] .show-card,[data-title="Just Concluded"] .compact-card').forEach(card=>cards.push(card));
         shelf.officialCount=cards.length;
-        cards.forEach(card=>catalog.push(entry(card,shelf.id)));
+        for (const card of cards) {
+          const show = entry(card, shelf.id);
+          // Plain summaries share a class with dated fact checks that contain markup.
+          const summary = [...card.querySelectorAll(':scope > .avail-line')].find(line => !line.childElementCount);
+          show.availability = escapeHTML(read(card, '.evidence-availability') || summary?.textContent.trim());
+          catalog.push(show);
+        }
       }
       if (!catalog.length) throw new Error('Empty Tracker catalog');
+      linkFollowUps(catalog);
       CATALOG_SERIES=catalog;
       renderStudioFilter();
       THIS_WEEK_RADAR=[...doc.querySelectorAll('.week-ep')].map(node=>{
@@ -2539,6 +2546,7 @@
             <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
               ${linksHTML}
             </div>
+            ${relatedShowLink(item, false)}
           </div>
 
           <!-- LAYER 2: EXPANDABLE SOURCED VERIFICATION NOTE & SYNOPSIS DRAWER -->
@@ -2829,9 +2837,10 @@
       try{if(value)localStorage.setItem('tgw-my-tracker-name',value);else localStorage.removeItem('tgw-my-tracker-name');}catch{showToast('This browser could not save your list name.');}
       renderMyTracker();
     }
-    function viewMyTrackerShow(id) {
+    function viewMyTrackerShow(id, fromTracker = true) {
       const item=CATALOG_SERIES.find(s=>s.id===id);if(!item)return;
-      myTrackerReturnId=id;state.activeShelf=item.shelf;state.shelfViewMode='SINGLE';state.searchQuery='';state.confidenceFilter='ALL';state.heatFilter='ALL';state.studioFilter='ALL';state.platformFilter=null;
+      myTrackerReturnId=fromTracker ? id : null;
+      state.activeShelf=item.shelf;state.shelfViewMode='SINGLE';state.searchQuery='';state.confidenceFilter='ALL';state.heatFilter='ALL';state.studioFilter='ALL';state.platformFilter=null;
       document.getElementById('global-search').value='';document.getElementById('confidence-filter').value='ALL';document.getElementById('heat-filter').value='ALL';document.getElementById('studio-filter').value='ALL';updatePlatformChip();renderAll();
       if(!document.getElementById('drawer-tools-scope').classList.contains('hidden'))toggleDrawer('tools-scope');
       const card=document.getElementById('card-'+id);card?.setAttribute('tabindex','-1');card?.focus({preventScroll:true});card?.scrollIntoView({block:'start'});
@@ -2878,16 +2887,75 @@
       }));
       panel.append(details);
     }
+    // Only editorially matched continuations. A shared cast alone is insufficient.
+    function linkFollowUps(catalog) {
+      const pairs = [
+        ['dangerous-queen', 'dangerous-queen-special'],
+        ['shades-s1', 'shades-special-s2'],
+        ['denied-love', 'denied-love-special'],
+        ['love-senior', 'love-senior-special'],
+        ['i-am-devil', 'i-am-devil-season-2'],
+      ];
+      const byId = new Map(catalog.map(show => [show.id, show]));
+      for (const [originalId, followUpId] of pairs) {
+        const original = byId.get(originalId);
+        const followUp = byId.get(followUpId);
+        if (!original || !followUp || original.confidence !== 'Aired / released') continue;
+        if (!['Confirmed', 'Announced', 'Aired / released'].includes(followUp.confidence)) continue;
+        original.followUpId = followUpId;
+        followUp.originalId = originalId;
+      }
+    }
+
+    function followUpStatus(show) {
+      if (show.confidence === 'Announced') return 'Date pending';
+      if (show.shelf === 'currently-airing') return 'Now airing';
+      if (show.shelf !== 'coming-soon') return 'Released';
+      if (!(Date.parse(show.nextAt) > Date.now())) return 'See release details';
+      const date = new Date(show.nextAt).toLocaleDateString(undefined, {dateStyle:'medium'});
+      return 'Returns ' + escapeHTML(date) + ' · your time';
+    }
+
+    function relatedShowLink(item, inList) {
+      const id = item.followUpId || item.originalId;
+      if (!id) return '';
+      const related = CATALOG_SERIES.find(show => show.id === id);
+      if (!related) return '';
+      const label = item.followUpId ? followUpStatus(related) : 'Original series';
+      const fromTracker = inList || myTrackerReturnId === item.id;
+      return `<p class="text-sm text-purple-200" data-related-show="${id}">
+        ${label} · <a class="inline-block py-2 text-gold-300 underline font-semibold" translate="no"
+          href="#card-${id}" onclick="event.preventDefault();viewMyTrackerShow('${id}', ${fromTracker})">${related.title} →</a>
+      </p>`;
+    }
+
+    // Use the full card's viewing labels. A first-episode link can differ from
+    // the episode shown in the seven-day schedule.
+    function followUpViewing(show) {
+      if (!show.originalId) return '';
+      const links = show.links.filter(link => link.viewing && link.primary && /^https:\/\//i.test(link.url));
+      if (!links.length) return '';
+      return `<details class="basis-full text-xs text-purple-200">
+        <summary class="cursor-pointer py-2">Where to watch</summary>
+        <div class="flex flex-wrap gap-x-3">${links.map(link =>
+          `<a class="py-2 text-gold-300 underline" href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label}</a>`).join('')}</div>
+        <p>${show.availability || 'Availability varies by country.'}</p>
+      </details>`;
+    }
+
     function renderSavedShowSchedule(panel, saved) {
       panel.querySelector('#saved-show-schedule')?.remove();
-      const titles = new Map(CATALOG_SERIES
-        .filter(item => myTrackerStatuses.includes(saved[item.id]))
-        .map(item => [item.id, item.title]));
-      if (!titles.size) return;
+      // Include a return once, even when both titles are saved. Never auto-save it.
+      const shows = new Map(CATALOG_SERIES.filter(show =>
+        myTrackerStatuses.includes(saved[show.id]) ||
+        (show.originalId && myTrackerStatuses.includes(saved[show.originalId]) &&
+          show.confidence === 'Confirmed')
+      ).map(show => [show.id, show]));
+      if (!shows.size) return;
 
       const now = Date.now();
       const end = now + 7 * 24 * 60 * 60 * 1000;
-      const releases = THIS_WEEK_RADAR.filter(item => titles.has(item.id))
+      const releases = THIS_WEEK_RADAR.filter(item => shows.has(item.id))
         .flatMap(item => item.episodesThisWeek.map(ep => ({
           id: item.id,
           episode: ep.label.match(/ · EP (\d+)/)?.[1],
@@ -2918,15 +2986,16 @@
             <h6 class="text-xs font-semibold text-purple-200">${escapeHTML(day)}</h6>
             <ul class="space-y-1">${episodes.map(ep => `<li class="flex flex-wrap items-baseline gap-x-2">
               <time datetime="${escapeHTML(ep.airAt)}" class="text-purple-200">${escapeHTML(localTime.format(ep.time))}</time>
-              <a href="#card-${escapeHTML(ep.id)}" data-show="${escapeHTML(ep.id)}" class="text-gold-300 underline">${titles.get(ep.id)}</a>
+              <a href="#card-${escapeHTML(ep.id)}" data-show="${escapeHTML(ep.id)}" class="text-gold-300 underline">${shows.get(ep.id).title}</a>
               <span>EP ${ep.episode}</span>
+              ${followUpViewing(shows.get(ep.id))}
             </li>`).join('')}</ul>
           </div>`).join('')}` : '<p class="text-purple-200">No upcoming releases with a listed time for your saved shows in the next 7 days.</p>'}`;
       section.querySelectorAll('[data-show]').forEach(link => link.addEventListener('click', event => {
         event.preventDefault();
         viewMyTrackerShow(link.dataset.show);
       }));
-      panel.querySelector('ul').before(section);
+      panel.querySelector(':scope > ul').before(section);
     }
 
     function renderMyTracker() {
@@ -2936,7 +3005,9 @@
       panel.innerHTML=`<div class="flex flex-wrap items-center justify-between gap-3"><h4 translate="no" class="notranslate font-display font-bold text-lg text-white">${escapeHTML(name||'My Tracker')} (${items.length})</h4><button type="button" class="px-3 py-2 rounded bg-white/10" aria-label="Rename My Tracker" onclick="document.getElementById('my-tracker-name-form').hidden=false;document.getElementById('my-tracker-name').focus()">Rename</button></div>
       <form id="my-tracker-name-form" hidden onsubmit="renameMyTracker(event)"><label>Tracker name <input id="my-tracker-name" maxlength="40" value="${escapeHTML(name)}" placeholder="My Tracker" class="bg-obsidian-900 border border-white/20 rounded p-2"></label><button class="px-3 py-2 bg-gold-500 text-obsidian-950 rounded" type="submit">Save name</button><button type="button" class="px-3 py-2" onclick="document.getElementById('my-tracker-name-form').hidden=true">Cancel</button></form>
       <p class="text-xs text-purple-200/80">Your list and episode progress stay in this browser. Save a show from its card to add it here.</p>
-      <ul class="space-y-3">${items.map(item=>`<li class="rounded-xl bg-obsidian-900 p-3 space-y-2"><div class="flex flex-wrap gap-3 justify-between items-center"><a href="#card-${item.id}" class="text-gold-300 underline font-semibold" onclick="event.preventDefault();viewMyTrackerShow('${item.id}')">${item.title}</a><select aria-label="Viewing status for ${item.title}" class="bg-obsidian-950 text-white rounded p-2" onchange="changeMyTrackerStatus('${item.id}',this.value)">${myTrackerStatuses.map(status=>`<option value="${status}"${saved[item.id]===status?' selected':''}>${status}</option>`).join('')}</select><button type="button" class="px-3 py-2 rounded bg-white/10" aria-label="Remove ${item.title} from My Tracker" onclick="removeMyTracker('${item.id}')">Remove</button></div>${item.nextAt&&Date.parse(item.nextAt)>Date.now()?`<p class="text-xs text-gold-300">Next: ${escapeHTML(new Date(item.nextAt).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}))} (your local time)</p>`:''}</li>`).join('')}</ul>`;
+      <ul class="space-y-3">${items.map(item=>`<li class="rounded-xl bg-obsidian-900 p-3 space-y-2"><div class="flex flex-wrap gap-3 justify-between items-center"><a href="#card-${item.id}" class="text-gold-300 underline font-semibold" onclick="event.preventDefault();viewMyTrackerShow('${item.id}')">${item.title}</a><select aria-label="Viewing status for ${item.title}" class="bg-obsidian-950 text-white rounded p-2" onchange="changeMyTrackerStatus('${item.id}',this.value)">${myTrackerStatuses.map(status=>`<option value="${status}"${saved[item.id]===status?' selected':''}>${status}</option>`).join('')}</select><button type="button" class="px-3 py-2 rounded bg-white/10" aria-label="Remove ${item.title} from My Tracker" onclick="removeMyTracker('${item.id}')">Remove</button></div>${item.nextAt&&Date.parse(item.nextAt)>Date.now()?`<p class="text-xs text-gold-300">Next: ${escapeHTML(new Date(item.nextAt).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}))} (your local time)</p>`:''}
+        ${item.followUpId && !myTrackerStatuses.includes(saved[item.followUpId]) ? relatedShowLink(item, true) : ''}
+      </li>`).join('')}</ul>`;
       renderSavedShowSchedule(panel, saved);
       renderSavedShowUpdates(panel, items);
       document.querySelectorAll('#catalog-shelves-container article[id^="card-"]').forEach(card=>{
