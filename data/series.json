@@ -1913,9 +1913,29 @@
           "checked": "2026-10-29"
         },
         {
-          "label": "The iQIYI series page lists all eight episodes, including episode 8. It advertises English subtitles. The 3Plus finale and country playback were not independently tested in this review.",
+          "label": "iQIYI episode 8 listing and English subtitle information",
           "url": "https://www.iq.com/play/pls-love-episode-8-wlq6rdgpjs?lang=en_us",
           "checked": "2026-11-09"
+        },
+        {
+          "checked": "2026-12-29",
+          "url": "https://ch3plus.com/drama/1830",
+          "label": "3Plus series playlist, episodes 1–8"
+        },
+        {
+          "checked": "2026-12-29",
+          "url": "https://ch3plus.com/v/285622",
+          "label": "3Plus episode 8, part 1 of 5"
+        },
+        {
+          "checked": "2026-12-29",
+          "url": "https://ch3plus.com/v/285626",
+          "label": "3Plus episode 8, part 5 of 5"
+        },
+        {
+          "checked": "2026-12-29",
+          "url": "https://www.iq.com/album/pls-love-2026-wopu9fjxm5?lang=en_us",
+          "label": "iQIYI series listing and VIP labels"
         }
       ],
       "conflicts": [
@@ -1934,9 +1954,13 @@
             {
               "claim": "Eight total episodes, with six listed on 19 October 2026.",
               "source": "https://www.iq.com/album/pls-love-2026-wopu9fjxm5?lang=en_us"
+            },
+            {
+              "claim": "3Plus lists eight episodes and dates all five parts of episode 8 to October 30.",
+              "source": "https://ch3plus.com/v/285622"
             }
           ],
-          "weight": "Resolved 19 Oct 2026: the official iQIYI series listing states Updated to 6/Total 8 Episodes. The recorded Friday 20:30 ICT schedule projects episode 7 on 23 October and episode 8 on 30 October. Streaming release times and country playback were not tested.",
+          "weight": "3Plus and iQIYI both list eight episodes. The five parts of the finale count as one episode.",
           "resolved": true
         }
       ],
@@ -2074,11 +2098,14 @@
               "check_method": "source review",
               "note": "Existing secondary schedule source reviewed; no current official country-specific 3Plus access check. This date is not playback verification."
             }
-          ]
+          ],
+          "url": "https://ch3plus.com/drama/1830",
+          "link_label": "Series page",
+          "note": "3Plus lists all eight episodes of PLS Love. The October 30 finale is split into five parts. Regional playback and subtitles were not tested."
         },
         {
           "name": "iQIYI",
-          "note": "The iQIYI series page lists all eight episodes, including episode 8. It advertises English subtitles. The 3Plus finale and country playback were not independently tested in this review.",
+          "note": "iQIYI lists all eight episodes and marks episodes 2–8 VIP. The listing advertises English subtitles. Availability varies by country.",
           "availability": [
             {
               "country": "US",
@@ -2148,12 +2175,17 @@
         "source": "https://zh.wikipedia.org/zh-cn/Pls_Love_%E5%8F%AF%E4%BB%A5%E6%84%9B%E4%BD%A0%E5%97%8E",
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Channel 3 / BEC World."
       },
-      "availability_note": "The iQIYI series page lists all eight episodes, including episode 8. It advertises English subtitles. The 3Plus finale and country playback were not independently tested in this review.",
+      "availability_note": "3Plus lists all eight episodes of PLS Love. The October 30 finale is split into five parts. iQIYI lists all eight episodes and marks episodes 2–8 VIP. Regional playback and subtitles were not tested.",
       "verified_updates": [
         {
           "checked": "2026-11-09",
-          "note": "The iQIYI series page lists all eight episodes, including episode 8. It advertises English subtitles. The 3Plus finale and country playback were not independently tested in this review.",
+          "note": "iQIYI lists all eight episodes and advertises English subtitles.",
           "source": "https://www.iq.com/play/pls-love-episode-8-wlq6rdgpjs?lang=en_us"
+        },
+        {
+          "checked": "2026-12-29",
+          "note": "3Plus lists all eight episodes of PLS Love. The October 30 finale is split into five parts. iQIYI lists all eight episodes and marks episodes 2–8 VIP. Regional playback and subtitles were not tested.",
+          "source": "https://ch3plus.com/v/285622"
         }
       ]
     },
