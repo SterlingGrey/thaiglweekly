@@ -178,7 +178,9 @@ test("My Boss I Love You keeps its official teaser schedule, platform, and artwo
   assert.equal(show.pairing, "DianaYoshi");
   assert.equal(show.episodes[0]?.airs_at, "2026-11-28T22:30:00+07:00");
   assert.equal(show.episodes[0]?.time_unverified, undefined);
-  assert.deepEqual(show.platforms.map((platform) => platform.name), ["Channel 3", "WeTV", "GagaOOLala"]);
+  assert.deepEqual(show.platforms.map((platform) => platform.name), ["Channel 3", "WeTV", "GagaOOLala", "YouTube"]);
+  assert.equal(show.platforms.at(-1)?.url, "https://www.youtube.com/watch?v=Dz_sJiSLhD0");
+  assert.equal(show.platforms.at(-1)?.uncut, undefined);
   assert.equal(show.total_episodes, 10);
   assert.equal(show.image.kind, "poster");
   assert.match(show.image.url || "", /my-boss-i-love-you-official-poster/);
