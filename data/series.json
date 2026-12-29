@@ -551,9 +551,9 @@
           "checked": "2026-09-04"
         },
         {
-          "label": "Kongthup's Channel on YouTube, EP 11 (15-minute special), watched by the editor",
-          "url": "",
-          "checked": "2026-09-04"
+          "label": "Kongthup’s Channel, episode 11 special, September 3",
+          "url": "https://www.youtube.com/watch?v=PpYugDiko2A",
+          "checked": "2026-12-29"
         },
         {
           "label": "Kongthup's Channel on YouTube · Ep. 1 · Part 1",
@@ -584,7 +584,7 @@
           "resolved": true
         }
       ],
-      "heat": "unset",
+      "heat": "bold",
       "tags": [
         "Bodyguard",
         "Hidden identity",
@@ -613,7 +613,18 @@
         "source": "https://mydramalist.com/809782-my-lady-s-bodyguard",
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with Kongthup's Production."
       },
-      "wrap_note": "Aired 2026-06-25 to 2026-09-03. EP 11 is a 15-minute special; the story ended at EP 10 on 27 Aug."
+      "wrap_note": "Aired 2026-06-25 to 2026-09-03. EP 11 is a 15-minute special; the story ended at EP 10 on 27 Aug.",
+      "heat_review": {
+        "decision": "bold",
+        "checked": "2026-12-29",
+        "basis": "The episode 11 special on Kongthup’s YouTube channel includes an extended intimate scene. The main story ends in episode 10.",
+        "evidence": [
+          {
+            "episode": 11,
+            "url": "https://www.herinfocus.com/post/my-lady-bodyguard-full-series-review-a-good-story-lost-in-the-execution"
+          }
+        ]
+      }
     },
     {
       "title_th": "",
@@ -3519,6 +3530,26 @@
           "label": "GagaOOLala episode 6 availability date, displayed in local device time",
           "url": "https://www.gagaoolala.com/en/videos/10090/my-boss-i-love-you-2026-e06",
           "checked": "2026-12-28"
+        },
+        {
+          "label": "S CLASS OFFICIAL, episode 4 on YouTube, part 1 of 4",
+          "url": "https://www.youtube.com/watch?v=Dz_sJiSLhD0",
+          "checked": "2026-12-29"
+        },
+        {
+          "label": "S CLASS OFFICIAL, episode 4 on YouTube, part 2 of 4",
+          "url": "https://www.youtube.com/watch?v=jI7jzZ23ARw",
+          "checked": "2026-12-29"
+        },
+        {
+          "label": "S CLASS OFFICIAL, episode 4 on YouTube, part 3 of 4",
+          "url": "https://www.youtube.com/watch?v=IisN4rExx4s",
+          "checked": "2026-12-29"
+        },
+        {
+          "label": "S CLASS OFFICIAL, episode 4 on YouTube, part 4 of 4",
+          "url": "https://www.youtube.com/watch?v=25tb5NKV3TM",
+          "checked": "2026-12-29"
         }
       ],
       "conflicts": [],
@@ -3550,6 +3581,12 @@
           "url": "https://www.gagaoolala.com/en/videos/10074/my-boss-i-love-you-2026",
           "uncut": true,
           "note": "GagaOOLala lists episode 6 for January 2, 2027, based on your device’s time zone. The exact release time is unconfirmed. Availability varies by country."
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/watch?v=Dz_sJiSLhD0",
+          "link_label": "Ep. 4 · Part 1",
+          "note": "S CLASS OFFICIAL lists four parts of episode 4. This edition follows a separate release schedule. Access may vary by country."
         }
       ],
       "confidence": "confirmed",
@@ -3596,6 +3633,11 @@
           "checked": "2026-12-28",
           "note": "GagaOOLala lists episode 6 for January 2, 2027, based on your device’s time zone. The exact release time is unconfirmed.",
           "source": "https://www.gagaoolala.com/en/videos/10090/my-boss-i-love-you-2026-e06"
+        },
+        {
+          "checked": "2026-12-29",
+          "note": "S CLASS OFFICIAL posted episode 4 in four parts on YouTube on December 29. WeTV lists full episodes 1–5, with 2–5 marked VIP.",
+          "source": "https://www.youtube.com/watch?v=Dz_sJiSLhD0"
         }
       ]
     },
@@ -3860,6 +3902,11 @@
           "number": 8,
           "airs_at": "2026-12-26T21:30:00+07:00",
           "time_unverified": true
+        },
+        {
+          "number": 9,
+          "airs_at": "2027-01-02T21:30:00+07:00",
+          "time_unverified": true
         }
       ],
       "sources": [
@@ -3947,6 +3994,11 @@
           "label": "GMMTV episode 4 clip, posted Saturday 28 November",
           "url": "https://www.youtube.com/watch?v=MEkDtj0xZcA",
           "checked": "2026-12-28"
+        },
+        {
+          "label": "GMMTV’s December 27 announcement for episode 9",
+          "url": "https://www.instagram.com/gmmtv/reel/Dhc10XkE-iz/",
+          "checked": "2026-12-29"
         }
       ],
       "conflicts": [],
@@ -3982,7 +4034,7 @@
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       },
       "wrap_note": "GMMTV announced Saturdays at 21:30 ICT on GMM25 and Netflix. Netflix lists eight full episodes of ten.",
-      "availability_note": "Netflix lists full episodes 1–8, including a 52-minute episode 8 with synopsis. Exact release timestamp, country playback and subtitle rendering remain unverified.",
+      "availability_note": "Netflix lists full episodes 1–8 of 10. On December 27, GMMTV announced episode 9 for the following Saturday, January 2. The exact release time is unconfirmed. Access varies by country.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -4023,6 +4075,11 @@
           "checked": "2026-12-27",
           "note": "Netflix lists full episodes 1–8, including a 52-minute episode 8 with synopsis. Exact release timestamp, country playback and subtitle rendering remain unverified.",
           "source": "https://www.netflix.com/title/82779947"
+        },
+        {
+          "checked": "2026-12-29",
+          "note": "On December 27, GMMTV announced episode 9 for the following Saturday, January 2. The exact release time is unconfirmed.",
+          "source": "https://www.instagram.com/gmmtv/reel/Dhc10XkE-iz/"
         }
       ],
       "streaming_verified": {
@@ -4032,32 +4089,37 @@
       }
     },
     {
-      "title_th": "",
-      "pairing_actors": "Jaoying Krongkwan & Mewnich Nannaphas (recast)",
-      "logline": "Cultural/dance. Hearing-disability representation. June Wanwimol pairing ended Jul 13; Jaoying announced Jul 20.",
+      "title_th": "ให้รักกังวานในใจ",
+      "pairing_actors": "Jaoying Krongkwan & Mewnich Nannaphas",
+      "logline": "Clara signs on to star in a film based on a novel by New, her first love. Ten years after they parted, New returns to teach Clara sign language.",
       "novel": "",
       "director": "",
-      "day_of_week": null,
-      "air_time_ict": null,
-      "trailer_youtube_id": null,
+      "day_of_week": "Sat",
+      "air_time_ict": "21:30",
+      "trailer_youtube_id": "5ZxEKVDFuV8",
       "trailer_kind": "trailer",
       "pilot_youtube_id": null,
-      "episodes": [],
+      "episodes": [
+        {
+          "number": 1,
+          "airs_at": "2027-01-16T21:30:00+07:00"
+        }
+      ],
       "sources": [
         {
-          "label": "Existing tracker card",
-          "url": "",
-          "checked": "2026-08-26"
+          "label": "GMMTV OFFICIAL trailer, cast and premiere announcement",
+          "url": "https://www.youtube.com/watch?v=5ZxEKVDFuV8",
+          "checked": "2026-12-29"
         }
       ],
       "conflicts": [],
       "heat": "unset",
       "tags": [
-        "Recast",
-        "TBA 2026"
+        "First love",
+        "Premieres 16 Jan 2027"
       ],
       "status": "upcoming",
-      "year": 2026,
+      "year": 2027,
       "total_episodes": null,
       "id": "loves-echoes",
       "title": "Love's Echoes",
@@ -4066,17 +4128,29 @@
       "platforms": [
         {
           "name": "GMM25"
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/GMMTV",
+          "note": "GMMTV announced a simultaneous YouTube premiere. The episode link is pending."
         }
       ],
-      "confidence": "announced",
-      "wrap_note": "Original June/Mewnich pilot pulled from YouTube. No pilot yet for the Jaoying/Mewnich version.",
+      "confidence": "confirmed",
+      "wrap_note": "Love’s Echoes premieres Saturday, January 16, 2027 at 21:30 Bangkok time on GMM25 and GMMTV OFFICIAL on YouTube.",
       "image": {
-        "url": "assets/series/loves-echoes-official-poster.jpg",
-        "kind": "poster",
-        "source": "https://girlslove.org/series/loves-echoes",
-        "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
+        "url": "https://img.youtube.com/vi/5ZxEKVDFuV8/hqdefault.jpg",
+        "kind": "thumbnail",
+        "source": "5ZxEKVDFuV8",
+        "permission": "Official GMMTV trailer thumbnail from img.youtube.com for editorial identification. Rights remain with GMMTV."
       },
-      "image_note": "Official current-cast artwork not verified"
+      "availability_note": "Love’s Echoes premieres Saturday, January 16, 2027 at 21:30 Bangkok time on GMM25 and GMMTV OFFICIAL on YouTube. The trailer is available now. Regional access and subtitles may vary.",
+      "verified_updates": [
+        {
+          "checked": "2026-12-29",
+          "note": "Love’s Echoes premieres Saturday, January 16, 2027 at 21:30 Bangkok time on GMM25 and GMMTV OFFICIAL on YouTube.",
+          "source": "https://www.youtube.com/watch?v=5ZxEKVDFuV8"
+        }
+      ]
     },
     {
       "title_th": "",
