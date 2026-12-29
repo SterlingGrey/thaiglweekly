@@ -14,8 +14,8 @@
   const now = Date.now();
   const week = [...weeks].reverse().find(w => now >= Date.parse(w.opens)) || weeks[0];
   const endpoint = `${service}?article=${week.id}`;
-  const early = now < Date.parse(week.opens);
-  const closed = now >= Date.parse(week.closes);
+  const opens = Date.parse(week.opens), closes = Date.parse(week.closes);
+  let early = now < opens, closed = now >= closes, boundaryTimer;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const field = $("field"), brolly = $("brolly"), wet = $("wet"), cx = wet.getContext("2d");
   const key = "echoes:" + week.id;
@@ -30,7 +30,17 @@
   $("t").placeholder = week.hint;
   const day = time => new Date(time).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "America/New_York" });
   const lastDay = day(Date.parse(week.closes) - 60_000);
-  $("until").textContent = closed ? "This question has closed." : `Open until ${lastDay}.`;
+  const clock = { hour: "numeric", minute: "2-digit" };
+  const eastern = new Intl.DateTimeFormat("en-US", { ...clock, timeZone: "America/New_York", timeZoneName: "short" });
+  const opening = `${day(opens)} at ${eastern.format(opens)}`;
+  const shortDate = { weekday: "short", month: "short", day: "numeric", ...clock };
+  const local = new Intl.DateTimeFormat("en-US", shortDate);
+  const inNewYork = new Intl.DateTimeFormat("en-US", { ...shortDate, timeZone: "America/New_York" });
+  const localHint = local.format(opens) === inNewYork.format(opens) ? "" : ` That’s ${local.format(opens)} your time.`;
+  function showSchedule() {
+    $("until").textContent = early ? `Opens ${opening}.${localHint}`
+      : closed ? "This question has closed." : `Open until ${lastDay}.`;
+  }
   $("pick").replaceChildren(...week.kinds.map(k => {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = k; b.setAttribute("aria-pressed", "false");
@@ -81,7 +91,7 @@
     pool.slice(at, at + room()).forEach((echo, i) => add(echo, W * spots[i][0], H * spots[i][1]));
     if (mine) add(mine, W * .5, H * .3);
     $("more").hidden = pool.length <= room() && !next;
-    const quiet = !drops.length && (early ? `This question opens ${day(week.opens)}.` : closed ? "This question has closed." : "Nobody’s here yet. You could be the first.");
+    const quiet = !drops.length && (early ? `This question opens ${opening}.` : closed ? "This question has closed." : "Nobody’s here yet. You could be the first.");
     $("quiet").hidden = !quiet; $("quiet").textContent = quiet || "";
     size();
   }
@@ -155,8 +165,28 @@
     const b = field.getBoundingClientRect();
     aim = ((event.clientX - b.left) / b.width - .5) * 26;
   });
+  // A reader may already be typing when the question opens. Never reload the form.
+  function syncWindow() {
+    const time = Date.now();
+    const wasEarly = early, wasClosed = closed;
+    early = time < opens;
+    closed = time >= closes;
+    if (early !== wasEarly || closed !== wasClosed) {
+      showSchedule();
+      fill();
+      pressed();
+    }
+    clearTimeout(boundaryTimer);
+    if (!closed) {
+      const delay = (early ? opens : closes) - time;
+      boundaryTimer = setTimeout(syncWindow, Math.min(delay, 2_147_483_647));
+    }
+  }
+  window.addEventListener("pageshow", syncWindow);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncWindow(); });
   $("f").addEventListener("submit", async event => {
     event.preventDefault();
+    syncWindow();
     const q = $("t").value.trim() || kind, n = $("n").value.trim();
     if (!q || mine || busy || closed || early) return;
     busy = true; pressed(); $("said").textContent = "Sending…";
@@ -183,6 +213,7 @@
 
   (async () => {
     mine = closed ? null : recall();
+    showSchedule(); syncWindow();
     fill(); pressed();
     try { await load(); } catch { $("said").textContent = "We can’t reach the other echoes right now. Please try again in a little while."; }
     if (mine && pool.some(e => e.q === mine.q && e.n === mine.n)) mine = { ...mine, wait: false }, pool = pool.filter(e => e.q !== mine.q || e.n !== mine.n);
