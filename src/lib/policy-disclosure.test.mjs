@@ -47,3 +47,10 @@ test("a broken Echoes privacy route fails", t => {
   replace(out, "tide-and-shadow-echoes.html", 'href="privacy.html#reader-echoes"', 'href="missing.html"');
   assert.throws(() => verifyEchoesPolicies(out), /privacy route/);
 });
+
+test("approved weekly Echoes stays public with its privacy disclosure and sitemap route", () => {
+  const page = readFileSync(join(root, "echoes.html"), "utf8");
+  assert.doesNotMatch(page, /<meta[^>]+content="[^"]*noindex/i);
+  assert.match(page, /href="\/privacy\.html#weekly-echoes-privacy"/);
+  assert.equal((readFileSync(join(root, "sitemap.xml"), "utf8").match(/<loc>https:\/\/thaiglweekly\.com\/echoes\.html<\/loc>/g) || []).length, 1);
+});

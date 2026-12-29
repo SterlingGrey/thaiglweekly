@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export function verifyEchoesPolicies(out, { sourceRoot = out } = {}) {
@@ -23,15 +23,4 @@ export function verifyEchoesPolicies(out, { sourceRoot = out } = {}) {
   assert.match(terms, /href="tide-and-shadow-echoes\.html"/, "Terms must link to Echoes");
   assert.match(terms, /review submissions before public display/, "Terms must retain moderated publication");
   assert.match(echoes, /href="privacy\.html(?:#reader-echoes)?"/, "Echoes must retain its working local privacy route");
-}
-
-// The weekly question stays unlisted until its release is approved. To launch: drop the noindex tag from
-// echoes.html, add '/echoes.html' to the sitemap routes, run site-analytics.mjs, and remove this check.
-export function verifyEchoesUnlisted(out) {
-  const read = file => readFileSync(join(out, file), "utf8");
-  assert.match(read("echoes.html"), /<meta name="robots" content="noindex">/, "The unlisted Echoes page must stay out of search");
-  assert.doesNotMatch(read("sitemap.xml"), /\/echoes\.html/, "The unlisted Echoes page must stay out of the sitemap");
-  for (const file of readdirSync(out, { recursive: true }).filter(name => name.endsWith(".html") && name !== "echoes.html")) {
-    assert.doesNotMatch(read(file), /href\s*=\s*["'](?:https:\/\/thaiglweekly\.com)?[./]*echoes\.html/i, `${file} links to the unlisted Echoes page`);
-  }
 }

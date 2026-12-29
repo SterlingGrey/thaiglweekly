@@ -310,3 +310,7 @@ Sterling directly approved all three BookTwo pages to go live Tuesday1Dec and or
 Use the released episode or film as the unit of evidence. **Mainstream** means affection or kissing with further intimacy brief or implied. **Bold** means sustained or more explicit intimacy on screen. Age guidance, violence, distribution, studio, pairing, trailers, rumors and the word “uncut” cannot determine the badge. Check which cut the evidence covers. If editions differ, explain the scope or leave the badge off.
 
 Default to `heat: "unset"` with no `heat_review`. Keep the title available. For a decision, record the matching label, check date, a spoiler-light reason and links to specific released episodes or credible episode reviews in `heat_review`. See `whale-store-xoxo` and `under-her-rules` in data/series.json. Review the evidence again when later episodes, an alternate cut, a finale or a correction changes the picture. If sources disagree, return the title to unset until resolved. Never infer a rating from missing markup. Check both filters, the weekly schedule and the source notes before publishing.
+
+### 2026-12-29: Weekly Echoes approved public launch
+
+Sterling approved opening the weekly question after the two-reader moderation test. Removed the temporary search/sitemap exclusion and retained policy disclosures, moderation and the unchanged answer service. No homepage or menu addition. The existing Wednesday campaign remains unchanged until Sterling and Stephanie approve its separate finished replacement test. Scout (Codex).
