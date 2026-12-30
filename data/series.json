@@ -3969,6 +3969,11 @@
           "number": 9,
           "airs_at": "2027-01-02T21:30:00+07:00",
           "time_unverified": true
+        },
+        {
+          "number": 10,
+          "airs_at": "2027-01-09T21:30:00+07:00",
+          "time_unverified": true
         }
       ],
       "sources": [
@@ -4061,6 +4066,16 @@
           "label": "GMMTV’s December 27 announcement for episode 9",
           "url": "https://www.instagram.com/gmmtv/reel/Dhc10XkE-iz/",
           "checked": "2026-12-29"
+        },
+        {
+          "label": "Netflix dates episode 9 to January 2 and episode 10 to January 9, 2027, read on Netflix by Sterling Grey",
+          "url": "https://www.netflix.com/title/82779947",
+          "checked": "2026-12-30"
+        },
+        {
+          "label": "GMMTV’s finale event for Oxytoxin, Saturday 9 January 2027",
+          "url": "https://www.thaiticketmajor.com/performance/oxytoxin-final-ep-fan-meeting.html",
+          "checked": "2026-12-30"
         }
       ],
       "conflicts": [],
@@ -4096,7 +4111,7 @@
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       },
       "wrap_note": "GMMTV announced Saturdays at 21:30 ICT on GMM25 and Netflix. Netflix lists eight full episodes of ten.",
-      "availability_note": "Netflix lists full episodes 1–8 of 10. On December 27, GMMTV announced episode 9 for the following Saturday, January 2. The exact release time is unconfirmed. Access varies by country.",
+      "availability_note": "Netflix lists full episodes 1–8 of 10. Netflix dates episode 9 to January 2 and episode 10, the finale, to January 9. The exact release times are unconfirmed. Access varies by country.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -4142,6 +4157,11 @@
           "checked": "2026-12-29",
           "note": "On December 27, GMMTV announced episode 9 for the following Saturday, January 2. The exact release time is unconfirmed.",
           "source": "https://www.instagram.com/gmmtv/reel/Dhc10XkE-iz/"
+        },
+        {
+          "checked": "2026-12-30",
+          "note": "Netflix dates episode 9 to January 2 and episode 10, the finale, to January 9. The exact release times are unconfirmed.",
+          "source": "https://www.netflix.com/title/82779947"
         }
       ],
       "streaming_verified": {
