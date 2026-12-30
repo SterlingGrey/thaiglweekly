@@ -477,5 +477,19 @@ test("full streaming listings do not fabricate air dates or regular episodes", (
   }
   const built = data.series.find(s => s.id === "built-in-love")!;
   assert.equal(built.total_episodes, 9);
-  assert.match(built.availability_note!, /2–9 marked VIP and a separate special marked Express/);
+  assert.equal(built.episodes.length, 9);
+  assert.match(built.availability_note!, /2–9 marked VIP/);
+  assert.match(built.availability_note!, /separate special is also marked VIP/);
+});
+
+test("Buy My Boss links to the four-part YouTube premiere separately from the uncut edition", () => {
+  const show = data.series.find(s => s.id === "buy-my-boss")!;
+  const youtube = show.platforms.find(p => p.name === "YouTube")!;
+  assert.equal(youtube.url, "https://www.youtube.com/watch?v=-P7mofnUIbY");
+  assert.equal(youtube.link_label, "Ep. 1 · Part 1");
+  assert.ok(!youtube.uncut);
+  assert.ok(show.platforms.some(p => p.name === "iQIYI" && p.uncut && p.preferred));
+  for (const id of ["-P7mofnUIbY", "6KxhiMV9eNU", "GGRjVs2wDhg", "oGenIiBS4n8"]) {
+    assert.ok(show.sources.some(s => s.url === "https://www.youtube.com/watch?v=" + id));
+  }
 });
