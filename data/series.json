@@ -3124,6 +3124,11 @@
           "label": "iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP.",
           "url": "https://www.iq.com/play/buy-my-boss-episode-5-2arhe1nxol4?lang=en_us",
           "checked": "2026-12-30"
+        },
+        {
+          "label": "FRT announces the January 17 finale screening in Bangkok",
+          "url": "https://www.instagram.com/frt.entertainment/p/Dhc4JLun_Jf/",
+          "checked": "2026-12-30"
         }
       ],
       "conflicts": [],
@@ -3197,6 +3202,11 @@
           "checked": "2026-12-30",
           "note": "iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP. The official series account announced episode 5 for December 30 at 19:00 ICT.",
           "source": "https://www.iq.com/play/buy-my-boss-episode-5-2arhe1nxol4?lang=en_us"
+        },
+        {
+          "checked": "2026-12-30",
+          "note": "FRT will screen the finale with the cast at World Max Cinema, CentralWorld, Bangkok on January 17, 2027. The cinema date does not set the iQIYI release date.",
+          "source": "https://www.instagram.com/frt.entertainment/p/Dhc4JLun_Jf/"
         }
       ],
       "availability_note": "iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested.",
@@ -4237,7 +4247,7 @@
     {
       "title_th": "",
       "pairing_actors": "Mook, Niky, England, Ploy, Puyfai, Mint, Opal, Shuu",
-      "logline": "6 special episodes confirmed Jul 12 to expand S1, then Season 2 early 2027. S1 (6 eps) completed Jul 11. No special-episode air date.",
+      "logline": "6 special episodes confirmed Jul 12 to expand S1, then Season 2 early 2027. S1 (6 eps) completed Jul 11. No streaming date for the specials.",
       "novel": "",
       "director": "",
       "day_of_week": null,
@@ -4266,6 +4276,11 @@
           "label": "The Next Shades, episode 1 of the competition, part 2",
           "url": "https://www.youtube.com/watch?v=s-Uu4lyQ4wc",
           "checked": "2026-12-28"
+        },
+        {
+          "label": "FRT and Shades announce the January 16 screening with the cast",
+          "url": "https://www.instagram.com/shadesofficial.frt/p/Dhc_HnfILgX/",
+          "checked": "2026-12-30"
         }
       ],
       "conflicts": [],
@@ -4298,12 +4313,17 @@
         "alt": "Shades II title artwork",
         "permission": "Owner-supplied promotional artwork approved for editorial identification. Original studio-post URL not independently matched. Rights remain with the respective rights holders."
       },
-      "availability_note": "The Next Shades is FRT’s casting competition for season 2. The drama specials and season 2 still await confirmed premiere dates.",
+      "availability_note": "FRT will screen the first special episode in Bangkok on January 16, 2027. The streaming date and the season 2 premiere remain open. The Next Shades is a separate casting competition.",
       "verified_updates": [
         {
           "checked": "2026-12-28",
           "note": "FRT released the first installment of The Next Shades in two parts on December 22. Both videos belong to the casting competition.",
           "source": "https://www.youtube.com/watch?v=hCyD5-cT4Rc"
+        },
+        {
+          "checked": "2026-12-30",
+          "note": "The cast will join the first special episode screening at World Max Cinema, CentralWorld, Bangkok on January 16, 2027. FRT has not given a streaming time in this notice.",
+          "source": "https://www.instagram.com/shadesofficial.frt/p/Dhc_HnfILgX/"
         }
       ]
     },
