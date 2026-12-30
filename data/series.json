@@ -3114,6 +3114,16 @@
           "label": "iQIYI lists full episodes 1–4 of 8 and marks episodes 2–4 VIP.",
           "url": "https://www.iq.com/play/buy-my-boss-episode-4-ap9lf65pk8?lang=en_us",
           "checked": "2026-12-27"
+        },
+        {
+          "label": "Buy My Boss official account: episode 5 on 30 December, 19:00 ICT, uncut on iQIYI and IQ.com only",
+          "url": "https://x.com/BuyMyBoss",
+          "checked": "2026-12-30"
+        },
+        {
+          "label": "iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP.",
+          "url": "https://www.iq.com/play/buy-my-boss-episode-5-2arhe1nxol4?lang=en_us",
+          "checked": "2026-12-30"
         }
       ],
       "conflicts": [],
@@ -3136,7 +3146,7 @@
           "url": "https://www.iq.com/album/buy-my-boss-2026-1s6g9pza0it?lang=en_us",
           "preferred": true,
           "uncut": true,
-          "note": "iQIYI lists full episodes 1–4 of 8 and marks episodes 2–4 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested."
+          "note": "iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested."
         },
         {
           "name": "YouTube",
@@ -3182,9 +3192,14 @@
           "checked": "2026-12-27",
           "note": "iQIYI lists full episodes 1–4 of 8 and marks episodes 2–4 VIP.",
           "source": "https://www.iq.com/play/buy-my-boss-episode-4-ap9lf65pk8?lang=en_us"
+        },
+        {
+          "checked": "2026-12-30",
+          "note": "iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP. The official series account announced episode 5 for December 30 at 19:00 ICT.",
+          "source": "https://www.iq.com/play/buy-my-boss-episode-5-2arhe1nxol4?lang=en_us"
         }
       ],
-      "availability_note": "iQIYI lists full episodes 1–4 of 8 and marks episodes 2–4 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested.",
+      "availability_note": "iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested.",
       "heat_review": {
         "decision": "bold",
         "checked": "2026-12-19",
@@ -3495,6 +3510,11 @@
           "number": 6,
           "airs_at": "2027-01-02T22:30:00+07:00",
           "time_unverified": true
+        },
+        {
+          "number": 7,
+          "airs_at": "2027-01-09T22:30:00+07:00",
+          "time_unverified": true
         }
       ],
       "sources": [
@@ -3582,6 +3602,11 @@
           "label": "S CLASS OFFICIAL, episode 4 on YouTube, part 4 of 4",
           "url": "https://www.youtube.com/watch?v=25tb5NKV3TM",
           "checked": "2026-12-29"
+        },
+        {
+          "label": "S CLASS OFFICIAL: fan meeting on Saturday 9 January 2027, before episode 7",
+          "url": "https://www.youtube.com/post/UgkxZRo31STYOZuQwsS0jpWty-LR4JfI2Roh",
+          "checked": "2026-12-30"
         }
       ],
       "conflicts": [],
@@ -3622,7 +3647,7 @@
         }
       ],
       "confidence": "confirmed",
-      "availability_note": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP. GagaOOLala lists episode 6 for January 2, 2027, based on your device’s time zone. The exact release time is unconfirmed. Channel 3HD’s usual Saturday slot is 22:30 ICT. Access varies by country. Playback and subtitles were not tested.",
+      "availability_note": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP. GagaOOLala lists episode 6 for January 2, 2027, based on your device’s time zone. The exact release time is unconfirmed. S Class Entertainment dates episode 7 to Saturday, January 9. Channel 3HD’s usual Saturday slot is 22:30 ICT. Access varies by country. Playback and subtitles were not tested.",
       "wrap_note": "Filming is complete. The official teaser confirms Saturdays at 22:30 ICT on Channel 3HD from 28 Nov 2026.",
       "image": {
         "url": "assets/series/my-boss-i-love-you-official-poster.jpg",
@@ -3670,6 +3695,11 @@
           "checked": "2026-12-29",
           "note": "S CLASS OFFICIAL posted episode 4 in four parts on YouTube on December 29. WeTV lists full episodes 1–5, with 2–5 marked VIP.",
           "source": "https://www.youtube.com/watch?v=Dz_sJiSLhD0"
+        },
+        {
+          "checked": "2026-12-30",
+          "note": "S Class Entertainment dates episode 7 to the night of Saturday, January 9, 2027. Its regular slot is Saturdays at 22:30 ICT. The exact release time is unconfirmed.",
+          "source": "https://www.youtube.com/post/UgkxZRo31STYOZuQwsS0jpWty-LR4JfI2Roh"
         }
       ]
     },
