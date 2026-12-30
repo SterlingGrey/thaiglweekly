@@ -228,6 +228,42 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* This Week controls stay together on phones and use the same tap size. */
+    .week-controls { flex-wrap:wrap; }
+    .week-controls button {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      min-height:44px; padding:5px 13px; border-radius:10px;
+      font:600 14px/1.25 'Chakra Petch Local',sans-serif;
+    }
+    #uncut-only { color:#ffe2ac; background:#30202c; border:1px solid #966331; }
+    #uncut-only svg { width:17px; height:17px; border:1px solid #fdca75; border-radius:4px; }
+    #uncut-only[aria-pressed=false] path { visibility:hidden; }
+    #uncut-only[aria-pressed=true] { background:#f5b041; color:#180d22; border-color:#f5b041; }
+    #uncut-only[aria-pressed=true] svg { background:#1b122c; border-color:#1b122c; }
+    .week-editions { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-size:13px; color:#e6d3fa; }
+    .week-editions > a {
+      display:inline-flex; align-items:center; gap:6px; padding:6px 10px; min-height:44px;
+      color:#ffcf7b; background:#3b2830; border:1px solid #946435; border-radius:8px;
+      font:600 14px 'Chakra Petch Local',sans-serif;
+    }
+    .week-editions > button { min-height:44px; text-decoration:underline; text-underline-offset:3px; }
+    .week-editions > div { flex-basis:100%; }
+    .week-editions > [hidden] { display:none; }
+    .week-editions p { color:#d5c6e7; line-height:1.45; }
+    #this-week-grid h3, #this-week-grid h3 + div { white-space:normal; overflow-wrap:anywhere; }
+    #this-week-grid > p:only-child { grid-column:1/-1; }
+    @media (min-width:1280px) {
+      #this-week-grid:has(> article:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:700px) {
+      .week-summary { width:100%; justify-content:space-between; gap:6px; }
+    }
+    @media (max-width:370px) {
+      .week-controls button { padding:4px 8px; font-size:13px; }
+      #this-week-subtitle, .week-editions > a { font-size:12px; }
+      .week-editions { column-gap:6px; }
+    }
+
     .tracker-card {
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -918,19 +954,21 @@
 
         <!-- Ribbon Header -->
         <div class="px-4 sm:px-5 py-3.5 bg-obsidian-800/70 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2.5">
+          <div class="week-summary flex flex-wrap items-center gap-2.5">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gold-500 text-obsidian-950 font-display font-bold text-xs tracking-wide uppercase">
               <span class="w-2 h-2 rounded-full bg-obsidian-950 animate-ping"></span>
               THIS WEEK
             </span>
-            <h2 id="this-week-subtitle" class="font-display font-bold text-sm sm:text-base text-white">
-              Rolling next seven days · <span class="text-gold-400">7 episodes across 6 series</span> · 2026-11-04 – 2026-11-11 (Bangkok)
-            </h2>
+            <h2 id="this-week-subtitle" aria-live="polite" aria-atomic="true" class="font-display font-bold text-sm sm:text-base text-white">Next seven days · Bangkok time</h2>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="week-controls flex items-center gap-2">
             <span id="radar-tz-indicator" class="text-xs font-mono text-cyan-300 hidden sm:inline">Canonical ICT (UTC+7)</span>
-            <button onclick="toggleRadarCollapse()" id="radar-collapse-btn" aria-expanded="true" class="px-3 py-1 rounded-lg text-xs font-display font-semibold bg-white/5 hover:bg-white/10 text-purple-200 border border-white/10 transition">
+            <button type="button" id="uncut-only" aria-pressed="false" aria-controls="this-week-grid" onclick="toggleUncutOnly()" disabled>
+              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M3 8L7 12L13 4" stroke="#fdca75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Uncut only
+            </button>
+            <button type="button" onclick="toggleRadarCollapse()" id="radar-collapse-btn" aria-controls="radar-body" aria-expanded="true" class="bg-white/5 hover:bg-white/10 text-purple-200 border border-white/10 transition">
               Collapse Radar ▴
             </button>
           </div>
@@ -2014,7 +2052,13 @@
         el?.querySelectorAll('.th,.conf,.badge').forEach(n => n.remove());
         return el?.textContent.trim() || '';
       };
-      const linksOf = node => [...node.querySelectorAll('a[href]')].map(a => ({label:escapeHTML(a.textContent.trim()),url:escapeHTML(a.getAttribute('href')),primary:!!a.closest('.platform-row') && !/homepage|TBA|not.*verified/i.test(a.textContent+' '+a.title),viewing:!!a.closest('.platform-row'),styleReview:!!a.closest('.style-review')}));
+      const linksOf = node => [...node.querySelectorAll('a[href]')].map(a => ({
+        label:escapeHTML(a.textContent.trim()), url:escapeHTML(a.getAttribute('href')),
+        primary:!!a.closest('.platform-row') && !/homepage|TBA|not.*verified/i.test(a.textContent+' '+a.title),
+        viewing:!!a.closest('.platform-row'), styleReview:!!a.closest('.style-review'),
+        uncut:escapeHTML(a.dataset.uncut), routeLabel:escapeHTML(a.dataset.routeLabel),
+        editionNote:escapeHTML(a.dataset.editionNote),
+      }));
       const confidenceOf = node => ({confirmed:'Confirmed',announced:'Announced','fan-sourced':'Fan-sourced',unverified:'Unverified',aired:'Aired / released',released:'Aired / released'})[node.dataset.confidence] || read(node,'.conf') || 'Unverified';
       function cardSchedule(node) {
         const meta = node.querySelector('.cc-meta');
@@ -2051,7 +2095,7 @@
       THIS_WEEK_RADAR=[...doc.querySelectorAll('.week-ep')].map(node=>{
         const item=entry(node,'this-week');
         const canonical=catalog.find(c=>c.id===item.id);
-        return {...item,heat:canonical ? canonical.heat : item.heat,studio:canonical?.studio||'',studios:canonical?.studios||item.studios,urgency:escapeHTML(read(node,'.card-banner')||'THIS WEEK'),urgencyColor:'bg-gold-500/20 text-gold-300',episodesThisWeek:[...node.querySelectorAll('.cc-meta')].map(row=>({label:escapeHTML(row.firstElementChild?.textContent||''),ictDisplay:escapeHTML(row.querySelector('[data-air-at]')?.textContent||row.textContent),airAt:row.querySelector('[data-air-at]')?.dataset.airAt})).filter(ep=>ep.label),sourcedNote:canonical?.sourcedNote||item.sourcedNote||'',links:canonical?.heat ? [...item.links,...canonical.links.filter(l=>l.styleReview)] : item.links};
+        return {...item,heat:canonical ? canonical.heat : item.heat,studio:canonical?.studio||'',studios:canonical?.studios||item.studios,urgency:escapeHTML(read(node,'.card-banner')||'THIS WEEK'),urgencyColor:'bg-gold-500/20 text-gold-300',episodesThisWeek:[...node.querySelectorAll('.cc-meta')].map(row=>({label:escapeHTML(row.firstElementChild?.textContent||''),ictDisplay:escapeHTML(row.lastElementChild?.textContent || ''),airAt:row.querySelector('[data-air-at]')?.dataset.airAt})).filter(ep=>ep.label),sourcedNote:canonical?.sourcedNote||item.sourcedNote||'',links:canonical?.heat ? [...item.links,...canonical.links.filter(l=>l.styleReview)] : item.links};
       });
       const status=[...doc.querySelectorAll('[role="status"] span')];
       const verification=doc.querySelector('.stamp + details');if(verification){document.getElementById('status-review-date').closest('div').insertAdjacentHTML('afterend',verification.outerHTML);}
@@ -2061,14 +2105,14 @@
       document.getElementById('recent-checks-count-pill').textContent=RECENT_CHECKS_DATA.length;
       document.getElementById('sidebar-total-counter').textContent=catalog.length+' live titles across '+SHELVES_META.length+' shelves';
       document.getElementById('live-sync-text').textContent='Tracker ready · '+catalog.length+' titles';
-      const summary=document.getElementById('this-week-subtitle');
-      if(summary) summary.textContent='Rolling schedule from the current Tracker · '+THIS_WEEK_RADAR.length+' series · Asia/Bangkok';
+      document.getElementById('uncut-only').disabled = false;
       loadWatchedProgress();renderRecentChecksDrawer();
       const linked=CATALOG_SERIES.find(item=>'#card-'+item.id===location.hash);
       if(linked) state.activeShelf=linked.shelf;
       else if(SHELVES_META.some(s=>'#'+s.id===location.hash)) state.activeShelf=location.hash.slice(1);
       renderAll();
       if(linked) requestAnimationFrame(()=>document.getElementById('card-'+linked.id)?.scrollIntoView());
+      else if(location.hash === '#this-week-section') requestAnimationFrame(()=>scrollToSection('this-week-section'));
     }
 
     // -------------------------------------------------------------------------
@@ -2088,6 +2132,7 @@
       expandAllNotes: false,
       showLocalTime: false,
       radarCollapsed: false,
+      uncutOnly: false,
       watchedMap: {},
       openCardNotes: {}
     };
@@ -2190,17 +2235,66 @@
     // -------------------------------------------------------------------------
     // 10. RENDER "THIS WEEK" RADAR
     // -------------------------------------------------------------------------
+    function toggleUncutOnly() {
+      state.uncutOnly = !state.uncutOnly;
+      if (state.radarCollapsed) toggleRadarCollapse();
+      renderThisWeekRadar();
+    }
+
+    function toggleOtherLinks(button) {
+      const links = document.getElementById(button.getAttribute('aria-controls'));
+      links.hidden = !links.hidden;
+      button.setAttribute('aria-expanded', String(!links.hidden));
+    }
+
+    function weeklyAccessNote(note) {
+      // Quote access information from this edition only. Full text stays in the verification note.
+      const access = note.replace(/\.\s+/g, '.\n').split('\n').filter(sentence =>
+        /\b(VIP|access|free|paid|members?|subscription|pricing|countries|country|regions?|restricted|excluded|unavailable)\b/i.test(sentence));
+      return access.join(' ') || note || 'Access varies by country.';
+    }
+
+    function weeklyLinks(item, index) {
+      const routes = item.links.filter(link => link.viewing).sort((a,b) => Number(b.primary)-Number(a.primary));
+      const other = routes.filter(link => !state.uncutOnly || !link.uncut).map(link => `
+        <a href="${link.url}" target="_blank" rel="noreferrer"
+          class="px-2.5 py-1.5 rounded-lg font-display font-semibold text-xs transition ${link.primary
+            ? 'bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-500/40'
+            : 'bg-white/5 hover:bg-white/10 text-purple-200 border border-white/10'}"
+        >${(!link.uncut && link.routeLabel) || link.label}</a>`).join('');
+      const row = `<div class="flex flex-wrap items-center gap-1.5 pt-0.5">${other}</div>`;
+      if (!state.uncutOnly) return row;
+
+      const editions = routes.filter(link => link.uncut);
+      return `<div class="week-editions">
+        ${editions.map(link => `<a href="${link.url}" target="_blank" rel="noreferrer">
+          ${link.uncut}<svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12L12 2 M3 2H12V11" stroke="currentColor" fill="none" stroke-width="1.7"/></svg>
+        </a>`).join('')}
+        ${other ? `<button type="button" aria-expanded="false" aria-controls="week-other-${index}" onclick="toggleOtherLinks(this)">Other links</button>
+          <div id="week-other-${index}" hidden>${row}</div>` : ''}
+        ${editions.map(link => `<p>${weeklyAccessNote(link.editionNote)}</p>`).join('')}
+      </div>`;
+    }
+
     function renderThisWeekRadar() {
       const grid = document.getElementById('this-week-grid');
-      const visibleWeek=THIS_WEEK_RADAR.filter(item=>(state.studioFilter==='ALL'||item.studios.includes(state.studioFilter)) && (state.heatFilter==='ALL'||item.heat===state.heatFilter));
-      document.getElementById('this-week-subtitle').textContent='Rolling schedule from the current Tracker · '+visibleWeek.length+' series'+(state.studioFilter==='ALL'?'':' · '+state.studioFilter)+' · Asia/Bangkok';
-      grid.innerHTML = visibleWeek.length ? visibleWeek.map(item => {
+      const week = THIS_WEEK_RADAR.filter(item =>
+        (state.studioFilter === 'ALL' || item.studios.includes(state.studioFilter)) &&
+        (state.heatFilter === 'ALL' || item.heat === state.heatFilter));
+      const visibleWeek = state.uncutOnly ? week.filter(item =>
+        item.links.some(link => link.viewing && link.uncut)) : week;
+      const count = state.uncutOnly ? visibleWeek.length + ' of ' + week.length : week.length;
+      const zone = state.showLocalTime ? 'ICT + local time' : 'Bangkok time';
+      document.getElementById('uncut-only').setAttribute('aria-pressed', String(state.uncutOnly));
+      document.getElementById('this-week-subtitle').textContent =
+        count + ' series · ' + zone + (state.studioFilter === 'ALL' ? '' : ' · ' + state.studioFilter);
+      grid.innerHTML = visibleWeek.length ? visibleWeek.map((item, index) => {
         const confStyle = getConfidenceClasses(item.confidence);
         const isNoteOpen = state.expandAllNotes || state.openCardNotes['radar-' + item.id];
 
         const epBadges = item.episodesThisWeek.map(ep => {
-          const timeText = state.showLocalTime
-            ? `${ep.ictDisplay} <span class="text-cyan-300">→ ${(ep.airAt ? new Date(ep.airAt).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}) : 'Time not confirmed')}</span>`
+          const timeText = !ep.airAt ? ep.ictDisplay.replace('time not confirmed', 'Time pending') : state.showLocalTime
+            ? `${ep.ictDisplay} <span class="text-cyan-300">→ ${new Date(ep.airAt).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}</span>`
             : ep.ictDisplay;
           return `
             <div class="px-2.5 py-1 rounded-lg bg-obsidian-950/90 border border-white/10 text-[11px] font-mono flex items-center justify-between gap-2">
@@ -2209,19 +2303,6 @@
             </div>
           `;
         }).join('');
-
-        const linkBtns = item.links.filter(l=>l.viewing).sort((a,b)=>Number(b.primary)-Number(a.primary)).map(l => `
-          <a
-            href="${l.url}"
-            target="_blank"
-            rel="noreferrer"
-            class="px-2.5 py-1.5 rounded-lg font-display font-semibold text-xs transition ${
-              l.primary
-                ? 'bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-500/40'
-                : 'bg-white/5 hover:bg-white/10 text-purple-200 border border-white/10'
-            }"
-          >${l.label}</a>
-        `).join('');
 
         return `
           <article class="tracker-card rounded-xl bg-obsidian-800/95 border border-white/10 ${confStyle.border} overflow-hidden flex flex-col justify-between">
@@ -2254,9 +2335,7 @@
                 ${epBadges}
               </div>
 
-              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                ${linkBtns}
-              </div>
+              ${weeklyLinks(item, index)}
             </div>
 
             <div class="border-t border-white/10 bg-obsidian-950/60">
@@ -2271,13 +2350,17 @@
                 <span>${isNoteOpen ? 'Hide ▴' : 'Read ▾'}</span>
               </button>
               <div class="${isNoteOpen ? 'block' : 'hidden'} px-3.5 pb-3 text-xs text-purple-200/85 leading-relaxed border-t border-white/5 pt-2">
+                ${state.uncutOnly ? item.links.filter(l => l.uncut && l.editionNote && !item.sourcedNote.includes(l.editionNote))
+                  .map(l => `<p class="mb-2">${l.editionNote}</p>`).join('') : ''}
                 ${item.sourcedNote}
                 <span class="flex flex-wrap gap-2 mt-3">${(item.links||[]).filter(l=>!l.viewing).map(l=>`<a href="${l.url}" target="_blank" rel="noreferrer" class="underline text-gold-300">${l.label}</a>`).join('')}</span>
               </div>
             </div>
           </article>
         `;
-      }).join('') : '<p class="text-purple-200 text-sm p-4">No dated episodes match these filters this week.</p>';
+      }).join('') : state.uncutOnly && week.length
+        ? '<p class="text-purple-200 text-sm p-4">No confirmed uncut links for these shows this week. Turn off Uncut only to see all editions.</p>'
+        : '<p class="text-purple-200 text-sm p-4">No dated episodes match these filters this week.</p>';
     }
 
     // -------------------------------------------------------------------------
@@ -2675,7 +2758,7 @@
       btn.setAttribute('aria-expanded', String(!state.radarCollapsed));
       if (state.radarCollapsed) {
         body.classList.add('hidden');
-        btn.textContent = 'Expand Radar (6) ▾';
+        btn.textContent = 'Expand Radar ▾';
       } else {
         body.classList.remove('hidden');
         btn.textContent = 'Collapse Radar ▴';
@@ -2750,6 +2833,7 @@
     }
 
     function resetAllFilters() {
+      state.uncutOnly = false;
       document.getElementById('global-search').value = '';
       document.getElementById('confidence-filter').value = 'ALL';
       document.getElementById('heat-filter').value = 'ALL';
@@ -2777,6 +2861,7 @@
 
     function scrollToSection(id) {
       const el = document.getElementById(id);
+      if (id === 'this-week-section') return focusTrackerTarget(el);
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
