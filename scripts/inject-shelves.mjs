@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { heatTag } from "./content-style.mjs";
+import { weeklyLinkInfo } from "./tracker-extras-data.mjs";
 import { computeCatalog, formatIct } from "../src/lib/schedule.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -173,11 +174,15 @@ function episodeCard(episodes) {
     .sort((a, b) => Number(Boolean(b.preferred)) - Number(Boolean(a.preferred)))
     .map((p) => {
       const href = p.url || platHome(p.name);
-      const isHome = Boolean(href) && (!p.url || /^https?:\/\/[^/]+\/?(?:[a-z]{2}(?:_[a-z]{2})?|home)?\/?(?:\?.*)?$/i.test(href));
+      const {isHome, detail, uncut} = weeklyLinkInfo(ep.series, p);
+      const route = detail ? ` data-route-label="${esc(p.name)} · ${esc(detail)}"` : "";
+      const edition = uncut
+        ? ` data-uncut="${esc(p.name)} · Uncut${detail ? " · " + esc(detail) : ""}" data-edition-note="${esc(p.note || "")}"`
+        : "";
       const baseName = p.uncut ? `${p.name} (uncut)` : p.name;
       const name = isHome ? `${baseName} · platform homepage ↗` : p.preferred ? `${!ep.series.episodes?.some(episode => Date.parse(episode.airs_at) <= view.now) ? "Show page on" : "Watch on"} ${baseName} ↗` : baseName;
       return href
-        ? `<a class="plat ${platClass(p.name)}" href="${esc(href)}" target="_blank" rel="noreferrer" aria-label="${esc(name)} (opens in a new tab)">${esc(name)}</a>`
+        ? `<a class="plat ${platClass(p.name)}" href="${esc(href)}" target="_blank" rel="noreferrer"${route}${edition} aria-label="${esc(name)} (opens in a new tab)">${esc(name)}</a>`
         : `<span class="plat ${platClass(p.name)}">${esc(name)}</span>`;
     })
     .join("");
