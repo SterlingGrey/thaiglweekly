@@ -166,6 +166,19 @@
   .hero-points li{font-size:14.5px;color:#EAD9BE}
   .hero-points strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:#FBF3E2;line-height:1.1}
   .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+  .hero .guide-invite{display:flex;align-items:center;flex:0 0 100%;gap:9px;min-height:44px;
+    color:var(--maroon-ink);font-size:15px;line-height:1.45;text-decoration:none;text-wrap:balance}
+  .guide-invite svg{flex:none}
+  .guide-invite strong,.tracker .guide-link{font-weight:700;text-decoration:underline;text-underline-offset:.23em}
+  .guide-invite strong,.guide-invite svg,.tracker .guide-link{color:var(--gold-bright)}
+  .guide-invite:hover strong,.tracker .guide-link:hover{text-decoration-thickness:2px}
+  .tracker .guide-link{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+  @media screen and (max-width:960px){
+    .hero .guide-invite{justify-content:center;background:#f6ecd9;color:#581e27;
+      padding:10px 16px;font-size:clamp(14px,3.6vw,16px);border-bottom:1px solid #dfcfb5}
+    .hero .guide-invite strong,.hero .guide-invite svg{color:#702738}
+    .hero .guide-invite:focus-visible{outline:3px solid #702738;outline-offset:-4px}
+  }
   .hero-issue{display:inline-flex;align-items:center;min-height:44px;color:var(--maroon-ink);font-weight:700;text-underline-offset:.22em}
   .hero-figure{margin:0;width:min(100%,430px);justify-self:center}
   .hero-figure .frame{
@@ -479,6 +492,12 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
             <span class="phone-only">What’s airing</span>
           </a>
         </div>
+        <a class="guide-invite" href="/tracker.html#guide">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>
+          </svg>
+          <span>New to the Tracker? <strong>Show me how<span aria-hidden="true"> →</span></strong></span>
+        </a>
       </div>
       <div class="home-signup" id="newsletter">
         <h2 class="phone-only">Get Thai GL Weekly free</h2>
@@ -634,11 +653,12 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
 <section class="tracker" id="tracker">
   <div class="wrap">
     <div>
-      <h2 class="serif">Find a show in the free Tracker</h2>
-      <p>Browse Thai GL shows, check their premiere dates and find official viewing links.</p>
+      <h2 class="serif">What can the free Tracker do for you?</h2>
+      <p>Find where to watch, save your shows and follow your favorite pairings. See when the next episode airs in your time zone.</p>
     </div>
     <div class="cta">
       <a class="btn btn-gold" href="tracker.html">Open the Tracker</a>
+      <a class="guide-link" href="/tracker.html#guide">Explore the Tracker guide<span aria-hidden="true">&nbsp;→</span></a>
       <a class="fine" href="next-watch.html">Find your next watch</a>
     </div>
   </div>
