@@ -2910,6 +2910,16 @@
           "label": "WeTV separate special, Express",
           "url": "https://wetv.vip/en/play/z506bchzh793iok/q4103j6smlo",
           "checked": "2026-12-27"
+        },
+        {
+          "label": "WeTV English listing for the nine regular episodes and the special",
+          "url": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)",
+          "checked": "2026-12-30"
+        },
+        {
+          "label": "WeTV special episode, marked VIP on the English listing",
+          "url": "https://wetv.vip/en/play/z506bchzh793iok/q4103j6smlo",
+          "checked": "2026-12-30"
         }
       ],
       "conflicts": [
@@ -2933,7 +2943,7 @@
               "url": "https://blglflix.com/titles/built-in-love/"
             }
           ],
-          "weight": "Nine episodes, on WeTV’s own count and Sterling Grey’s confirmation. The GMM25 finale is shown for 23 December, following Sapphic Signal and the regular Wednesday slot. WeTV now lists episode 9 as VIP and a separate special as Express.",
+          "weight": "Nine episodes, on WeTV’s own count and Sterling Grey’s confirmation. The GMM25 finale is shown for 23 December, following Sapphic Signal and the regular Wednesday slot. WeTV’s English listing marks episode 9 and the separate special VIP.",
           "resolved": true
         }
       ],
@@ -2955,7 +2965,7 @@
           "name": "WeTV",
           "uncut": true,
           "url": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)",
-          "note": "WeTV lists episodes 1–9 of the uncut edition, with episodes 2–9 marked VIP and a separate special marked Express. The special is separate from the nine regular episodes. Access varies by country. Playback and subtitles were not tested.",
+          "note": "WeTV lists nine regular episodes of the uncut edition, with episodes 2–9 marked VIP. The separate special is also marked VIP on the English listing. Access varies by country. Playback and subtitles were not tested.",
           "preferred": true
         }
       ],
@@ -2968,7 +2978,7 @@
         "checked": "2026-10-13",
         "permission": "Official promotional poster published by Studio Wabi Sabi; used for editorial identification on the Tracker. Rights remain with the respective rights holders; no separate reuse license is asserted."
       },
-      "availability_note": "WeTV lists episodes 1–9 of the uncut edition, with episodes 2–9 marked VIP and a separate special marked Express. The special is separate from the nine regular episodes. Access varies by country. Playback and subtitles were not tested.",
+      "availability_note": "WeTV lists nine regular episodes of the uncut edition, with episodes 2–9 marked VIP. The separate special is also marked VIP on the English listing. Access varies by country. Playback and subtitles were not tested.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -3009,6 +3019,11 @@
           "checked": "2026-12-27",
           "note": "WeTV lists episodes 1–9 of the uncut edition, with episodes 2–9 marked VIP and a separate special marked Express.",
           "source": "https://wetv.vip/en/play/z506bchzh793iok-Built_in_Love_(Uncut_Ver.)"
+        },
+        {
+          "checked": "2026-12-30",
+          "note": "WeTV’s English listing now marks the separate special VIP. It was previously marked Express. The regular series ends with episode 9.",
+          "source": "https://wetv.vip/en/play/z506bchzh793iok/q4103j6smlo"
         }
       ]
     },
@@ -3129,6 +3144,26 @@
           "label": "FRT announces the January 17 finale screening in Bangkok",
           "url": "https://www.instagram.com/frt.entertainment/p/Dhc4JLun_Jf/",
           "checked": "2026-12-30"
+        },
+        {
+          "label": "FRT Entertainment on YouTube, episode 1, part 1 of 4",
+          "url": "https://www.youtube.com/watch?v=-P7mofnUIbY",
+          "checked": "2026-12-30"
+        },
+        {
+          "label": "FRT Entertainment on YouTube, episode 1, part 2 of 4",
+          "url": "https://www.youtube.com/watch?v=6KxhiMV9eNU",
+          "checked": "2026-12-30"
+        },
+        {
+          "label": "FRT Entertainment on YouTube, episode 1, part 3 of 4",
+          "url": "https://www.youtube.com/watch?v=GGRjVs2wDhg",
+          "checked": "2026-12-30"
+        },
+        {
+          "label": "FRT Entertainment on YouTube, episode 1, part 4 of 4",
+          "url": "https://www.youtube.com/watch?v=oGenIiBS4n8",
+          "checked": "2026-12-30"
         }
       ],
       "conflicts": [],
@@ -3155,8 +3190,9 @@
         },
         {
           "name": "YouTube",
-          "url": "https://www.youtube.com/watch?v=lLQ5ADjXJbk",
-          "note": "Official trailer. Its earlier description advertised worldwide YouTube distribution; the current description specifies iQIYI for the uncut edition. Full YouTube episode availability remains unverified."
+          "url": "https://www.youtube.com/watch?v=-P7mofnUIbY",
+          "note": "FRT lists all four parts of episode 1 with English captions. Later YouTube episodes have not been verified.",
+          "link_label": "Ep. 1 · Part 1"
         }
       ],
       "confidence": "confirmed",
@@ -3207,9 +3243,14 @@
           "checked": "2026-12-30",
           "note": "FRT will screen the finale with the cast at World Max Cinema, CentralWorld, Bangkok on January 17, 2027. The cinema date does not set the iQIYI release date.",
           "source": "https://www.instagram.com/frt.entertainment/p/Dhc4JLun_Jf/"
+        },
+        {
+          "checked": "2026-12-30",
+          "note": "FRT Entertainment has posted episode 1 in four parts on YouTube. Each part lists English captions. The uncut edition is on iQIYI.",
+          "source": "https://www.youtube.com/watch?v=-P7mofnUIbY"
         }
       ],
-      "availability_note": "iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested.",
+      "availability_note": "FRT lists episode 1 in four parts on YouTube. iQIYI lists full episodes 1–5 of 8 and marks episodes 2–5 VIP. FRT lists the uncut edition on Wednesdays at 19:00 ICT. Access varies by country. Playback and subtitles were not tested.",
       "heat_review": {
         "decision": "bold",
         "checked": "2026-12-19",
@@ -3991,8 +4032,7 @@
         },
         {
           "number": 9,
-          "airs_at": "2027-01-02T21:30:00+07:00",
-          "time_unverified": true
+          "airs_at": "2027-01-02T21:30:00+07:00"
         },
         {
           "number": 10,
@@ -4100,6 +4140,11 @@
           "label": "GMMTV’s finale event for Oxytoxin, Saturday 9 January 2027",
           "url": "https://www.thaiticketmajor.com/performance/oxytoxin-final-ep-fan-meeting.html",
           "checked": "2026-12-30"
+        },
+        {
+          "label": "GMM25 Saturday schedule, January 2, 2027. Oxytoxin at 21:30 ICT.",
+          "url": "https://www.gmm25.com/scheduleGMM.html",
+          "checked": "2026-12-31"
         }
       ],
       "conflicts": [],
@@ -4135,7 +4180,7 @@
         "permission": "Official promotional artwork for editorial identification on the tracker card, rights remain with GMMTV."
       },
       "wrap_note": "GMMTV announced Saturdays at 21:30 ICT on GMM25 and Netflix. Netflix lists eight full episodes of ten.",
-      "availability_note": "Netflix lists full episodes 1–8 of 10. Netflix dates episode 9 to January 2 and episode 10, the finale, to January 9. The exact release times are unconfirmed. Access varies by country.",
+      "availability_note": "Episode 9 airs on GMM25 on January 2 at 21:30 ICT. Netflix lists episodes 1–8 and dates episodes 9 and 10 for January 2 and 9. Netflix release times and the January 9 TV time are unconfirmed. Access varies by country.",
       "verified_updates": [
         {
           "checked": "2026-10-29",
@@ -4186,6 +4231,11 @@
           "checked": "2026-12-30",
           "note": "Netflix dates episode 9 to January 2 and episode 10, the finale, to January 9. The exact release times are unconfirmed.",
           "source": "https://www.netflix.com/title/82779947"
+        },
+        {
+          "checked": "2026-12-31",
+          "note": "GMM25 lists Oxytoxin at 21:30 ICT on Saturday, January 2. This is the TV time for episode 9. The exact Netflix release time remains unconfirmed.",
+          "source": "https://www.gmm25.com/scheduleGMM.html"
         }
       ],
       "streaming_verified": {
