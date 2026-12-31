@@ -1,6 +1,8 @@
 // A local build or a file opened for review must never count as a reader.
 (() => {
   if (location.origin !== 'https://thaiglweekly.com') return;
+  if (location.pathname === '/out-of-office.html' &&
+      (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.top !== window.self)) return;
   const token = document.currentScript?.dataset.siteToken;
   if (!/^[a-f0-9]{32}$/i.test(token || '')) return;
   const src = 'https://static.cloudflareinsights.com/beacon.min.js';
