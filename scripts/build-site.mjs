@@ -1245,6 +1245,8 @@ copyIfDifferent(jsSrc, join(outDir, "js/site.js"));
 copyIfDifferent(join(ROOT, "js/newsletter-confirmation.js"), join(outDir, "js/newsletter-confirmation.js"));
 copyIfDifferent(join(ROOT, "welcome"), join(outDir, "welcome"));
 copyIfDifferent(join(ROOT, "js/tracker-extras.js"), join(outDir, "js/tracker-extras.js"));
+copyIfDifferent(join(ROOT, "js/tracker-guide.js"), join(outDir, "js/tracker-guide.js"));
+copyIfDifferent(join(ROOT, "css/tracker-guide.css"), join(outDir, "css/tracker-guide.css"));
 copyIfDifferent(join(ROOT, "js/reading-pilot.js"), join(outDir, "js/reading-pilot.js"));
 copyIfDifferent(join(ROOT, "css/feature-echoes.css"), join(outDir, "css/feature-echoes.css"));
 copyIfDifferent(join(ROOT, "js/feature-echoes.js"), join(outDir, "js/feature-echoes.js"));
