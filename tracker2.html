@@ -3,6 +3,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thai GL Weekly — The Sourced Thai GL Series Tracker</title>
+  <link rel="stylesheet" href="css/tracker-guide.css?v=1">
+  <script defer src="js/tracker-guide.js?v=1"></script>
 
   <!-- Canonical & Production Asset Links (Matches tracker.html directory structure) -->
   <link href="assets/favicon.png" rel="icon" type="image/png">
@@ -390,6 +392,12 @@
             </div>
           </div>
 
+          <button type="button" id="tracker-guide-open" hidden aria-haspopup="dialog" aria-controls="tracker-guide">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>
+            </svg>
+            <span>New here? <strong>Show me how</strong></span>
+          </button>
           <a id="search-results-link" href="#active-shelf-heading" class="hidden lg:col-span-12 py-2 text-sm font-semibold text-gold-300 underline underline-offset-4">See search results</a>
 
           <!-- Confidence Tier Filter + Content style Filter (4 cols) -->
@@ -416,7 +424,7 @@
           </div>
 
           <!-- Global Audit Switches (3 cols) -->
-          <div class="lg:col-span-12 flex items-center justify-between lg:justify-end gap-2">
+          <div class="tracker-switches lg:col-span-12 flex items-center justify-between lg:justify-end gap-2">
             <!-- Toggle 1: Expand All Sourced Notes -->
             <button id="toggle-all-notes-btn" onclick="toggleExpandAllNotes()" class="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-display font-semibold border border-white/15 bg-obsidian-950/80 text-purple-200 hover:border-gold-500/50 transition" title="Show or hide every sourced verification note inline on the cards">
               <span id="notes-toggle-dot" class="w-2 h-2 rounded-full bg-purple-400"></span>
@@ -2615,6 +2623,7 @@
                   >−</button>
                   <button
                     onclick="adjustWatched('${item.id}', 1, ${item.totalEpisodes})"
+                    ${item.allowedEpisodes.length ? 'data-guide-progress' : ''}
                     class="w-6 h-6 rounded bg-gold-500/20 hover:bg-gold-500/35 text-gold-300 font-mono text-xs border border-gold-500/30 flex items-center justify-center"
                     title="Increase watched count" aria-label="Increase watched count"
                   >+</button>
@@ -3113,7 +3122,7 @@
         const actionClass = 'inline-flex items-center min-h-[44px] px-3 py-2 rounded-lg text-xs bg-gold-500/20 text-gold-300 border border-gold-500/30';
         buttons.innerHTML = savedHere
           ? `<a href="#my-tracker-panel" class="${actionClass}" onclick="openMyTracker(event)"><span>Saved · <span class="underline">View My Tracker</span></span></a>`
-          : `<button type="button" class="${actionClass}" onclick="saveMyTracker('${id}')">Save to My Tracker</button>`;
+          : `<button type="button" data-guide-save class="${actionClass}" onclick="saveMyTracker('${id}')">Save to My Tracker</button>`;
         if (myTrackerReturnId === id) {
           buttons.insertAdjacentHTML('beforeend', '<button type="button" class="px-3 py-2 rounded-lg text-xs bg-white/10" onclick="openMyTracker()">← Back to My Tracker</button>');
         }
