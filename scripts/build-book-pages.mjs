@@ -6,7 +6,7 @@ import { withBookGiveaway } from './book-giveaway.mjs';
 
 const root = process.cwd();
 const out = resolve(root, process.env.SITE_OUT || 'site');
-const files = ['originals.html', 'the-ledger-and-the-rose.html', 'tide-and-shadow.html',
+const files = ['out-of-office.html', 'originals.html', 'the-ledger-and-the-rose.html', 'tide-and-shadow.html',
   'tide-and-shadow-echoes.html', 'echoes.html', 'terms-of-surrender.html', 'material-breach.html',
   'terms-of-surrender-opening.html', 'one-in-a-hundred.html',
   'book-pages.css', 'book-pages.js', 'css/originals.css', 'css/book-purchases.css',
