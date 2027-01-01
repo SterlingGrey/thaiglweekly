@@ -3902,13 +3902,17 @@
           "label": "Existing tracker card",
           "url": "",
           "checked": "2026-08-26"
+        },
+        {
+          "label": "GMMTV OFFICIAL, Ditto pilot, November 25, 2025",
+          "url": "https://www.youtube.com/watch?v=30LfbsWHCW4",
+          "checked": "2027-01-01"
         }
       ],
       "conflicts": [],
       "heat": "unset",
       "tags": [
-        "Workplace",
-        "TBA 2026"
+        "Workplace"
       ],
       "status": "upcoming",
       "year": 2026,
@@ -3923,7 +3927,7 @@
         }
       ],
       "confidence": "announced",
-      "wrap_note": "TBA 2026. Official pilot released.",
+      "wrap_note": "Official pilot released. Premiere date pending.",
       "image": {
         "url": "assets/series/ditto-official-poster.jpg",
         "kind": "poster",
@@ -10881,6 +10885,122 @@
           "source": "https://www.youtube.com/watch?v=AQd2RPnqbWw"
         }
       ]
+    },
+    {
+      "id": "cherish",
+      "title": "Cherish",
+      "title_th": "วันที่ฟ้ามีเฌอ",
+      "studio": "GMMTV",
+      "pairing": "MilkLove",
+      "pairing_actors": "Milk Pansa & Love Pattranite",
+      "logline": "",
+      "novel": "",
+      "director": "",
+      "day_of_week": null,
+      "air_time_ict": null,
+      "trailer_youtube_id": "DP6moz0WjXg",
+      "trailer_kind": "pilot",
+      "pilot_youtube_id": null,
+      "episodes": [],
+      "sources": [
+        {
+          "label": "GMMTV OFFICIAL, GMMTVNEXT first look, November 3, 2026",
+          "url": "https://www.youtube.com/watch?v=DP6moz0WjXg",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "Official project announcement linked by AsianGL",
+          "url": "https://x.com/CherishGMMTV/status/2117581234616623397",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "AsianGL, GMMTVNEXT cast and project announcements",
+          "url": "https://asiangl.com/series-news/gmmtvnext-unveils-six-new-gl-series-for-milklove-janjingjing-and-more/",
+          "checked": "2027-01-01"
+        }
+      ],
+      "verified_updates": [
+        {
+          "checked": "2027-01-01",
+          "note": "Added to the Tracker. GMMTV introduced this MilkLove series on November 3, 2026. No premiere date or viewing service confirmed yet.",
+          "source": "https://www.youtube.com/watch?v=DP6moz0WjXg"
+        }
+      ],
+      "conflicts": [],
+      "heat": "unset",
+      "tags": [
+        "GMMTVNEXT"
+      ],
+      "status": "upcoming",
+      "year": 2027,
+      "total_episodes": null,
+      "platforms": [],
+      "confidence": "announced",
+      "image": {
+        "kind": "thumbnail",
+        "url": "https://img.youtube.com/vi/DP6moz0WjXg/hqdefault.jpg",
+        "source": "DP6moz0WjXg",
+        "permission": "Official GMMTV first-look thumbnail linked from YouTube for editorial identification."
+      },
+      "wrap_note": "GMMTVNEXT first look released. Premiere date pending."
+    },
+    {
+      "id": "lost-in-your-eyes",
+      "title": "Lost in Your Eyes",
+      "title_th": "คนเดียวในสายตา",
+      "studio": "GMMTV",
+      "pairing": "NamtanFilm",
+      "pairing_actors": "Namtan Tipnaree & Film Rachanun",
+      "logline": "",
+      "novel": "",
+      "director": "",
+      "day_of_week": null,
+      "air_time_ict": null,
+      "trailer_youtube_id": "TtMyOQrVHGE",
+      "trailer_kind": "pilot",
+      "pilot_youtube_id": null,
+      "episodes": [],
+      "sources": [
+        {
+          "label": "GMMTV OFFICIAL, GMMTVNEXT first look, November 3, 2026",
+          "url": "https://www.youtube.com/watch?v=TtMyOQrVHGE",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "Official project announcement linked by AsianGL",
+          "url": "https://x.com/LostIn1YourEyes/status/2117595902928158868",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "AsianGL, GMMTVNEXT cast and project announcements",
+          "url": "https://asiangl.com/series-news/gmmtvnext-unveils-six-new-gl-series-for-milklove-janjingjing-and-more/",
+          "checked": "2027-01-01"
+        }
+      ],
+      "verified_updates": [
+        {
+          "checked": "2027-01-01",
+          "note": "Added to the Tracker. GMMTV introduced this NamtanFilm series on November 3, 2026. No premiere date or viewing service confirmed yet.",
+          "source": "https://www.youtube.com/watch?v=TtMyOQrVHGE"
+        }
+      ],
+      "conflicts": [],
+      "heat": "unset",
+      "tags": [
+        "GMMTVNEXT"
+      ],
+      "status": "upcoming",
+      "year": 2027,
+      "total_episodes": null,
+      "platforms": [],
+      "confidence": "announced",
+      "image": {
+        "kind": "thumbnail",
+        "url": "https://img.youtube.com/vi/TtMyOQrVHGE/hqdefault.jpg",
+        "source": "TtMyOQrVHGE",
+        "permission": "Official GMMTV first-look thumbnail linked from YouTube for editorial identification."
+      },
+      "wrap_note": "GMMTVNEXT first look released. Premiere date pending."
     }
   ],
   "hot_takes": [
