@@ -477,6 +477,14 @@ export function newsletterHome(beacon = "", catalog) {
     html.has-mobile-subscribe{scroll-padding-bottom:85px}
     html.has-mobile-subscribe body{padding-bottom:65px}
   }
+  .office-gift{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px);padding:10px 14px;background:var(--surface-2);color:var(--ink);text-decoration:none;border-top:1px solid var(--line);line-height:1.3}
+  .office-gift img{width:44px;height:auto;box-shadow:0 3px 7px #0003}
+  .office-gift strong{display:block;font:700 1.35rem Georgia,serif}
+  .office-gift span{font-size:.94rem}
+  .office-gift b{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+  .office-gift:hover strong{text-decoration:underline}
+  .office-gift:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+  @media(max-width:640px){.office-gift{display:grid;grid-template-columns:auto minmax(0,auto) auto;gap:1px 12px}.office-gift img,.office-gift i{grid-row:1/3}.office-gift i{grid-column:3}.office-gift span,.office-gift b{font-size:.875rem}}
 </style>
 <link rel="stylesheet" href="/css/mobile-cover.css">
 <link rel="stylesheet" href="/css/home-books.css">
@@ -537,6 +545,12 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
 </header>
 
 <main id="main-content" tabindex="-1">
+<a class="office-gift" href="/out-of-office.html">
+  <img src="/downloads/out-of-office/approved-front.jpg" width="1875" height="2775" alt="">
+  <span><strong>Out of Office</strong>An Anin and Lin short story</span>
+  <b>Free to read. Free to keep.</b>
+  <i aria-hidden="true">→</i>
+</a>
 <!-- Weekly editorial lead and newsletter signup -->
 <section class="hero" id="subscribe" aria-labelledby="home-title"${cover.style}>
   <div class="wrap">
