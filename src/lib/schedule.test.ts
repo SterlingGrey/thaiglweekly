@@ -500,3 +500,13 @@ test("Oxytoxin episode 9 has a confirmed GMM25 time independent of Netflix", () 
   assert.ok(!show.episodes[8].time_unverified);
   assert.ok(show.sources.some(s => s.url === "https://www.gmm25.com/scheduleGMM.html"));
 });
+
+test("Rental Love Lab includes all four K11D House episodes through June 19", () => {
+  const show = data.series.find(s => s.id === "rental-love-lab")!;
+  assert.equal(show.total_episodes, 4);
+  assert.equal(show.wrap_note, "Aired 2026-05-29 to 2026-06-19");
+  assert.deepEqual(show.tags, ["2026-05-29 – 2026-06-19"]);
+  for (const id of ["DH6b3St6DVU", "7HbO2qF4B_8", "XYssHJKsh34", "8h1WitA0swU"]) {
+    assert.ok(show.sources.some(s => s.url === "https://www.youtube.com/watch?v=" + id));
+  }
+});
