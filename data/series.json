@@ -3563,8 +3563,7 @@
         },
         {
           "number": 7,
-          "airs_at": "2027-01-09T22:30:00+07:00",
-          "time_unverified": true
+          "airs_at": "2027-01-09T22:30:00+07:00"
         }
       ],
       "sources": [
@@ -3672,6 +3671,11 @@
           "label": "S CLASS OFFICIAL episode 6 trailer, 1 January 2027: Saturdays at 22:30 ICT on Channel 3, and uncut on WeTV and GagaOOLala on Saturdays at 22:30 ICT",
           "url": "https://www.youtube.com/watch?v=_q4SS9Teyok",
           "checked": "2027-01-01"
+        },
+        {
+          "label": "Channel 3 schedule for January 9, 2027. My Boss, I Love You occupies the 22:25–23:25 ICT block.",
+          "url": "https://ch3plus.com/schedule",
+          "checked": "2027-01-01"
         }
       ],
       "conflicts": [],
@@ -3712,7 +3716,7 @@
         }
       ],
       "confidence": "confirmed",
-      "availability_note": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP. GagaOOLala lists episode 6 for January 2, 2027, based on your device’s time zone. S Class Entertainment lists the uncut version on WeTV and GagaOOLala on Saturdays at 22:30 ICT. Channel 3 lists the series on TV that night, in its usual 22:30 ICT slot. S Class Entertainment dates episode 7 to Saturday, January 9. Access varies by country. Playback and subtitles were not tested.",
+      "availability_note": "WeTV lists full episodes 1–5 of 10 and marks episodes 2–5 VIP. GagaOOLala lists episode 6 for January 2, 2027, based on your device’s time zone. S Class Entertainment lists the uncut version on WeTV and GagaOOLala on Saturdays at 22:30 ICT. Episodes 6 and 7 air on Channel 3 at 22:30 ICT on January 2 and 9, respectively. Access varies by country. Playback and subtitles were not tested.",
       "wrap_note": "Filming is complete. The official teaser confirms Saturdays at 22:30 ICT on Channel 3HD from 28 Nov 2026.",
       "image": {
         "url": "assets/series/my-boss-i-love-you-official-poster.jpg",
@@ -3775,6 +3779,11 @@
           "checked": "2027-01-01",
           "note": "S Class Entertainment’s episode 6 trailer lists the uncut version on WeTV and GagaOOLala on Saturdays at 22:30 ICT, the same hour as the Channel 3 broadcast.",
           "source": "https://www.youtube.com/watch?v=_q4SS9Teyok"
+        },
+        {
+          "checked": "2027-01-01",
+          "note": "Episode 7 airs on Saturday, January 9, 2027. Channel 3 lists the show in its 22:25–23:25 ICT block. S Class Entertainment gives the start time as 22:30 ICT.",
+          "source": "https://ch3plus.com/schedule"
         }
       ]
     },

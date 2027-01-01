@@ -176,6 +176,9 @@ test("My Boss I Love You keeps its official teaser schedule, platform, and artwo
   assert.ok(show);
   assert.equal(show.title, "My Boss, I Love You");
   assert.equal(show.pairing, "DianaYoshi");
+  assert.equal(show.episodes[6]?.airs_at, "2027-01-09T22:30:00+07:00");
+  assert.equal(show.episodes[6]?.time_unverified, undefined);
+  assert.ok(show.sources.some(s => s.url === "https://ch3plus.com/schedule"));
   assert.equal(show.episodes[0]?.airs_at, "2026-11-28T22:30:00+07:00");
   assert.equal(show.episodes[0]?.time_unverified, undefined);
   assert.deepEqual(show.platforms.map((platform) => platform.name), ["Channel 3", "WeTV", "GagaOOLala", "YouTube"]);
