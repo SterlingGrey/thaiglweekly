@@ -3,7 +3,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thai GL Weekly — The Sourced Thai GL Series Tracker</title>
-  <link rel="stylesheet" href="css/tracker-guide.css?v=1">
+  <link rel="stylesheet" href="css/tracker-guide.css?v=2">
   <script defer src="js/tracker-guide.js?v=1"></script>
 
   <!-- Canonical & Production Asset Links (Matches tracker.html directory structure) -->
@@ -390,12 +390,15 @@
             </div>
           </div>
 
-          <button type="button" id="tracker-guide-open" hidden aria-haspopup="dialog" aria-controls="tracker-guide">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>
-            </svg>
-            <span>New here? <strong>Show me how</strong></span>
-          </button>
+          <div class="tracker-shortcuts">
+            <button type="button" id="tracker-guide-open" hidden aria-haspopup="dialog" aria-controls="tracker-guide">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>
+              </svg>
+              <span>New here? <strong>Show me how</strong></span>
+            </button>
+            <a href="/shows/2027/"><span>Looking Ahead to&nbsp;</span>2027<span class="short-guide">&nbsp;Guide</span>&nbsp;→</a>
+          </div>
           <a id="search-results-link" href="#active-shelf-heading" class="hidden lg:col-span-12 py-2 text-sm font-semibold text-gold-300 underline underline-offset-4">See search results</a>
 
           <!-- Confidence Tier Filter + Content style Filter (4 cols) -->
@@ -2117,7 +2120,15 @@
       if(linked) state.activeShelf=linked.shelf;
       else if(SHELVES_META.some(s=>'#'+s.id===location.hash)) state.activeShelf=location.hash.slice(1);
       renderAll();
-      if(linked) requestAnimationFrame(()=>document.getElementById('card-'+linked.id)?.scrollIntoView());
+      if(linked) requestAnimationFrame(()=>focusTrackerTarget(document.getElementById('card-'+linked.id)));
+      else if (location.hash === '#my-tracker' || location.hash === '#tracker-pairs') {
+        openMyTracker();
+        const pairs = document.getElementById('tracker-pairs');
+        if (pairs && location.hash === '#tracker-pairs') {
+          pairs.open = true;
+          focusTrackerTarget(pairs.querySelector('summary'));
+        }
+      }
       else if(location.hash === '#this-week-section') requestAnimationFrame(()=>scrollToSection('this-week-section'));
     }
 
@@ -3101,6 +3112,8 @@
       panel.querySelector(':scope > ul').before(section);
     }
 
+    const fromYearAhead = new URLSearchParams(location.search).get('from') === '2027';
+    const backToYear = '<a href="/shows/2027/" class="inline-flex items-center min-h-[44px] text-sm text-gold-300 underline">← Back to 2027</a>';
     function renderMyTracker() {
       const panel=document.getElementById('my-tracker-panel');if(!panel)return;
       const saved=savedTrackerShows();let name='';try{name=localStorage.getItem('tgw-my-tracker-name')||'';}catch{}
@@ -3111,6 +3124,7 @@
       <ul class="space-y-3">${items.map(item=>`<li class="rounded-xl bg-obsidian-900 p-3 space-y-2"><div class="flex flex-wrap gap-3 justify-between items-center"><a href="#card-${item.id}" class="text-gold-300 underline font-semibold" onclick="event.preventDefault();viewMyTrackerShow('${item.id}')">${item.title}</a><select aria-label="Viewing status for ${item.title}" class="bg-obsidian-950 text-white rounded p-2" onchange="changeMyTrackerStatus('${item.id}',this.value)">${myTrackerStatuses.map(status=>`<option value="${status}"${saved[item.id]===status?' selected':''}>${status}</option>`).join('')}</select><button type="button" class="px-3 py-2 rounded bg-white/10" aria-label="Remove ${item.title} from My Tracker" onclick="removeMyTracker('${item.id}')">Remove</button></div>${item.nextAt&&Date.parse(item.nextAt)>Date.now()?`<p class="text-xs text-gold-300">Next: ${escapeHTML(new Date(item.nextAt).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}))} (your local time)</p>`:''}
         ${item.followUpId && !myTrackerStatuses.includes(saved[item.followUpId]) ? relatedShowLink(item, true) : ''}
       </li>`).join('')}</ul>`;
+      if (fromYearAhead) panel.insertAdjacentHTML('afterbegin', backToYear);
       renderSavedShowSchedule(panel, saved);
       renderSavedShowUpdates(panel, items);
       document.querySelectorAll('#catalog-shelves-container article[id^="card-"]').forEach(card=>{
@@ -3121,6 +3135,7 @@
         buttons.innerHTML = savedHere
           ? `<a href="#my-tracker-panel" class="${actionClass}" onclick="openMyTracker(event)"><span>Saved · <span class="underline">View My Tracker</span></span></a>`
           : `<button type="button" data-guide-save class="${actionClass}" onclick="saveMyTracker('${id}')">Save to My Tracker</button>`;
+        if (fromYearAhead && location.hash === '#card-' + id) buttons.insertAdjacentHTML('beforeend', backToYear);
         if (myTrackerReturnId === id) {
           buttons.insertAdjacentHTML('beforeend', '<button type="button" class="px-3 py-2 rounded-lg text-xs bg-white/10" onclick="openMyTracker()">← Back to My Tracker</button>');
         }
@@ -3143,6 +3158,7 @@
       renderPlatformsDrawer();renderAll();
       try{await syncFromLiveTrackerHTML();}catch(err){document.getElementById('live-sync-text').innerHTML='Tracker data unavailable. <a class="underline" href="tracker-classic.html">Open the classic Tracker</a>.';document.getElementById('sidebar-total-counter').textContent='Data unavailable';console.error(err);}
     };
+    window.addEventListener('pageshow', event=>{if(event.persisted) renderMyTracker();});
     window.addEventListener('storage',()=>{loadWatchedProgress();renderCatalogShelves();});
   </script>
 

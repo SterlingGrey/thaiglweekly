@@ -44,6 +44,7 @@ function patch(path){
  const wallpaper=file==='shop/wallpapers/index.html';
  const bookAlt=bookCovers[file];
  const card = bookAlt ? file.replace(/\.html$/, '') :
+   file==='shows/2027/index.html' ? 'tracker' :
    wallpaper ? 'wallpapers' :
    file==='newsletter/issue-013/index.html' ? 'issue-013' : essayId || showId || kind;
  const image=origin+'/assets/social/'+card+'-v1.png'+(kind==='subscribe'?'?v=20261213':'');

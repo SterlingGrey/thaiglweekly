@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { yearAhead } from './year-ahead.mjs';
 import { computeCatalog, formatIct } from '../src/lib/schedule.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -106,7 +107,15 @@ for (const id of Object.keys(pilots)) {
 }
 writeFileSync(trackerPath, tracker);
 
-const routes = ['/', '/shop/', '/shop/wallpapers/', '/listen/', '/out-of-office.html', '/originals.html', '/tide-and-shadow.html', '/the-ledger-and-the-rose.html', '/originals/tide-and-shadow-ch1.html', '/originals/the-ledger-and-the-rose-cold-open.html', '/terms-of-surrender.html', '/material-breach.html', '/terms-of-surrender-opening.html', '/one-in-a-hundred.html', '/tide-and-shadow-echoes.html', '/echoes.html', '/next-watch.html', '/tracker.html', '/subscribe.html', '/privacy.html', '/corrections.html', '/terms.html', '/refund.html', '/audience.html', ...Object.keys(pilots).map(id => `/shows/${id}/`)];
+mkdirSync(join(out, 'shows/2027'), { recursive: true });
+writeFileSync(join(out, 'shows/2027/index.html'), yearAhead(computed, now));
+if (out !== root) {
+  for (const asset of ['css/year-ahead.css', 'js/year-ahead.js']) {
+    writeFileSync(join(out, asset), readFileSync(join(root, asset)));
+  }
+}
+
+const routes = ['/', '/shows/2027/', '/shop/', '/shop/wallpapers/', '/listen/', '/out-of-office.html', '/originals.html', '/tide-and-shadow.html', '/the-ledger-and-the-rose.html', '/originals/tide-and-shadow-ch1.html', '/originals/the-ledger-and-the-rose-cold-open.html', '/terms-of-surrender.html', '/material-breach.html', '/terms-of-surrender-opening.html', '/one-in-a-hundred.html', '/tide-and-shadow-echoes.html', '/echoes.html', '/next-watch.html', '/tracker.html', '/subscribe.html', '/privacy.html', '/corrections.html', '/terms.html', '/refund.html', '/audience.html', ...Object.keys(pilots).map(id => `/shows/${id}/`)];
 function archiveRoutes(dir, prefix) {
   if (!existsSync(dir)) return;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
