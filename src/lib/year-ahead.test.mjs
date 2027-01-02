@@ -57,3 +57,41 @@ test('diary distinguishes studio dates from confirmed episode one and retires bo
   assert.deepEqual(events(Date.parse('2027-01-16T14:31Z')), ['2027-01-18']);
   assert.deepEqual(events(Date.parse('2027-01-18T17:00Z')), []);
 });
+
+test('guide keeps stories, segments, and dated releases distinct with evidence for each', async () => {
+  const { stories } = await import('../../scripts/watch-guide.mjs');
+  const html = yearAhead(computed, now);
+  assert.ok(stories.length >= 66);
+  assert.equal(stories.filter(s => s.kind === 'Be Mine').length, 4);
+  assert.equal(new Set(stories.map(s => s.slug)).size, stories.length);
+  assert.deepEqual(stories.filter(s => s.pick).map(s => s.pick).sort((a,b) => a-b), [1,2,3,4,5,6,7,8,9,10]);
+  for (const s of stories) {
+    assert.match(s.slug,/^[a-z0-9-]+$/);
+    assert.ok(html.includes('id="story-'+s.slug+'"'));
+    assert.ok(s.links.length && s.text && (!s.pick || s.why));
+    assert.match(s.checked,/^\d{4}-\d\d-\d\d$/);
+    for (const [label,url] of s.links) {
+      assert.ok(label);
+      assert.equal(new URL(url).protocol, 'https:');
+    }
+  }
+  assert.match(html,/FoVP2y29_Tk/);
+  assert.match(html,/Casting show teaser/);
+  assert.match(html,/Novel rights/);
+  assert.match(read('scripts/newsletter-home.mjs'), /href="\/shows\/2027\/"/);
+});
+
+test('guide only converts known hours and retires dated notices in Bangkok', async () => {
+  const { renderDiary } = await import('../../scripts/watch-guide.mjs');
+  const diary = (day) => renderDiary(pilot.dates,day,computed);
+  const first = diary('2027-01-01');
+  assert.equal((first.match(/data-instant=/g)||[]).length,2);
+  assert.match(first,/2027-01-06T19:00:00\+07:00/);
+  assert.match(first,/2027-01-16T21:30:00\+07:00/);
+  assert.match(first,/World Max Cinema at SF World Cinema/);
+  assert.doesNotMatch(diary('2027-01-07'),/Ticket sale/);
+  assert.doesNotMatch(diary('2027-01-17'),/World Max/);
+  assert.doesNotMatch(diary('2027-01-29'),/Last Call/);
+  const sample = {...computed.series[0], episodes:[{number:1,time_unverified:true,airs_at:'2027-03-10T00:00:00+07:00'}]};
+  assert.doesNotMatch(renderDiary([{day:'2027-03-10',show:sample,note:'Time pending'}],'2027-03-01',computed), /data-instant/);
+});

@@ -585,6 +585,7 @@ if (location.hash && !['#top','#main-content','#subscribe','#newsletter','#this-
             <span class="phone-only">What’s airing</span>
           </a>
         </div>
+        <a class="guide-invite" href="/shows/2027/"><span>Looking Ahead to 2027 &nbsp; <strong>Our ten picks, previews and dates →</strong></span></a>
         <a class="guide-invite" href="/tracker.html#guide">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
             <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>

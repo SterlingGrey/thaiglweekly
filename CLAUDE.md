@@ -314,3 +314,6 @@ Default to `heat: "unset"` with no `heat_review`. Keep the title available. For 
 ### 2026-12-29: Weekly Echoes approved public launch
 
 Sterling approved opening the weekly question after the two-reader moderation test. Removed the temporary search/sitemap exclusion and retained policy disclosures, moderation and the unchanged answer service. No homepage or menu addition. The existing Wednesday campaign remains unchanged until Sterling and Stephanie approve its separate finished replacement test. Scout (Codex).
+
+### 1 January 2027 · Scout (Codex) · Looking Ahead
+Sterling approved the guide expansion. The homepage links to /shows/2027/. scripts/watch-2027.json holds dated editorial entries, including four Be Mine stories, two Shades entries on one Tracker card and separately labelled early reports. This is not a count of confirmed releases. Update each checked date from evidence. Keep episode times and existing saves tied to the real catalog. scripts/watch-guide.mjs owns the manual event notices and renders the directory through scripts/year-ahead.mjs. Retire the Last Call date stub once the Tracker takes it over. No subscription, email or social change.
