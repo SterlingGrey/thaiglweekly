@@ -1,8 +1,8 @@
-// The free guide is rebuilt with the Tracker. Only the studio diary is curated here.
+import { collection, renderDiary } from './watch-guide.mjs';
 import { ymdInZone, formatIct } from '../src/lib/schedule.ts';
 
 const studioDates = [
-  { day: '2027-01-18', title: 'CHANGE2561 · Loveverse', note: '2027 lineup reveal in Bangkok. Check back for Thai GL announcements.',
+  { day: '2027-01-18', title: 'CHANGE2561 · Loveverse', note: 'The 2027 lineup reveal at ICONSIAM in Bangkok will stream on CHANGE2561’s YouTube channel.',
     source: 'https://x.com/change2561/status/2130603365633847493' },
 ];
 const pairings = [
@@ -63,7 +63,7 @@ function project(s) {
 
 export function yearAhead(catalog, now) {
   const {groups, changes, dates, first, today} = guideData(catalog, now);
-  const art = ['ditto','loves-echoes','in-love-forever'].map(id => catalog.series.find(s => s.id === id))
+  const art = ['ditto','loves-echoes','the-editors-midlife-love'].map(id => catalog.series.find(s => s.id === id))
     .filter(s => s?.image?.kind === 'poster' && s.image.url?.startsWith('assets/series/'))
     .map(s => `<a href="${card(s)}"><img src="/${esc(s.image.url)}" alt="${esc(s.title)} in the Tracker"></a>`).join('');
   const news = changes.map(u => `<li><div class="line">${label(u.show)} ${stamp(u.checked)}</div><p>${esc(u.note)} ${source(u.source)}</p></li>`);
@@ -71,7 +71,7 @@ export function yearAhead(catalog, now) {
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Looking Ahead to 2027 · Thai GL Weekly</title>
-<meta name="description" content="Discover projects by pairing, check Thai GL premiere dates and studio announcements, and save titles to My Tracker.">
+<meta name="description" content="Explore Thai GL in 2027 with our ten picks, sourced story guides, official previews, dates in your time zone and a free watchlist.">
 <link rel="canonical" href="https://thaiglweekly.com/shows/2027/">
 <link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/css/year-ahead.css">
 <script defer src="/js/year-ahead.js"></script></head>
@@ -81,14 +81,32 @@ export function yearAhead(catalog, now) {
 <div class="hero">
   <div><p class="eyebrow">The year in Thai GL</p>
     <h1>Looking Ahead to <em>2027</em></h1>
-    <p>Choose a pairing or open a title for viewing links and updates. Save shows to My Tracker in this browser.</p>
+    <p>Which series can you watch from home? Find the next premiere, meet the women in the stories and watch the previews.</p>
+    <div class="routes"><a href="#stories">Search the guide</a><a href="#picks">Our ten picks ↓</a></div>
   </div><div class="art">${art}</div>
 </div>
 <nav class="jumps" aria-label="Jump to a pairing or section">
   ${groups.map(g => `<a translate="no" href="#${g.pair}">${g.pair}</a>`).join('')}
-  <a href="#changes">What changed</a><a href="#dates">Dates to watch</a>
+  <a href="#changes">What changed</a><a href="#dates">Dates to watch</a><a href="#az">A to Z</a>
 </nav>
-<section aria-labelledby="pairs">
+<section id="dates" tabindex="-1" aria-labelledby="diary"><p class="eyebrow">The 2027 diary · Bangkok</p><h2 id="diary">Dates to watch</h2>
+  <p>Look for your local time where an hour is confirmed. Streaming access and subtitles vary by region.</p>
+  ${renderDiary(dates,today,catalog)}
+</section>
+<div class="columns">
+  <section id="changes" tabindex="-1" aria-labelledby="updates"><p class="eyebrow">${date(first)} – ${date(today)} · Bangkok</p><h2 id="updates">What changed this week</h2>
+    <p>The latest note for each title, dated when we checked it.</p>
+    ${news.length ? '<ul>'+news.slice(0,3).join('')+'</ul>' : '<p>No new verified updates this week.</p>'}
+    ${news.length > 3 ? `<details><summary>Show ${news.length-3} more</summary><ul>${news.slice(3).join('')}</ul></details>` : ''}
+  <a class="more" href="/tracker.html#this-week-section">What’s airing this week →</a></section>
+<section class="discover"><p class="eyebrow">Start here</p><h2>What are you in the mood for?</h2>
+<a href="#story-the-editors-midlife-love">A second act at forty <span> The Editor’s Midlife Love →</span></a>
+<a href="#story-love-above-the-clouds">A dangerous assignment <span> Love Above The Clouds →</span></a>
+<a href="#story-bake-love-feeling">Something sweet <span> Bake Love Feeling →</span></a>
+<a href="/subscribe.html">A Monday letter <span> Get Thai GL Weekly free →</span></a></section></div>
+
+${collection(catalog,today)}
+<section class="favorites" aria-labelledby="pairs">
   <div class="line"><h2 id="pairs">Find your pairing</h2><a href="${tracker}#tracker-pairs">Follow a pairing →</a></div>
   <div class="pairs">${groups.map(g => `<article id="${g.pair}" tabindex="-1">
     <h3 translate="no">${g.pair}</h3><p translate="no">${esc(g.names)}</p>
@@ -97,20 +115,6 @@ ${g.projects.length ? '' : '<p class="waiting">While we wait for news, revisit t
   </div>
   <p class="note">Some projects were announced in earlier years. We list premiere dates only when confirmed.</p>
 </section>
-<div class="columns">
-  <section id="changes" tabindex="-1" aria-labelledby="updates"><p class="eyebrow">${date(first)} – ${date(today)} · Bangkok</p><h2 id="updates">What changed this week</h2>
-    <p>The latest note for each title, dated when we checked it.</p>
-    ${news.length ? '<ul>'+news.slice(0,3).join('')+'</ul>' : '<p>No new verified updates this week.</p>'}
-    ${news.length > 3 ? `<details><summary>Show ${news.length-3} more</summary><ul>${news.slice(3).join('')}</ul></details>` : ''}
-  </section>
-  <section id="dates" tabindex="-1" aria-labelledby="diary"><p class="eyebrow">2027 · Bangkok time</p><h2 id="diary">Dates to watch</h2>
-    <p>Premieres and studio lineup events. Streaming availability varies by country.</p>
-    ${dates.length ? `<ul>${dates.map(d => `<li>${stamp(d.day)} · ${d.show ? 'Premiere' : 'Studio event'}
-      <div>${d.show ? label(d.show) : `<strong>${esc(d.title)}</strong>`}</div><p>${esc(d.note)} ${d.source ? source(d.source) : ''}</p></li>`).join('')}</ul>`
-      : '<p>No upcoming dates confirmed here yet.</p>'}
-    <a class="more" href="/tracker.html#this-week-section">What’s airing this week →</a>
-  </section>
-</div>
 <footer><a href="/tracker.html">Explore the full Tracker →</a><a href="/corrections.html">Corrections</a></footer>
 </main><p id="save-status" role="status"></p></body></html>`;
 }
